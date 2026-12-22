@@ -1,0 +1,6 @@
+URL: see lines below
+Fetched: 2026-12-12T21:11Z
+
+Secondary sources (not official), quotes:
+KPMG Serbia, Dec 2025 (https://kpmg.com/rs/sr/analize-i-istrazivanja/poreske-vesti/2025/12/usvojene-su-izmene-i-dopune-Zakona-o-elektronskom-fakturisanju.html): e-invoice duty for retail sale "koji se vrši imaocu korporacijske kartice, kao i u slučaju primljenog avansa za takav promet"; "U ovim slučajevima, elektronska faktura se ne izdaje pre izdavanja fiskalnog računa u skladu sa propisima o fiskalizaciji."; "Zakon je stupio na snagu 12. decembra 2025. godine, primenjuje se za poreske periode koji počinju posle 31. marta 2026. godine".
+biznis.rs, 4.5.2022 (https://biznis.rs/preduzetnik/pojedini-trgovci-oslobodjeni-izdavanja-avansnog-fiskalnog-racuna-pri-svakoj-uplati/): "pojedinačni fiskalni računi izdati u toku meseca ne predstavljaju račun u smislu zakona"; "zbirni PDV račun izdat na kraju meseca (ili kraćeg vremenskog perioda) je verodostojna računovodstvena isprava"; previously month-end summary VAT invoices caused double VAT; amendment allows storno of the individual sales (the "refundacija" receipt).

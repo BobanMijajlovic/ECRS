@@ -1,0 +1,36 @@
+This service returns a list of all available environments from the TaxCore.API.
+ℹ️ Note:  The same parameters can also be obtained from any SDC device (E-SDC or V-SDC), which is the preferred option for obtaining this information - see POS to SDC Protocol.
+
+Endpoint
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v3/environments
+https://api.sandbox.suf.purs.gov.rsapi/v3/environments
+ℹ️ Note:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code, and UI should not be hardcoded but configurable or extracted from a digital certificate.
+
+HTTP Method
+GET
+
+Authentication
+No authentication
+Response data
+Field
+Description
+name
+Name of the TaxCore environment
+url
+Root Url of the TaxCore environment. You can construct other well-known Urls using this value. For example, api.sandbox.taxcore.online and vsdc.sandbox.taxcore.online.
+description
+Description of the environment. For example, "for accreditation purposes only".
+environmentName
+For internal use only.
+Example (not specific for any environment)
+[
+  {
+    "name": "Sandbox",
+    "url": "sandbox.taxcore.online",
+    "description": "",
+    "environmentName": "SANDBOX"
+  }
+]
+

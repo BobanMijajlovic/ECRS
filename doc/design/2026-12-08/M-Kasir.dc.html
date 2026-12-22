@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Telefon · Kasir</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-select{appearance:none;-webkit-appearance:none;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23343A46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+a.ecrs-press,a.ecrs-press:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: {{z.w}}; height: {{z.h}}; overflow: hidden; display: flex; flex-direction: column; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+  <header style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+    <a href="M-Kasiri.dc.html" aria-label="Nazad na kasire" style="flex-shrink: 0; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #AEB4BE; color: #14171F; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+      <h1 style="margin: 0; font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ title }}</h1>
+      <span style="font-size: 12px; color: #5B6372; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ subText }}</span>
+    </div>
+  </header>
+  <main style="flex-grow: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 16px; display: flex; flex-direction: column; gap: 10px">
+    <section aria-label="Podaci o kasiru" style="display: flex; flex-direction: column; gap: 12px; padding: 14px 12px; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 14px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">Ime i prezime *
+        <input type="text" value="{{ name }}" onChange="{{ setName }}" placeholder="npr. Jovan Nikolić" style="height: 48px; padding: 0 12px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 16px; color: #14171F">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">Ime na računu
+        <input type="text" value="{{ receiptName }}" onChange="{{ setReceiptName }}" placeholder="{{ name }}" style="height: 48px; padding: 0 12px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 16px; color: #14171F">
+        <span style="font-size: 12px; font-weight: 400; color: #5B6372; line-height: 1.4">Štampa se kao Касир na fiskalnom računu. Ako je prazno, štampa se ime i prezime.</span>
+      </label>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #F9FAFB; border: 1px dashed #C3C9D2; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px">
+        <span>Касир:</span><strong>{{ printed }}</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span style="color: #343A46">ID kasira</span><strong>{{ idText }}</strong></div>
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox" checked="{{ active }}" onChange="{{ toggleActive }}" style="width: 22px; height: 22px; accent-color: {{accent}}">Aktivan (može da se prijavi na kasi)</label>
+    </section>
+    <section aria-label="PIN za prijavu" style="display: flex; flex-direction: column; gap: 12px; padding: 14px 12px; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 14px">
+      <span style="font-size: 15px; font-weight: 700">PIN za prijavu</span>
+      <div style="display: flex; gap: 8px">
+        <label style="flex-grow: 1; min-width: 0; display: flex">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">PIN (4 cifre)</span>
+          <input type="{{ pinType }}" inputmode="numeric" maxlength="4" value="{{ pin }}" onInput="{{ setPin }}" placeholder="4 cifre" style="width: 100%; height: 52px; padding: 0 12px; box-sizing: border-box; border-radius: 10px; border: 2px solid {{pinBd}}; background: #FFFFFF; font: inherit; font-size: 24px; font-weight: 700; letter-spacing: 0.3em; color: #14171F">
+        </label>
+        <button type="button" onClick="{{ togglePin }}" style="flex-shrink: 0; height: 52px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ pinToggleLabel }}</button>
+      </div>
+      <p role="status" style="margin: 0; font-size: 13px; font-weight: 700; color: {{pinFg}}">{{ pinCheck }}</p>
+      <button type="button" onClick="{{ newPin }}" style="height: 48px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Novi slobodan PIN</button>
+      <p style="margin: 0; font-size: 12px; color: #5B6372; line-height: 1.45">PIN je jedinstven u radnji, jer sam PIN određuje ko se prijavljuje. Primer zauzetih: 4821, 7777, 2580.</p>
+    </section>
+    <sc-if value="{{ hasLog }}" hint-placeholder-val="{{ true }}">
+      <section aria-label="Rad kasira" style="display: flex; flex-direction: column; gap: 12px; padding: 14px 12px; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 14px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+          <span style="font-size: 15px; font-weight: 700">Rad ove nedelje</span>
+          <a href="M-Izvestaj-Jedan.dc.html" style="font-size: 13px; font-weight: 600">Ceo izveštaj</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 10px; background: #F4F5F7"><span style="font-size: 12px; color: #5B6372">Vreme</span><strong style="font-size: 14px">24 h 44 min</strong></div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 10px; background: #F4F5F7"><span style="font-size: 12px; color: #5B6372">Računa</span><strong style="font-size: 14px">310</strong></div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 10px; background: #F4F5F7"><span style="font-size: 12px; color: #5B6372">Promet</span><strong style="font-size: 14px">298.412,70</strong></div>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <sc-for list="{{ log }}" as="l" hint-placeholder-count="5">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 8px 0; border-top: 1px solid #E3E6EB">
+              <span style="font-size: 14px; font-weight: 600">{{ l.day }} · {{ l.till }} · {{ l.span }}</span>
+              <span style="font-size: 13px; font-weight: 700; text-align: right">{{ l.dur }}</span>
+              <span style="grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: {{l.fg}}">{{ l.end }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+  </main>
+  <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 12px; background: #FFFFFF; border-top: 1px solid #E3E6EB">
+    <sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ false }}">
+      <p role="status" style="margin: 0; font-size: 13px; font-weight: 700; color: {{msgFg}}">{{ msg }}</p>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px">
+      <a href="M-Kasiri.dc.html" style="height: 52px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; text-decoration: none; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">Otkaži</a>
+      <button type="button" class="ecrs-press" onClick="{{ save }}" style="height: 52px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Sačuvaj kasira</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#2F5BEA","#0F766E","#B45309","#7C3AED"]},"size":{"editor":"enum","options":["md","sm"],"default":"md"},"view":{"editor":"enum","options":["edit", "new", "taken"],"default":"edit"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const accent = this.props.accent ?? '#0F766E';
+    const z = { md: { w: '390px', h: '844px' }, sm: { w: '360px', h: '640px' } }[this.props.size ?? 'md'];
+    const view = this.props.view ?? 'edit';
+    const isNew = view === 'new';
+    // Demo: PINs of the other cashiers. The real check runs on save, against the whole shop.
+    const taken = ['4821', '7777', '2580', '1111', '3690'];
+    const pin = s.pin ?? { new: '', taken: '4821' }[view] ?? '1234';
+    const valid = /^\d{4}$/.test(pin);
+    const free = valid && !taken.includes(pin);
+    const pinCheck = !pin ? 'Unesi PIN od 4 cifre' : !valid ? 'PIN mora imati tačno 4 cifre' : free ? 'PIN je slobodan' : 'Ovaj PIN je zauzet. Izaberi drugi ili uzmi novi slobodan.';
+    const active = s.active !== false;
+    const name = s.name ?? (isNew ? '' : 'Jovan Nikolić');
+    const receiptName = s.receiptName ?? (isNew ? '' : 'Jovan N.');
+    const log = [
+      ['Danas', 'Kasa 1', '08:02 –', '2 h 07 min', 'Prijavljen', '#14532D'],
+      ['Juče', 'Kasa 1', '14:00 – 21:58', '7 h 58 min', 'Odjava', '#343A46'],
+      ['Juče', 'Kasa 2', '07:55 – 13:58', '6 h 03 min', 'Preuzela Ana J.', '#1E3A8A'],
+      ['01.12.', 'Kasa 1', '08:01 – 16:05', '8 h 04 min', 'Odjava', '#343A46'],
+      ['30.11.', 'Kasa 3', '13:10 – 13:42', '32 min', 'Preuzeo Milan S.', '#1E3A8A']
+    ].map((d) => ({ day: d[0], till: d[1], span: d[2], dur: d[3], end: d[4], fg: d[5] }));
+    const randomFree = () => {
+      let p;
+      do { p = String(Math.floor(Math.random() * 10000)).padStart(4, '0'); } while (taken.includes(p));
+      return p;
+    };
+    return {
+      accent, z, log, active, hasLog: !isNew,
+      idText: isNew ? 'dodeljuje se pri čuvanju' : '2',
+      subText: isNew ? 'Novi kasir · popuni ime i PIN' : 'ID 2 · na Kasi 1 od 08:02',
+      name, receiptName,
+      title: name.trim() || 'Novi kasir',
+      printed: receiptName.trim() || name.trim(),
+      setName: (e) => this.setState({ name: e.target.value, msg: '' }),
+      setReceiptName: (e) => this.setState({ receiptName: e.target.value, msg: '' }),
+      pin, pinCheck,
+      pinFg: free ? '#14532D' : pin ? '#B91C1C' : '#5B6372',
+      pinBd: free ? '#15803D' : pin ? '#B91C1C' : '#AEB4BE',
+      pinType: s.showPin ? 'text' : 'password',
+      pinToggleLabel: s.showPin ? 'Sakrij' : 'Prikaži',
+      setPin: (e) => this.setState({ pin: e.target.value.replace(/\D/g, '').slice(0, 4), msg: '' }),
+      togglePin: () => this.setState({ showPin: !s.showPin }),
+      newPin: () => this.setState({ pin: randomFree(), showPin: true, msg: '' }),
+      toggleActive: () => this.setState({ active: !active, msg: '' }),
+      msg: s.msg || '', hasMsg: !!s.msg,
+      msgFg: s.msgErr ? '#B91C1C' : '#14532D',
+      save: () => this.setState(!name.trim()
+        ? { msg: 'Upiši ime i prezime', msgErr: true }
+        : free
+        ? { msg: 'Sačuvano · kase dobijaju izmene pri sledećoj sinhronizaciji', msgErr: false }
+        : { msg: 'Proveri PIN', msgErr: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

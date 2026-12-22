@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>PC · Kasiri</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-select{appearance:none;-webkit-appearance:none;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23343A46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+a.ecrs-press,a.ecrs-press:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="height: {{z.h}}; overflow: hidden; display: flex; flex-wrap: wrap; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+
+  <nav aria-label="Glavni meni" style="flex: 1 1 84px; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 6px; padding: 14px 8px; background: #134E4A">
+    <div style="width: 68px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 15px; letter-spacing: 0.04em">ECRS</div>
+    <a href="Main.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"></path></svg>
+      Prodaja
+    </a>
+    <a href="#" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>
+      Računi
+    </a>
+    <a href="PC-Artikli.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path></svg>
+      Artikli
+    </a>
+    <a href="PC-Kasiri.dc.html" aria-current="page" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+      Kasiri
+    </a>
+    <a href="PC-IzvFinansije.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      Izveštaji
+    </a>
+  </nav>
+
+
+  <main style="flex: 999 1 560px; min-width: 0; height: {{z.h}}; overflow-y: auto; display: flex; flex-direction: column">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Kasiri</h1>
+        <span style="font-size: 13px; color: #5B6372">{{ count }} kasira · {{ activeCount }} aktivnih · {{ nowCount }} sada na kasi</span>
+      </div>
+      <a href="PC-Kasir.dc.html" class="ecrs-press" style="height: 44px; padding: 0 18px; border-radius: 10px; background: #0F766E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+        Novi kasir
+      </a>
+    </header>
+
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+      <section aria-labelledby="login-l" style="display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 16px; border: 1.5px solid {{loginBd}}; background: #FFFFFF">
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+          <span id="login-l" style="font-size: 16px; font-weight: 700">Prijava kasira na kasi · {{ loginState }}</span>
+          <span style="font-size: 13px; color: #5B6372; line-height: 1.5">{{ loginDesc }}</span>
+          <sc-if value="{{ loginErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 700; color: #B91C1C">{{ loginErrText }}</span></sc-if>
+          <span style="margin-top: 4px; font-size: 12px; font-weight: 700; color: #5B6372; text-transform: uppercase; letter-spacing: 0.04em">Promene podešavanja</span>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #343A46">
+            <sc-for list="{{ history }}" as="h" hint-placeholder-count="3">
+              <li><span style="display: inline-block; min-width: 140px; color: #5B6372">{{ h.t }}</span><strong style="color: {{h.fg}}">{{ h.state }}</strong> · {{ h.who }}</li>
+            </sc-for>
+          </ul>
+        </span>
+        <button type="button" role="switch" aria-checked="{{ sw.checked }}" aria-labelledby="login-l" onClick="{{ sw.toggle }}" style="flex-shrink: 0; width: 56px; height: 32px; padding: 3px; box-sizing: border-box; border-radius: 999px; border: 0; background: {{sw.track}}; display: flex; justify-content: {{sw.justify}}; cursor: pointer">
+            <span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3)"></span>
+          </button>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <label style="flex: 1 1 300px; display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 10px; background: #FFFFFF; border: 1.5px solid #AEB4BE; color: #5B6372">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Pretraga kasira</span>
+          <input type="text" placeholder="Ime ili ID kasira" style="flex-grow: 1; min-width: 0; height: 40px; border: 0; outline: none; font: inherit; font-size: 15px; color: #14171F; background: transparent">
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #343A46">Status
+          <select class="ecrs-select" style="height: 46px; min-width: 120px; padding: 0 40px 0 12px; border-radius: 10px; border: 1.5px solid #AEB4BE; font: inherit; font-size: 14px; color: #14171F; cursor: pointer">
+            <option>Svi</option><option>Aktivni</option><option>Neaktivni</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px">
+        <table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px">
+          <thead>
+            <tr style="background: #F9FAFB; color: #5B6372; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em">
+              <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 600">ID</th>
+              <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 600">Ime i prezime</th>
+              <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 600">Sada</th>
+              <th scope="col" style="text-align: right; padding: 12px 16px; font-weight: 600">Danas radio</th>
+              <th scope="col" style="text-align: right; padding: 12px 16px; font-weight: 600">Računa danas</th>
+              <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 600">Poslednja prijava</th>
+              <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 600">Status</th>
+              <th scope="col" style="width: 40px; padding: 12px 10px 12px 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Akcije</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+              <tr style="border-top: 1px solid #DDE1E6; background: {{r.bg}}">
+                <td style="padding: 10px 16px; color: #5B6372; font-weight: 600">{{ r.id }}</td>
+                <td style="padding: 10px 16px; font-weight: 600; color: {{r.nameFg}}">{{ r.name }}</td>
+                <td style="padding: 10px 16px"><sc-if value="{{ r.isOn }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #E7F6EC; color: #14532D"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #15803D"></span>{{ r.now }}</span></sc-if><sc-if value="{{ r.isOff }}" hint-placeholder-val="{{ true }}"><span style="color: #5B6372">—</span></sc-if></td>
+                <td style="padding: 10px 16px; text-align: right">{{ r.today }}</td>
+                <td style="padding: 10px 16px; text-align: right; font-weight: 600">{{ r.receipts }}</td>
+                <td style="padding: 10px 16px; color: #5B6372">{{ r.last }}</td>
+                <td style="padding: 10px 16px"><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: {{r.stFg}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{r.stDot}}"></span>{{ r.status }}</span></td>
+                <td style="width: 40px; padding: 6px 10px 6px 0; text-align: right"><a href="PC-Kasir.dc.html" aria-label="Izmeni: {{ r.name }}" title="Izmeni" style="width: 36px; height: 36px; border-radius: 8px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #0F5E57; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z M14 6l4 4"></path></svg></a></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #5B6372">Svaki račun pamti ID kasira koji ga je izdao. Prijave i odjave se beleže sa vremenom, za izveštaj o radu kasira.</p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#2F5BEA","#0F766E","#B45309","#7C3AED"]},"size":{"editor":"enum","options":["xl","md","sm"],"default":"md"},"$preview":{"width":1366,"height":768}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const z = { h: { xl: '1080px', md: '768px', sm: '768px' }[this.props.size ?? 'md'] };
+    const data = [
+      ['1', 'Marija Petrović', '', '—', 0, 'Danas 07:58', true],
+      ['2', 'Jovan Nikolić', 'Kasa 1 od 08:02', '2 h 07 min', 39, 'Danas 08:02', true],
+      ['3', 'Ana Jovanović', '', '—', 0, 'Juče 21:14', true],
+      ['4', 'Milan Stojanović', 'Kasa 2 od 06:55', '3 h 14 min', 63, 'Danas 06:55', true],
+      ['5', 'Ivana Đorđević', '', '—', 0, '12.11.2026. 19:05', false],
+      ['6', 'Nikola Marković', '', '—', 0, 'Još se nije prijavio', true]
+    ];
+    const activeCount = data.filter((d) => d[6]).length;
+    const enabled = s.enabled !== false;
+    // Every change is stored with time and user; the cashier report shows the periods when login was off.
+    const history = (s.history || [
+      ['08.11.2026. 07:30', true, 'Menadžer'],
+      ['07.11.2026. 18:40', false, 'Menadžer'],
+      ['15.10.2026. 10:20', true, 'Vlasnik']
+    ]);
+    const rows = data.map((d, i) => ({
+      id: d[0], name: d[1], now: d[2], isOn: !!d[2], isOff: !d[2], today: d[3], receipts: d[4] || '—', last: d[5],
+      status: d[6] ? 'Aktivan' : 'Neaktivan',
+      stFg: d[6] ? '#14532D' : '#5B6372', stDot: d[6] ? '#15803D' : '#AEB4BE',
+      nameFg: d[6] ? '#14171F' : '#5B6372',
+      bg: i % 2 ? '#F1F3F6' : '#FFFFFF'
+    }));
+    return {
+      accent: this.props.accent ?? '#0F766E',
+      z, rows,
+      history: history.slice(0, 3).map((h) => ({ t: h[0], state: h[1] ? 'Uključena' : 'Isključena', fg: h[1] ? '#14532D' : '#B45309', who: h[2] })),
+      count: rows.length, activeCount, nowCount: data.filter((d) => d[2]).length,
+      loginState: enabled ? 'uključena' : 'isključena',
+      loginBd: enabled ? '#0F766E' : '#C3C9D2',
+      loginDesc: enabled
+        ? 'Ekran prodaje počinje prijavom PIN-om. Svaki račun pamti kasira, a prijave i odjave se beleže. Mora postojati bar jedan aktivan kasir.'
+        : 'Kasa radi bez prijave. Računi se ne vezuju za kasira i nema izveštaja po kasirima.',
+      loginErr: !!s.err, loginErrText: s.err || '',
+      sw: {
+        checked: enabled ? 'true' : 'false', track: enabled ? '#0F766E' : '#C3C9D2', justify: enabled ? 'flex-end' : 'flex-start',
+        toggle: () => (!enabled && activeCount === 0
+          ? this.setState({ err: 'Prvo dodaj bar jednog aktivnog kasira.' })
+          : this.setState({ enabled: !enabled, err: '', history: [['03.12.2026. 10:09', !enabled, 'Menadžer']].concat(history) }))
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

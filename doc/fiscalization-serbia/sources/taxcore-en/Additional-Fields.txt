@@ -1,0 +1,422 @@
+This service returns the additional fields specification defined by the Tax Authority for the environment - the definitions of the fields submitted in the invoiceAdditionalFields, itemAdditionalFields, and paymentAdditionalFields collections of the Create Invoice request.
+
+Endpoint
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v3/additional-fields
+https://api.sandbox.suf.purs.gov.rsapi/v3/additional-fields
+ℹ️ Note:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code, and UI should not be hardcoded but configurable or extracted from a digital certificate.
+
+HTTP Method
+GET
+
+Authentication
+No authentication
+Response
+Field
+Optional/Mandatory
+Description
+currentRevision
+Optional
+The revision of the specification currently in effect - the one with the latest validFrom that is not in the future. Omitted from the response when no revision has started to apply yet.
+allRevisions
+Mandatory
+All revisions of the specification (expired, current, and future), ordered from newest to oldest by validFrom. Approved future revisions are included, with the date and time of their activation. Always present - an empty array when no revisions are defined.
+Revision
+Field
+Optional/Mandatory
+Description
+validFrom
+Mandatory
+UTC date and time from which the revision applies, in ISO 8601 format.
+revisionId
+Mandatory
+Identifier of the revision.
+fields
+Mandatory
+Field definitions that make up the revision. Always present - an empty array when the revision defines no fields.
+Field definition
+Optional properties are omitted from the response when they have no value.
+Field
+Optional/Mandatory
+Description
+Min/Max Length or Value
+key
+Mandatory
+Unique key of the field within its scope.
+MaxLength: 128
+scope
+Mandatory
+Part of the invoice the field applies to: Invoice, Item, or Payment. Determines whether the field is submitted in the invoiceAdditionalFields, itemAdditionalFields, or paymentAdditionalFields collection of the Create Invoice request.
+/
+type
+Mandatory
+Data type of the field: String, Enum, Integer, Decimal, DateTime, or Boolean.
+/
+required
+Optional
+Whether the field must always be supplied. When omitted, the field is not unconditionally required (but may still be conditionally required - see requiredWhen).
+/
+minLength
+Optional
+Minimum text length. Present only when type is String.
+/
+maxLength
+Optional
+Maximum text length. Present only when type is String.
+/
+pattern
+Optional
+Regular expression the value must match. Present only when type is String.
+MaxLength: 1024
+enumValues
+Mandatory when type is Enum
+Allowed values (at least one). Present only when type is Enum - never present for other types.
+Item MaxLength: 256
+minValue
+Optional
+Inclusive minimum value, serialized as a string: an integer (e.g. "10"), a decimal with . as the separator (e.g. "9999.99"), or an ISO 8601 UTC date and time (e.g. "2026-01-01T00:00:00Z"), depending on type. Present only when type is Integer, Decimal, or DateTime.
+MaxLength: 64
+maxValue
+Optional
+Inclusive maximum value; same format rules as minValue. Present only when type is Integer, Decimal, or DateTime.
+MaxLength: 64
+requiredWhen
+Optional
+Conditions under which the field becomes required: a map of another field's key to the values of that field that trigger the requirement.
+Key MaxLength: 128
+
+Value MaxLength: 256
+description
+Optional
+Human-readable description of the field.
+MaxLength: 2048
+Example
+{
+  "currentRevision": {
+    "validFrom": "2026-01-01T00:00:00Z",
+    "revisionId": 2,
+    "fields": [
+      {
+        "key": "buyerName",
+        "scope": "Invoice",
+        "type": "String",
+        "maxLength": 256,
+        "description": "Name of the Buyer"
+      },
+      {
+        "key": "buyerAddress",
+        "scope": "Invoice",
+        "type": "String",
+        "maxLength": 256,
+        "description": "Buyer's physical address"
+      },
+      {
+        "key": "sellerBankAccount",
+        "scope": "Invoice",
+        "type": "String",
+        "maxLength": 256,
+        "description": "Seller's bank account number"
+      },
+      {
+        "key": "invoiceNote",
+        "scope": "Invoice",
+        "type": "String",
+        "maxLength": 256,
+        "description": "Any additional note added on the invoice"
+      },
+      {
+        "key": "paymentDueDate",
+        "scope": "Invoice",
+        "type": "DateTime",
+        "minValue": "1900-01-01T00:00:01Z",
+        "maxValue": "9999-12-31T23:59:59Z",
+        "description": "The calendar deadline by which the Buyer must submit payment"
+      },
+      {
+        "key": "projectName",
+        "scope": "Invoice",
+        "type": "String",
+        "maxLength": 256,
+        "description": "Name of the project/program that the invoice is connected to"
+      },
+      {
+        "key": "creditNoteExplanation",
+        "scope": "Invoice",
+        "type": "String",
+        "maxLength": 256,
+        "requiredWhen": {
+          "documentFunction": [
+            "CreditNote"
+          ]
+        },
+        "description": "Brief explanation of the circumstances for issuing a Credit Note"
+      },
+      {
+        "key": "debitNoteExplanation",
+        "scope": "Invoice",
+        "type": "String",
+        "maxLength": 256,
+        "requiredWhen": {
+          "documentFunction": [
+            "DebitNote"
+          ]
+        },
+        "description": "Brief explanation of the circumstances for issuing a Debit Note"
+      },
+      {
+        "key": "exchangeRate",
+        "scope": "Invoice",
+        "type": "Decimal",
+        "minValue": "0.0001",
+        "maxValue": "9999.9999",
+        "description": "Exchange rate applied when the invoice is charged in a foreign currency"
+      },
+      {
+        "key": "isExport",
+        "scope": "Invoice",
+        "type": "Boolean",
+        "description": "Whether the invoice documents an export transaction"
+      },
+      {
+        "key": "unit",
+        "scope": "Item",
+        "type": "String",
+        "maxLength": 5,
+        "description": "Designation of the item's unit of measure"
+      },
+      {
+        "key": "itemCode",
+        "scope": "Item",
+        "type": "String",
+        "maxLength": 20,
+        "description": "Unique product/service code of the item"
+      },
+      {
+        "key": "paymentChannel",
+        "scope": "Payment",
+        "type": "Enum",
+        "required": true,
+        "enumValues": [
+          "Online",
+          "InStore"
+        ],
+        "description": "Channel through which the payment was made"
+      },
+      {
+        "key": "installmentCount",
+        "scope": "Payment",
+        "type": "Integer",
+        "minValue": "1",
+        "maxValue": "36",
+        "requiredWhen": {
+          "paymentChannel": [
+            "Online"
+          ]
+        },
+        "description": "Number of installments for the payment"
+      }
+    ]
+  },
+  "allRevisions": [
+    {
+      "validFrom": "2027-01-01T00:00:00Z",
+      "revisionId": 3,
+      "fields": [
+        {
+          "key": "buyerName",
+          "scope": "Invoice",
+          "type": "String",
+          "required": true,
+          "maxLength": 256,
+          "description": "Name of the Buyer"
+        },
+        {
+          "key": "isExport",
+          "scope": "Invoice",
+          "type": "Boolean",
+          "required": true,
+          "description": "Whether the invoice documents an export transaction"
+        }
+      ]
+    },
+    {
+      "validFrom": "2026-01-01T00:00:00Z",
+      "revisionId": 2,
+      "fields": [
+        {
+          "key": "buyerName",
+          "scope": "Invoice",
+          "type": "String",
+          "maxLength": 256,
+          "description": "Name of the Buyer"
+        },
+        {
+          "key": "buyerAddress",
+          "scope": "Invoice",
+          "type": "String",
+          "maxLength": 256,
+          "description": "Buyer's physical address"
+        },
+        {
+          "key": "sellerBankAccount",
+          "scope": "Invoice",
+          "type": "String",
+          "maxLength": 256,
+          "description": "Seller's bank account number"
+        },
+        {
+          "key": "invoiceNote",
+          "scope": "Invoice",
+          "type": "String",
+          "maxLength": 256,
+          "description": "Any additional note added on the invoice"
+        },
+        {
+          "key": "paymentDueDate",
+          "scope": "Invoice",
+          "type": "DateTime",
+          "minValue": "1900-01-01T00:00:01Z",
+          "maxValue": "9999-12-31T23:59:59Z",
+          "description": "The calendar deadline by which the Buyer must submit payment"
+        },
+        {
+          "key": "projectName",
+          "scope": "Invoice",
+          "type": "String",
+          "maxLength": 256,
+          "description": "Name of the project/program that the invoice is connected to"
+        },
+        {
+          "key": "creditNoteExplanation",
+          "scope": "Invoice",
+          "type": "String",
+          "maxLength": 256,
+          "requiredWhen": {
+            "documentFunction": [
+              "CreditNote"
+            ]
+          },
+          "description": "Brief explanation of the circumstances for issuing a Credit Note"
+        },
+        {
+          "key": "debitNoteExplanation",
+          "scope": "Invoice",
+          "type": "String",
+          "maxLength": 256,
+          "requiredWhen": {
+            "documentFunction": [
+              "DebitNote"
+            ]
+          },
+          "description": "Brief explanation of the circumstances for issuing a Debit Note"
+        },
+        {
+          "key": "exchangeRate",
+          "scope": "Invoice",
+          "type": "Decimal",
+          "minValue": "0.0001",
+          "maxValue": "9999.9999",
+          "description": "Exchange rate applied when the invoice is charged in a foreign currency"
+        },
+        {
+          "key": "isExport",
+          "scope": "Invoice",
+          "type": "Boolean",
+          "description": "Whether the invoice documents an export transaction"
+        },
+        {
+          "key": "unit",
+          "scope": "Item",
+          "type": "String",
+          "maxLength": 5,
+          "description": "Designation of the item's unit of measure"
+        },
+        {
+          "key": "itemCode",
+          "scope": "Item",
+          "type": "String",
+          "maxLength": 20,
+          "description": "Unique product/service code of the item"
+        },
+        {
+          "key": "paymentChannel",
+          "scope": "Payment",
+          "type": "Enum",
+          "required": true,
+          "enumValues": [
+            "Online",
+            "InStore"
+          ],
+          "description": "Channel through which the payment was made"
+        },
+        {
+          "key": "installmentCount",
+          "scope": "Payment",
+          "type": "Integer",
+          "minValue": "1",
+          "maxValue": "36",
+          "requiredWhen": {
+            "paymentChannel": [
+              "Online"
+            ]
+          },
+          "description": "Number of installments for the payment"
+        }
+      ]
+    },
+    {
+      "validFrom": "2025-01-01T00:00:00Z",
+      "revisionId": 1,
+      "fields": [
+        {
+          "key": "buyerName",
+          "scope": "Invoice",
+          "type": "String",
+          "maxLength": 128,
+          "description": "Name of the Buyer"
+        },
+        {
+          "key": "unit",
+          "scope": "Item",
+          "type": "String",
+          "maxLength": 5,
+          "description": "Designation of the item's unit of measure"
+        }
+      ]
+    }
+  ]
+}
+Usage in Create Invoice
+A POS submits the values of the defined fields in the Create Invoice request - the scope of each field determines the collection: Invoice fields go to invoiceAdditionalFields, Item fields to itemAdditionalFields of the corresponding item, and Payment fields to paymentAdditionalFields of the corresponding payment. All values are submitted as strings, formatted according to the field's type.
+The following snippet shows a Create Invoice request fragment matching the specification from the example above:
+{
+  "invoiceAdditionalFields": {
+    "buyerName": "HGP LTD",
+    "buyerAddress": "Hill St. 45",
+    "sellerBankAccount": "IBAN: GB29 NWBK 6016 1331 9268 19",
+    "invoiceNote": "Purchase Order: AQH-PO-2026-087",
+    "paymentDueDate": "2026-05-07",
+    "projectName": "SmartIrrigate 360",
+    "debitNoteExplanation": "Issued due to a calculation mistake.",
+    "exchangeRate": "117.2450",
+    "isExport": "false"
+  },
+  "items": [
+    {
+      "name": "Hleb",
+      "itemAdditionalFields": {
+        "unit": "psc",
+        "itemCode": "5436565"
+      }
+    }
+  ],
+  "payment": [
+    {
+      "paymentType": "Cash",
+      "paymentAdditionalFields": {
+        "paymentChannel": "InStore"
+      }
+    }
+  ]
+}

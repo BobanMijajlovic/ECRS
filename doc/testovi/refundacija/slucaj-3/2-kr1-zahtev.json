@@ -1,0 +1,21 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 2,
+  "transactionType": 1,
+  "invoiceNumber": "123/1.0",
+  "buyerId": "20:012345678",
+  "referentDocumentNumber": "Y9ANWU3Y-Y9ANWU3Y-45",
+  "referentDocumentDT": "2026-12-15T09:40:20.000+01:00",
+  "payment": [
+    { "amount": 100.00, "paymentType": 1 }
+  ],
+  "items": [
+    {
+      "name": "Stolice",
+      "quantity": 1,
+      "unitPrice": 100.00,
+      "labels": ["Е"],
+      "totalAmount": 100.00
+    }
+  ]
+}

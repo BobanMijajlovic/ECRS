@@ -1,0 +1,59 @@
+This service returns the information about environment configuration.
+ℹ️ Note:  The same parameters can also be obtained from any SDC device (E-SDC or V-SDC), which is the preferred option for obtaining this information - see POS to SDC Protocol.
+
+Endpoint
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v3/configuration
+https://api.sandbox.suf.purs.gov.rsapi/v3/configuration
+ℹ️ Note:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code, and UI should not be hardcoded but configurable or extracted from a digital certificate.
+
+HTTP Method
+GET
+
+Authentication
+No authentication
+Response
+Field
+Description
+organizationName
+Name of the Tax Authority organization
+serverTimeZone
+Time zone of the server location
+street
+Tax Authority street address
+city
+Tax Authority city
+country
+Tax Authority country
+endpoints
+List of available endpoints
+environmentName
+Name of the environment
+logo
+Link to the Tax Authority's official logo
+ntpServer
+NTP server used for time synchronization
+supportedLanguages
+List of language-culture strings supported by TaxCore
+Example
+{
+  "organizationName": "Data Tech International",
+  "serverTimeZone": "Fiji Standard Time",
+  "street": "Kruzni put 7",
+  "city": "Belgrade",
+  "country": "RS",
+  "endpoints": {
+    "taxpayerAdminPortal": "https://tap.sandbox.taxcore.dti.rs:443/",
+    "taxCoreApi": "https://api.sandbox.taxcore.dti.rs:443/",
+    "vsdc": "https://vsdc.sandbox.taxcore.dti.rs:443/",
+    "root": "https://frontendui.sandbox.taxcore.dti.rs:443/v/?vl="
+  },
+  "environmentName": "SANDBOX",
+  "logo": "https://i.imgur.com:443/tg5ad6O.png",
+  "ntpServer": "http://0.europe.pool.ntp.org:80/",
+  "supportedLanguages": [
+    "en-US",
+    "sr-Cyrl-RS"
+  ]
+}

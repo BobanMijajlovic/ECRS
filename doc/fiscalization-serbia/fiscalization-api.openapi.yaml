@@ -1,0 +1,1043 @@
+openapi: 3.1.0
+info:
+  title: Serbian e-Fiscalization API (ESIR / L-PFR / V-PFR / SUF), protocol v3
+  version: "3.0-doc-2026-11-28"
+  description: |
+    One reference for every endpoint used in Serbian e-fiscalization (the TaxCore platform),
+    with request and response JSON. It can be served as a **mock** (see README.md → Mock server).
+
+    Source: the TaxCore developer docs on https://tap.sandbox.suf.purs.gov.rs/Help/view (read 2026-11-28),
+    plus the Serbian technical instructions for ESIR/L-PFR v1.15. Example values are illustrative:
+    real tax labels and rates must always come from `/api/v3/status`.
+
+    **Three groups (tags):**
+    - **ESIR → PFR**: what our POS (ESIR) calls on an L-PFR (local, `http://<ip>:<port>`) or a V-PFR (cloud).
+    - **L-PFR → SUF**: what an L-PFR calls on the Tax Administration's TaxCore.API.
+    - **Public TaxCore.API**: no auth; usable by ESIR or L-PFR.
+
+    **Authentication:**
+    | Target | How |
+    |---|---|
+    | L-PFR | None (plain HTTP on the LAN). The smart card is unlocked with `POST /api/v3/pin`. |
+    | V-PFR | Client TLS certificate (.pfx or smart card) on **every** request, plus the `PAC` header. |
+    | TaxCore.API `/sdc/token` | Client TLS certificate from the smart card's PKI applet. |
+    | TaxCore.API other `/sdc/*` | Header `TaxCoreAuthenticationToken: <token>` |
+
+    A mock server cannot simulate client-certificate TLS, so mutual TLS is documented here in text only.
+servers:
+  - url: http://localhost:4010
+    description: Local mock (Prism)
+  - url: http://192.168.1.50:8888
+    description: L-PFR on the LAN (example IP; configurable per installation)
+  - url: http://devesdc.sandbox.suf.purs.gov.rs:8888/{guid}/api
+    description: Dev L-PFR (Dev E-SDC); the GUID URL comes from the Developer Portal. The paths below already start with /api, so drop one /api if you use this base.
+    variables:
+      guid:
+        default: 00000000-0000-0000-0000-000000000000
+  - url: https://vsdc.sandbox.suf.purs.gov.rs
+    description: V-PFR sandbox
+  - url: https://vsdc.suf.purs.gov.rs
+    description: V-PFR production
+  - url: https://api.sandbox.suf.purs.gov.rs
+    description: TaxCore.API (SUF) sandbox
+  - url: https://api.suf.purs.gov.rs
+    description: TaxCore.API (SUF) production
+
+tags:
+  - name: ESIR → PFR
+    description: POS-to-SDC protocol. Served by the L-PFR (E-SDC) and the V-PFR (V-SDC).
+  - name: L-PFR → SUF
+    description: SDC-to-TaxCore.API protocol. Only needed if we build an L-PFR.
+  - name: Public TaxCore.API
+    description: No authentication.
+
+paths:
+  # ───────────────────────────── ESIR → PFR ─────────────────────────────
+  /api/v3/attention:
+    get:
+      tags: [ESIR → PFR]
+      operationId: attention
+      summary: Liveness check
+      description: |
+        Checks that the PFR is reachable. Call it **before every `pin` and `invoices` request** on an L-PFR,
+        and send the next command only after a 200 response. Available on L-PFR and V-PFR; no auth on either.
+      responses:
+        "200":
+          description: PFR is available (empty body)
+
+  /api/v3/status:
+    get:
+      tags: [ESIR → PFR]
+      operationId: getStatus
+      summary: Get PFR status, tax rates and languages
+      description: |
+        Call it at startup and periodically. Check these fields:
+        - `isPinRequired` / gsc `1500` → ask for the PIN and call `/pin`.
+        - gsc `1300` → no smart card.
+        - `auditRequired` / gsc `1400` → 75% of the SE limit has been reached.
+
+        Cache `currentTaxRates`: **the ESIR must never use other tax rates**.
+
+        L-PFR only: `isPinRequired`, `auditRequired`, `lastInvoiceNumber`, `protocolVersion`, versions, `make`, `model`,
+        `deviceSerialNumber`, `mssc`, `gsc`. V-PFR requires the `PAC` header and a client certificate.
+      parameters:
+        - $ref: "#/components/parameters/PAC"
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StatusResponse" }
+              examples:
+                lpfrPinRequired:
+                  summary: L-PFR, PIN required
+                  value:
+                    isPinRequired: true
+                    auditRequired: false
+                    sdcDateTime: "2026-11-28T10:15:00.000+01:00"
+                    lastInvoiceNumber: "Y9ANWU3Y-Y9ANWU3Y-150"
+                    protocolVersion: "1.0.0.0"
+                    secureElementVersion: "3.1.1"
+                    hardwareVersion: "1.0.0.0"
+                    softwareVersion: "1.0.0.0"
+                    deviceSerialNumber: "01-0001-SN000001"
+                    make: "ExampleLPFR"
+                    model: "LPFR-1"
+                    mssc: []
+                    gsc: ["1500"]
+                    supportedLanguages: ["sr-Cyrl-RS", "en-US"]
+                    uid: "Y9ANWU3Y"
+                    taxCoreApi: "https://api.sandbox.suf.purs.gov.rs/"
+                    currentTaxRates: &taxGroup
+                      validFrom: "2024-01-01T00:00:00Z"
+                      groupId: 6
+                      taxCategories:
+                        - name: "ПДВ"
+                          categoryType: 0
+                          orderId: 1
+                          taxRates:
+                            - { rate: 20, label: "Ђ" }
+                            - { rate: 10, label: "Е" }
+                        - name: "ПДВ ослобођено"
+                          categoryType: 0
+                          orderId: 2
+                          taxRates:
+                            - { rate: 0, label: "Г" }
+                        - name: "Без ПДВ"
+                          categoryType: 0
+                          orderId: 3
+                          taxRates:
+                            - { rate: 0, label: "А" }
+                    allTaxRates: [*taxGroup]
+                lpfrReady:
+                  summary: L-PFR, ready (PIN OK)
+                  value:
+                    isPinRequired: false
+                    auditRequired: false
+                    sdcDateTime: "2026-11-28T10:16:00.000+01:00"
+                    lastInvoiceNumber: "Y9ANWU3Y-Y9ANWU3Y-150"
+                    protocolVersion: "1.0.0.0"
+                    deviceSerialNumber: "01-0001-SN000001"
+                    make: "ExampleLPFR"
+                    model: "LPFR-1"
+                    mssc: []
+                    gsc: ["0000"]
+                    supportedLanguages: ["sr-Cyrl-RS", "en-US"]
+                    uid: "Y9ANWU3Y"
+                    taxCoreApi: "https://api.sandbox.suf.purs.gov.rs/"
+                    currentTaxRates: *taxGroup
+                    allTaxRates: [*taxGroup]
+                vpfr:
+                  summary: V-PFR
+                  value:
+                    sdcDateTime: "2026-11-28T10:15:00.000+01:00"
+                    supportedLanguages: ["sr-Cyrl-RS", "en-US"]
+                    uid: "Y9ANWU3Y"
+                    taxCoreApi: "https://api.sandbox.suf.purs.gov.rs/"
+                    currentTaxRates: *taxGroup
+                    allTaxRates: [*taxGroup]
+
+  /api/v3/pin:
+    post:
+      tags: [ESIR → PFR]
+      operationId: verifyPin
+      summary: Verify smart card PIN (L-PFR only)
+      description: |
+        The body is the 4-digit PIN as a JSON string. The response is a status-code string.
+        On `"0100"` the L-PFR keeps the PIN in RAM until the card is removed or the device restarts,
+        so send it again only when you get `1500`. Not available on V-PFR.
+
+        Response codes:
+        - `0100` PIN OK
+        - `2100` wrong PIN
+        - `2110` card locked (permanent)
+        - `1300` no card
+        - `2210` SE locked (audit needed)
+        - `2220` SE communication failed
+        - `2400` not configured
+        - `2806` bad PIN format
+        - `1999` undefined
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: string, pattern: "^[0-9]{4}$" }
+            example: "1234"
+      responses:
+        "200":
+          description: Status code
+          content:
+            application/json:
+              schema:
+                type: string
+                enum: ["0100", "2100", "2110", "1300", "2210", "2220", "2230", "2400", "2806", "1999"]
+              examples:
+                ok: { summary: PIN OK, value: "0100" }
+                wrong: { summary: Wrong PIN, value: "2100" }
+                locked: { summary: Card locked, value: "2110" }
+                noCard: { summary: No smart card, value: "1300" }
+
+  /api/v3/environment-parameters:
+    get:
+      tags: [ESIR → PFR]
+      operationId: getEnvironmentParameters
+      summary: Environment configuration via the PFR
+      description: |
+        Returns the same data as `GET /api/v3/configuration` on TaxCore.API, which the docs call the preferred source.
+        The field list may grow, so ignore unknown fields.
+      parameters:
+        - $ref: "#/components/parameters/PAC"
+      responses:
+        "200":
+          description: Environment parameters
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EnvironmentConfiguration" }
+              example: &envConfig
+                organizationName: "Пореска управа"
+                serverTimeZone: "Central Europe Standard Time"
+                street: "Саве Машковића 3-5"
+                city: "Београд"
+                country: "RS"
+                endpoints:
+                  taxpayerAdminPortal: "https://tap.sandbox.suf.purs.gov.rs/"
+                  taxCoreApi: "https://api.sandbox.suf.purs.gov.rs/"
+                  vsdc: "https://vsdc.sandbox.suf.purs.gov.rs/"
+                  root: "https://sandbox.suf.purs.gov.rs/v/?vl="
+                environmentName: "SANDBOX"
+                logo: "https://example.invalid/logo.png"
+                ntpServer: "http://0.europe.pool.ntp.org:80/"
+                supportedLanguages: ["sr-Cyrl-RS", "en-US"]
+
+  /api/v3/invoices:
+    post:
+      tags: [ESIR → PFR]
+      operationId: createInvoice
+      summary: Fiscalize (sign) an invoice
+      description: |
+        The ESIR sends the items and payments. The PFR validates them, calculates the taxes, signs with the secure element,
+        and returns everything that has to be printed. **Print or deliver it unchanged.**
+
+        - `invoiceType`: 0 Normal (Промет), 1 Proforma (Предрачун), 2 Copy (Копија), 3 Training (Обука), 4 Advance (Аванс)
+        - `transactionType`: 0 Sale (Продаја), 1 Refund (Рефундација)
+        - `paymentType`: 0 Other, 1 Cash, 2 Card, 3 Check, 4 WireTransfer, 5 Voucher, 6 MobileMoney
+
+        Enum values can be sent as names or numbers.
+
+        Serbian rules:
+        - Refunds and copies **require** `referentDocumentNumber` (the ПФР number of the original receipt).
+        - Refunds **require** `buyerId` (codebook prefix, e.g. `20:<ID card>`; `10:<own PIB>` when cancelling an error).
+        - `invoiceNumber` = "ЕСИР број" (`<approval ID>/<software version>`).
+        - Item names include the unit of measure.
+
+        After a timeout, call `GET /api/v3/invoices/{requestId}` before re-sending.
+      parameters:
+        - $ref: "#/components/parameters/PAC"
+        - name: RequestId
+          in: header
+          required: false
+          description: Unique per request (GUID without dashes recommended). Used to recover the result after a timeout. Max 32 characters.
+          schema: { type: string, maxLength: 32 }
+          example: "4c5730b50eb7b50e7a0292600a67ce16"
+        - name: Accept-Language
+          in: header
+          required: false
+          description: Languages from `status.supportedLanguages`, separated by `;`. Sets the journal language and formats. 406 if none is supported.
+          schema: { type: string }
+          example: "sr-Cyrl-RS;en-US"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InvoiceRequest" }
+            examples:
+              normalSale:
+                summary: Промет Продаја (ПП), cash + card
+                value:
+                  dateAndTimeOfIssue: "2026-11-28T10:20:00"
+                  cashier: "Јован"
+                  invoiceType: "Normal"
+                  transactionType: "Sale"
+                  invoiceNumber: "80/2.0.0"
+                  payment:
+                    - { amount: 200.00, paymentType: "Cash" }
+                    - { amount: 149.90, paymentType: "Card" }
+                  options: { omitQRCodeGen: "1", omitTextualRepresentation: "0" }
+                  items:
+                    - { gtin: "8600000000017", name: "Хлеб /ком", quantity: 2, unitPrice: 65.00, totalAmount: 130.00, labels: ["Е"] }
+                    - { name: "Цеђени сок /Лит.", quantity: 1.5, unitPrice: 146.60, totalAmount: 219.90, labels: ["Ђ"] }
+              normalRefund:
+                summary: Промет Рефундација (ПР), cash refund to a customer
+                value:
+                  cashier: "Јован"
+                  buyerId: "20:0023456"
+                  invoiceType: "Normal"
+                  transactionType: "Refund"
+                  invoiceNumber: "80/2.0.0"
+                  referentDocumentNumber: "Y9ANWU3Y-Y9ANWU3Y-151"
+                  referentDocumentDT: "2026-11-28T10:20:05.000+01:00"
+                  payment:
+                    - { amount: 219.90, paymentType: "Cash" }
+                  items:
+                    - { name: "Цеђени сок /Лит.", quantity: 1.5, unitPrice: 146.60, totalAmount: 219.90, labels: ["Ђ"] }
+              cancelError:
+                summary: Cancelling a wrong receipt (ПР with own PIB as buyer ID)
+                value:
+                  invoiceType: "Normal"
+                  transactionType: "Refund"
+                  buyerId: "10:111111111"
+                  invoiceNumber: "80/2.0.0"
+                  referentDocumentNumber: "Y9ANWU3Y-Y9ANWU3Y-151"
+                  referentDocumentDT: "2026-11-28T10:20:05.000+01:00"
+                  payment:
+                    - { amount: 349.90, paymentType: "Cash" }
+                  items:
+                    - { gtin: "8600000000017", name: "Хлеб /ком", quantity: 2, unitPrice: 65.00, totalAmount: 130.00, labels: ["Е"] }
+                    - { name: "Цеђени сок /Лит.", quantity: 1.5, unitPrice: 146.60, totalAmount: 219.90, labels: ["Ђ"] }
+              copyRefund:
+                summary: Копија Рефундација (КР), signed by the customer after a cash ПР
+                value:
+                  invoiceType: "Copy"
+                  transactionType: "Refund"
+                  buyerId: "20:0023456"
+                  invoiceNumber: "80/2.0.0"
+                  referentDocumentNumber: "Y9ANWU3Y-Y9ANWU3Y-152"
+                  referentDocumentDT: "2026-11-28T10:30:00.000+01:00"
+                  payment:
+                    - { amount: 219.90, paymentType: "Cash" }
+                  items:
+                    - { name: "Цеђени сок /Лит.", quantity: 1.5, unitPrice: 146.60, totalAmount: 219.90, labels: ["Ђ"] }
+              advanceSale:
+                summary: Аванс Продаја (АП), wire payment received earlier
+                value:
+                  dateAndTimeOfIssue: "2026-11-27T14:00:00"
+                  invoiceType: "Advance"
+                  transactionType: "Sale"
+                  invoiceNumber: "80/2.0.0"
+                  payment:
+                    - { amount: 3000, paymentType: "WireTransfer" }
+                  items:
+                    - { name: "10: Аванс", quantity: 1, unitPrice: 3000, totalAmount: 3000, labels: ["Ђ"] }
+      responses:
+        "200":
+          description: Signed invoice
+          headers:
+            RequestId:
+              description: Echo of the request's RequestId
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceResult" }
+              example: &invoiceResult
+                requestedBy: "Y9ANWU3Y"
+                signedBy: "Y9ANWU3Y"
+                sdcDateTime: "2026-11-28T10:20:05.000+01:00"
+                invoiceCounter: "124/151ПП"
+                invoiceCounterExtension: "ПП"
+                invoiceNumber: "Y9ANWU3Y-Y9ANWU3Y-151"
+                totalCounter: 151
+                transactionTypeCounter: 124
+                totalAmount: 349.90
+                taxGroupRevision: 6
+                businessName: "МГГХБ Д.О.О."
+                tin: "111111111"
+                locationName: "Продавница 1"
+                address: "Омладинских бригада 100"
+                district: "Нови Београд"
+                mrc: "01-0001-SN000001"
+                taxItems:
+                  - { categoryType: 0, label: "Ђ", amount: 36.65, rate: 20, categoryName: "ПДВ" }
+                  - { categoryType: 0, label: "Е", amount: 11.82, rate: 10, categoryName: "ПДВ" }
+                verificationUrl: "https://sandbox.suf.purs.gov.rs/v/?vl=A1k5QU5XVTNZWTlBTldVM1mXAAAA..."
+                verificationQRCode: null
+                journal: "=========== ФИСКАЛНИ РАЧУН ===========\n             111111111\n            МГГХБ Д.О.О.\n            Продавница 1\n       Омладинских бригада 100\n            Нови Београд\nКасир:                            Јован\nЕСИР број:                     80/2.0.0\n----------- ПРОМЕТ ПРОДАЈА -----------\nАртикли\n======================================\nНазив   Цена         Кол.        Укупно\nХлеб /ком (Е)\n        65,00           2        130,00\nЦеђени сок /Лит. (Ђ)\n       146,60         1,5        219,90\n--------------------------------------\nУкупан износ:                    349,90\nГотовина:                        200,00\nПлатна картица:                  149,90\n======================================\nОзнака     Име      Стопа         Порез\nЂ          ПДВ     20,00%         36,65\nЕ          ПДВ     10,00%         11,82\n--------------------------------------\nУкупан износ пореза:              48,47\n======================================\nПФР време:          28.11.2026. 10:20:05\nПФР број рачуна: Y9ANWU3Y-Y9ANWU3Y-151\nБројач рачуна:                124/151ПП\n======================================\n======== КРАЈ ФИСКАЛНОГ РАЧУНА =========\n"
+                messages: "Успешно"
+                encryptedInternalData: "bxe0nvRDi6C616JnwFTzrTOOJe9dVQzF..."
+                signature: "Akxp7T9UOUuvidwNoTHsQW3+S16CaWu/..."
+        "400":
+          description: Validation error. `modelState` lists the fields with error codes (see components → StatusCode).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelErrors" }
+              example:
+                message: "The request is invalid."
+                modelState:
+                  - { property: "items[0].labels[0]", errors: ["2310"] }
+                  - { property: "referentDocumentNumber", errors: ["2800"] }
+        "406":
+          description: None of the languages in Accept-Language is supported
+
+  /api/v3/invoices/{requestId}:
+    get:
+      tags: [ESIR → PFR]
+      operationId: getLastSignedInvoice
+      summary: Get the signed invoice by RequestId (timeout recovery)
+      description: |
+        If `POST /invoices` timed out, call this before re-sending. If an invoice is returned, use it and don't re-send.
+        If the response is `null`, it is safe to re-send.
+      parameters:
+        - $ref: "#/components/parameters/PAC"
+        - name: requestId
+          in: path
+          required: true
+          schema: { type: string, maxLength: 32 }
+          example: "4c5730b50eb7b50e7a0292600a67ce16"
+      responses:
+        "200":
+          description: The same structure as Create Invoice, or `null` if not found
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/InvoiceResult"
+                  - type: "null"
+              examples:
+                found: { summary: Found, value: *invoiceResult }
+                notFound: { summary: Not found, value: null }
+
+  # ───────────────────────────── L-PFR → SUF ─────────────────────────────
+  /api/v3/sdc/token:
+    get:
+      tags: [L-PFR → SUF]
+      operationId: requestAuthenticationToken
+      summary: Request an authentication token (client-certificate TLS)
+      description: |
+        The only call that uses the **client certificate** (read from the smart card's PKI applet, unlocked with the same PIN).
+        The token is valid for about 8 h. Requesting a new token while the current one is valid returns the same token.
+        Call it periodically; it also verifies the date and time.
+      responses:
+        "200":
+          description: Token
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TokenResponse" }
+              example:
+                token: "245ebd69-1438-4dc3-a65b-18f1a527f093"
+                expiresAt: "2026-11-28 18:15:00Z"
+
+  /api/v3/sdc/status:
+    put:
+      tags: [L-PFR → SUF]
+      operationId: notifyOnlineStatus
+      summary: Notify online status (every 1–5 min)
+      description: Body `true` (online) or `false` (going offline). Commands are returned only when the body is `true`.
+      security: [{ TaxCoreToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: boolean }
+            example: true
+      responses:
+        "200":
+          description: Pending commands (may be empty)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Command" }
+              example:
+                - commandId: "3930CEEF-F637-444D-8295-F629D6E482D3"
+                  type: 1
+                  payload: "0.europe.pool.ntp.org"
+                  uid: "Y9ANWU3Y"
+
+  /api/v3/sdc/commands:
+    get:
+      tags: [L-PFR → SUF]
+      operationId: getInitializationCommands
+      summary: Get initialization commands
+      description: Tax rates, verification URL, NTP server and TaxCore configuration for the smart card.
+      security: [{ TaxCoreToken: [] }]
+      responses:
+        "200":
+          description: Commands, to be executed in order
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Command" }
+              example:
+                - commandId: "A1B2C3D4-0000-4000-8000-000000000001"
+                  type: 0
+                  payload: "[{\"validFrom\":\"2024-01-01T00:00:00Z\",\"groupId\":6,\"taxCategories\":[{\"name\":\"ПДВ\",\"categoryType\":0,\"orderId\":1,\"taxRates\":[{\"rate\":20,\"label\":\"Ђ\"},{\"rate\":10,\"label\":\"Е\"}]}]}]"
+                  uid: "Y9ANWU3Y"
+                - commandId: "A1B2C3D4-0000-4000-8000-000000000002"
+                  type: 1
+                  payload: "0.europe.pool.ntp.org"
+                  uid: "Y9ANWU3Y"
+                - commandId: "A1B2C3D4-0000-4000-8000-000000000003"
+                  type: 2
+                  payload: "https://sandbox.suf.purs.gov.rs/v/?vl="
+                  uid: "Y9ANWU3Y"
+
+  /api/v3/sdc/commands/{commandId}:
+    put:
+      tags: [L-PFR → SUF]
+      operationId: notifyCommandProcessed
+      summary: Confirm that a command was executed
+      security: [{ TaxCoreToken: [] }]
+      parameters:
+        - name: commandId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+          example: "3930CEEF-F637-444D-8295-F629D6E482D3"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: boolean, description: "true = executed successfully" }
+            example: true
+      responses:
+        "200":
+          description: OK (empty body)
+
+  /api/v3/sdc/audit:
+    post:
+      tags: [L-PFR → SUF]
+      operationId: submitAuditPackage
+      summary: Submit one encrypted audit package (remote audit)
+      description: |
+        The L-PFR sends one package per signed invoice when it is online. The payload is AES-256 encrypted,
+        and the AES key is encrypted with the TaxCore public key from `/api/v3/encryption-certificate`.
+
+        How to handle `status`:
+        - **4** → delete the package locally.
+        - **1** → resubmit later.
+        - Any other value → neither delete nor resubmit (it's an error to investigate).
+      security: [{ TaxCoreToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuditPackage" }
+            example:
+              key: "VGhpcyBJcyBLZXkK..."
+              iv: "VGhpcyBJcyBJVgo..."
+              payload: "VGhpcyBJcyBQYXlsb2FkCg..."
+      responses:
+        "200":
+          description: Verification status + commands
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuditDataStatus" }
+              examples:
+                verified:
+                  summary: Verified (delete the package locally)
+                  value: { status: 4, commands: [] }
+                retry:
+                  summary: Cannot be stored (retry)
+                  value: { status: 1, commands: [] }
+
+  /api/v3/sdc/audit-proof:
+    post:
+      tags: [L-PFR → SUF]
+      operationId: submitAuditRequestPayload
+      summary: Start proof of audit (ARP)
+      description: |
+        `auditRequestPayload` is the Base64 of the 260 bytes returned by the Start Audit APDU. `sum` and `limit` come from the
+        Amount Status APDU. The proof of audit arrives later as command type 5 and is passed to the SE with End Audit.
+        The Serbian guide says not to call this more often than every 5 minutes.
+      security: [{ TaxCoreToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProofOfAuditRequest" }
+            example:
+              auditRequestPayload: "d4A/iLtwmDYeZyacm/nDlCF..."
+              sum: 11034
+              limit: 100000
+      responses:
+        "200":
+          description: OK (empty body)
+
+  # ───────────────────────────── Public TaxCore.API ─────────────────────────────
+  /api/v3/configuration:
+    get:
+      tags: [Public TaxCore.API]
+      operationId: getConfiguration
+      summary: Environment configuration
+      responses:
+        "200":
+          description: Same structure as environment-parameters
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EnvironmentConfiguration" }
+              example: *envConfig
+
+  /api/v3/tax-rates:
+    get:
+      tags: [Public TaxCore.API]
+      operationId: getTaxRates
+      summary: Current and all tax-rate groups
+      description: |
+        `allTaxRates` includes past and approved future groups, which is useful for refunds of older receipts.
+        The docs' example shows `currentTaxRates` as an array here, but as an object in `/status`.
+      responses:
+        "200":
+          description: Tax rates
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  currentTaxRates:
+                    type: array
+                    items: { $ref: "#/components/schemas/TaxRateGroup" }
+                  allTaxRates:
+                    type: array
+                    items: { $ref: "#/components/schemas/TaxRateGroup" }
+              example:
+                currentTaxRates: [*taxGroup]
+                allTaxRates: [*taxGroup]
+
+  /api/v3/environments:
+    get:
+      tags: [Public TaxCore.API]
+      operationId: getEnvironments
+      summary: List of environments
+      responses:
+        "200":
+          description: Environments
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Environment" }
+              example:
+                - { name: "Sandbox", url: "sandbox.suf.purs.gov.rs", description: "", environmentName: "SANDBOX" }
+
+  /api/v3/encryption-certificate:
+    get:
+      tags: [Public TaxCore.API]
+      operationId: getEncryptionCertificate
+      summary: TaxCore public key certificate (for encrypting audit packages)
+      responses:
+        "200":
+          description: Base64 X.509 certificate as a JSON string
+          content:
+            application/json:
+              schema: { type: string }
+              example: "MIIF8TCCBNmgAwIBAgIOH2Jcu+Xv1l8AAAAAJN4wDQYJKoZIhvcNAQELBQAw..."
+
+  /api/v3/additional-fields:
+    get:
+      tags: [Public TaxCore.API]
+      operationId: getAdditionalFields
+      summary: Additional invoice field definitions for the jurisdiction
+      description: Definitions of the fields allowed in `invoiceAdditionalFields`, `itemAdditionalFields` and `paymentAdditionalFields`.
+      responses:
+        "200":
+          description: Additional-field revisions
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdditionalFieldsResponse" }
+              example:
+                allRevisions: []
+
+components:
+  securitySchemes:
+    PAC:
+      type: apiKey
+      in: header
+      name: PAC
+      description: V-PFR only. The PAC code of the client certificate (sent together with client-certificate TLS).
+    TaxCoreToken:
+      type: apiKey
+      in: header
+      name: TaxCoreAuthenticationToken
+      description: The token from `GET /api/v3/sdc/token`.
+
+  parameters:
+    PAC:
+      name: PAC
+      in: header
+      required: false
+      description: "**V-PFR only**: the PAC code of the client certificate. Not used with an L-PFR."
+      schema: { type: string }
+      example: "ABC123"
+
+  schemas:
+    InvoiceType:
+      description: 0 Normal (Промет), 1 Proforma (Предрачун), 2 Copy (Копија), 3 Training (Обука), 4 Advance (Аванс). Can be sent as a name or a number.
+      oneOf:
+        - { type: string, enum: [Normal, Proforma, Copy, Training, Advance] }
+        - { type: integer, enum: [0, 1, 2, 3, 4] }
+    TransactionType:
+      description: 0 Sale (Продаја), 1 Refund (Рефундација)
+      oneOf:
+        - { type: string, enum: [Sale, Refund] }
+        - { type: integer, enum: [0, 1] }
+    PaymentType:
+      description: 0 Other (друго безготовинско), 1 Cash (готовина), 2 Card (платна картица), 3 Check (чек), 4 WireTransfer (пренос на рачун), 5 Voucher (ваучер), 6 MobileMoney (инстант плаћање)
+      oneOf:
+        - { type: string, enum: [Other, Cash, Card, Check, WireTransfer, Voucher, MobileMoney] }
+        - { type: integer, enum: [0, 1, 2, 3, 4, 5, 6] }
+
+    InvoiceRequest:
+      type: object
+      required: [invoiceType, transactionType, payment, items]
+      properties:
+        dateAndTimeOfIssue:
+          type: string
+          description: ESIR time (ISO 8601). Mandatory on АП when the payment date differs from the ПФР date.
+          example: "2026-11-28T10:20:00"
+        cashier: { type: string, maxLength: 50, description: Cashier identification }
+        buyerId:
+          type: string
+          maxLength: 20
+          description: |
+            ИД купца, as `<code>:<value>`. Mandatory on refunds.
+            Codes:
+            - `10` PIB
+            - `11` JMBG
+            - `12` PIB:JBKJS
+            - `13` pensioner card
+            - `20` ID card
+            - `21` refugee ID
+            - `22` EBS
+            - `23` domestic passport
+            - `30` foreign passport
+            - `31` diplomatic ID
+            - `32`–`36` foreign ID cards
+            - `40` foreign TIN
+          example: "10:123456789"
+        buyerCostCenterId:
+          type: string
+          maxLength: 50
+          description: |
+            Опционо поље купца, as `<code>:<value>`. Requires `buyerId`.
+            Codes:
+            - `20` СНПДВ
+            - `21` ЛНПДВ
+            - `30`–`33` ППО/ЗППО/МППО/ИППО-ПДВ
+            - `50` corporate card
+            - `60` period `ddmmyyyy_ddmmyyyy`
+          example: "50:6666666"
+        invoiceType: { $ref: "#/components/schemas/InvoiceType" }
+        transactionType: { $ref: "#/components/schemas/TransactionType" }
+        payment:
+          type: array
+          minItems: 1
+          description: One or more payments; split payments are allowed. For cash with change, send the amount that stays in the till.
+          items: { $ref: "#/components/schemas/Payment" }
+        invoiceNumber:
+          type: string
+          maxLength: 60
+          description: In Serbia, the "ЕСИР број" (`<approval ID>/<software version>`), printed on every receipt.
+          example: "80/2.0.0"
+        referentDocumentNumber:
+          type: [string, "null"]
+          maxLength: 50
+          description: ПФР number of the referenced receipt (`UID-UID-n`). Required for refunds, copies and advance chains.
+          example: "Y9ANWU3Y-Y9ANWU3Y-151"
+        referentDocumentDT:
+          type: [string, "null"]
+          description: ПФР time of the referenced receipt. The PFR then uses the tax rates in force on that date.
+        options:
+          type: object
+          properties:
+            omitQRCodeGen: { type: string, enum: ["0", "1"], description: "1 = don't return a QR image (the ESIR renders it from verificationUrl)" }
+            omitTextualRepresentation: { type: string, enum: ["0", "1"], description: "1 = don't return the journal" }
+        items:
+          type: array
+          minItems: 1
+          description: The PFR must accept at least 250 items.
+          items: { $ref: "#/components/schemas/Item" }
+
+    Item:
+      type: object
+      required: [name, quantity, unitPrice, totalAmount, labels]
+      properties:
+        gtin: { type: string, minLength: 8, maxLength: 14 }
+        name: { type: string, maxLength: 2048, description: "Includes the unit of measure, e.g. `Сок /Лит.`. Codebook prefixes `00:`, `10:`–`13:`, `20:`–`23:` apply in special cases." }
+        quantity: { type: number, minimum: 0.001, description: Up to 3 decimals }
+        unitPrice: { type: number, description: Gross unit price after any discount }
+        totalAmount: { type: number, description: Gross line total (unitPrice × quantity) after any discount }
+        labels:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: { type: string }
+          description: Tax labels from `/status` currentTaxRates, e.g. Ђ, Е, Г, А
+
+    Payment:
+      type: object
+      required: [amount, paymentType]
+      properties:
+        amount: { type: number }
+        paymentType: { $ref: "#/components/schemas/PaymentType" }
+
+    InvoiceResult:
+      type: object
+      properties:
+        requestedBy: { type: string, description: UID of the requesting secure element }
+        signedBy: { type: string, description: "UID of the signing SE (same as requestedBy on an L-PFR, different on a V-PFR)" }
+        sdcDateTime: { type: string, description: "ПФР време: the official receipt time" }
+        invoiceCounter: { type: string, description: "Бројач рачуна, e.g. 124/151ПП" }
+        invoiceCounterExtension: { type: string }
+        invoiceNumber: { type: string, description: "ПФР број рачуна: requestedBy-signedBy-totalCounter" }
+        totalCounter: { type: integer }
+        transactionTypeCounter: { type: integer }
+        totalAmount: { type: number }
+        taxGroupRevision: { type: integer }
+        taxItems:
+          type: array
+          items: { $ref: "#/components/schemas/TaxItem" }
+        verificationUrl: { type: string, description: Print as a QR code (40–50 mm) or as a link on electronic receipts }
+        verificationQRCode: { type: [string, "null"], description: Base64 GIF }
+        journal: { type: [string, "null"], description: Ready-to-print text receipt }
+        messages: { type: [string, "null"] }
+        businessName: { type: string }
+        tin: { type: string }
+        locationName: { type: string }
+        address: { type: string }
+        district: { type: string }
+        mrc: { type: string }
+        encryptedInternalData: { type: string }
+        signature: { type: string }
+
+    TaxItem:
+      type: object
+      properties:
+        label: { type: string }
+        categoryName: { type: string }
+        categoryType: { type: integer, description: "0 tax on net, 1 tax on total, 2 amount per quantity" }
+        rate: { type: number }
+        amount: { type: number }
+
+    StatusResponse:
+      type: object
+      properties:
+        isPinRequired: { type: boolean, description: L-PFR only }
+        auditRequired: { type: boolean, description: "L-PFR only: true at ≥ 75% of the SE limit" }
+        sdcDateTime: { type: string }
+        lastInvoiceNumber: { type: string, description: L-PFR only }
+        protocolVersion: { type: string }
+        secureElementVersion: { type: string }
+        hardwareVersion: { type: string }
+        softwareVersion: { type: string }
+        deviceSerialNumber: { type: string }
+        make: { type: string }
+        model: { type: string }
+        mssc: { type: array, items: { type: string }, description: Manufacturer-specific codes }
+        gsc: { type: array, items: { $ref: "#/components/schemas/StatusCode" }, description: General status codes }
+        supportedLanguages: { type: array, items: { type: string } }
+        uid: { type: string }
+        taxCoreApi: { type: string }
+        currentTaxRates: { $ref: "#/components/schemas/TaxRateGroup" }
+        allTaxRates: { type: array, items: { $ref: "#/components/schemas/TaxRateGroup" } }
+
+    TaxRateGroup:
+      type: object
+      properties:
+        validFrom: { type: string }
+        groupId: { type: integer, description: "Revision; on the same validFrom, the higher groupId wins" }
+        taxCategories:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              categoryType: { type: integer, description: "0 tax on net, 1 tax on total, 2 amount per quantity" }
+              orderId: { type: integer }
+              taxRates:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    rate: { type: number }
+                    label: { type: string }
+
+    EnvironmentConfiguration:
+      type: object
+      properties:
+        organizationName: { type: string }
+        serverTimeZone: { type: string }
+        street: { type: string }
+        city: { type: string }
+        country: { type: string }
+        endpoints:
+          type: object
+          properties:
+            taxpayerAdminPortal: { type: string }
+            taxCoreApi: { type: string }
+            vsdc: { type: string }
+            root: { type: string, description: Base of the verification URL }
+        environmentName: { type: string }
+        logo: { type: string }
+        ntpServer: { type: string }
+        supportedLanguages: { type: array, items: { type: string } }
+
+    ModelErrors:
+      type: object
+      properties:
+        message: { type: string, example: "The request is invalid." }
+        modelState:
+          type: array
+          items:
+            type: object
+            properties:
+              property: { type: string, description: "Path, e.g. items[0].labels[0]; empty if not field-specific" }
+              errors: { type: array, items: { $ref: "#/components/schemas/StatusCode" } }
+
+    StatusCode:
+      type: string
+      description: |
+        Info:
+        - `0000` all OK
+        - `0100` PIN OK
+        - `0210` internet available
+        - `0220` internet unavailable
+
+        Warnings:
+        - `1100` storage 90% full
+        - `1300` smart card not present
+        - `1400` audit required (75%)
+        - `1500` PIN required
+        - `1999` undefined warning
+
+        Errors:
+        - `2100` PIN not OK
+        - `2110` card locked
+        - `2210` SE locked
+        - `2220` SE communication failed
+        - `2230` SE protocol mismatch
+        - `2310` invalid tax labels
+        - `2400` not configured
+        - `2800` field required
+        - `2801` too long
+        - `2802` too short
+        - `2803` invalid length
+        - `2804` out of range
+        - `2805` invalid value
+        - `2806` invalid format
+        - `2807` list too short
+        - `2808` list too long
+        - `2809` SE certificate expired
+      example: "0000"
+
+    TokenResponse:
+      type: object
+      properties:
+        token: { type: string }
+        expiresAt: { type: string, description: UTC }
+
+    Command:
+      type: object
+      properties:
+        commandId: { type: string, format: uuid }
+        type:
+          type: integer
+          enum: [0, 1, 2, 4, 5, 7, 8]
+          description: |
+            - `0` SetTaxRates (payload: TaxRateGroup[] as a JSON string)
+            - `1` SetTimeServerUrl
+            - `2` SetVerificationUrl
+            - `4` TaxCorePublicKey (deprecated)
+            - `5` ForwardProofOfAudit (Base64 → End Audit APDU)
+            - `7` SetTaxCoreConfiguration (EnvironmentConfiguration JSON)
+            - `8` ForwardSecureElementDirective (Base64)
+        payload: { type: string, description: "JSON string or plain value, depending on type" }
+        uid: { type: string }
+
+    AuditPackage:
+      type: object
+      required: [key, iv, payload]
+      properties:
+        key: { type: string, description: AES-256 key encrypted with the TaxCore public key (Base64) }
+        iv: { type: string, description: AES IV (Base64) }
+        payload: { type: string, description: Encrypted audit data (Base64) }
+
+    AuditDataStatus:
+      type: object
+      properties:
+        status:
+          type: integer
+          description: |
+            - `4` verified → delete locally
+            - `1` cannot be stored → resubmit
+            - `0` invalid package
+            - `2` bad signature
+            - `3` bad internal data
+            - `5` bad tax group
+            - `6` certificate revoked
+            - `8` certificate not issued
+            - `24` bad MRC
+            - `67`/`68` time out of range
+            - `69` unknown label
+            - `70` bad CategoryOrderId
+            - `71` no payment
+            - `72` wrong TIN/UIDs
+            - `73`–`76` time tolerance exceeded
+            - `78` no verification URL
+        commands:
+          type: array
+          items: { $ref: "#/components/schemas/Command" }
+
+    ProofOfAuditRequest:
+      type: object
+      required: [auditRequestPayload, sum, limit]
+      properties:
+        auditRequestPayload: { type: string, description: Base64 of the 260-byte ARP from the Start Audit APDU }
+        sum: { type: integer, format: int64 }
+        limit: { type: integer, format: int64 }
+
+    Environment:
+      type: object
+      properties:
+        name: { type: string }
+        url: { type: string }
+        description: { type: string }
+        environmentName: { type: string }
+
+    AdditionalFieldsResponse:
+      type: object
+      required: [allRevisions]
+      properties:
+        currentRevision: { $ref: "#/components/schemas/AdditionalFieldsRevision" }
+        allRevisions:
+          type: array
+          items: { $ref: "#/components/schemas/AdditionalFieldsRevision" }
+    AdditionalFieldsRevision:
+      type: object
+      properties:
+        validFrom: { type: string }
+        revisionId: { type: string }
+        fields:
+          type: array
+          items:
+            type: object
+            properties:
+              key: { type: string, maxLength: 128 }
+              scope: { type: string, enum: [Invoice, Item, Payment] }
+              type: { type: string, enum: [String, Enum, Integer, Decimal, DateTime, Boolean] }
+              required: { type: boolean }
+              minLength: { type: integer }
+              maxLength: { type: integer }
+              pattern: { type: string }
+              enumValues: { type: array, items: { type: string } }
+              minValue: { type: string }
+              maxValue: { type: string }

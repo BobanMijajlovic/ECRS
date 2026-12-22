@@ -1,0 +1,33 @@
+The Sandbox environment is accessible to all registered EFD vendors. The Sandbox Environment exposes the same APIs and uses the same protocols as the Production environment.
+
+Requesting Additional Test Certificates
+After registering and obtaining a developer certificate, EFD Vendors can request additional testing certificates through the Developer Portal. Additional certificates are available as smart cards or digital certificates (PKCS11 format) and can be used for development, integration, and testing purposes. They enable vendors to validate both successful and failure scenarios, including certificate expiry, revocation, and other certificate-related workflows.
+The process of requiring additional certificates involves these steps:
+	1	EFD vendor registers for access to the Developer Portal through an official application form (see Registration to Developer Portal), and obtains a developer certificate.
+	2	EFD vendor uses the developer certificate obtained during registration to log in to their profile on the Developer Portal.
+	3	EFD vendor uses the Developer Portal to request the desired number of additional certificates (see Requesting additional certificates) for each registered location.
+	4	The request is reviewed, and if everything is in order, additional certificates are issued.
+	5	EFD vendor picks up the additional smart card certificate or receives the additional digital file certificate via email.
+Requesting Smart Cards
+EFD Vendors can obtain test smart cards and digital certificates (PKCS#11 format) to access Sandbox services and perform development, integration, and testing activities.
+To obtain test smart cards, follow these steps:
+	1	Primary contact applies for access to the Developer Portal through an official application form (see Registration to Developer Portal).
+	2	This application is verified, and if everything is in order, the enrollment request is sent to the primary contact by e-mail or SMS.
+	3	Primary contact enters the desired PIN code for their smart card.
+	4	The smart card is delivered to the Primary contact.
+	5	If additional smart cards are required, the Primary contact can submit a request using the Developer Portal on the Sandbox environment.
+
+Identification of Environment
+EFD development and testing take place in the Sandbox environment. Sandbox provides access to the same services and interfaces as the production environment but is intended exclusively for development, integration testing, and technical review activities.
+The production environment (sometimes referred to as the live environment) is used by taxpayers and other end users for day-to-day fiscal operations. Only accredited solutions can be used in production.
+ℹ️ Note:  Development, testing and technical review are all done in the Sandbox environment. The next step is the administrative review process, which enables getting accreditation for a specific country. Different countries have different system names, and every environment has its own URL.
+
+System name by country/state:
+	1	Fiji - VMS
+	2	Samoa – TIMS
+	3	Serbia - SUF
+	4	Rebulic of Srpska - SUF
+	5	Vanuatu - VSMS
+	6	Papua New Guinea - GMS
+	7	Eswatini - EEIS
+⚠️ Warning:  Because system names and service endpoints differ between jurisdictions, URLs, environment names, and related configuration values should not be hardcoded in applications, documentation, or user interfaces. Instead, they should be configurable or, in connected scenarios, derived from the digital certificate.

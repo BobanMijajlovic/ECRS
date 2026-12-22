@@ -1,0 +1,9 @@
+In this chapter, you need to select the type of connection your product will establish with an SDC service.
+There are two specific options:
+	•	Wireless connection (Wi-Fi) or
+	•	Ethernet / IP (HTTP Protocol)
+In addition, there is the option Other in case your connection type does not fit any of those categories.
+ℹ️ Note:  You can select more than one option.
+
+Initially, all options are marked as mandatory (red color).
+However, when you select at least one option and save the answer, the other ones become optional (gray color).

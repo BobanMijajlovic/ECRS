@@ -1,0 +1,49 @@
+Introduction
+After an E-SDC processes commands received from TaxCore.API, it will report the results of execution to TaxCore.API.
+	1	Add headers "Accept: application/json", "Content-Type: application/json", and a header that contains the authentication token;
+	2	Add a string “true” or "false" to the body of the request (depending on whether the E-SDC successfully processed commands);
+	3	Submit a PUT request to the endpoint below.
+
+v3 SDC-TaxCore.API protocol
+Click here to see the details of the v3 protocol
+
+Endpoints
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v3/sdc/commands/{commandId}
+https://api.sandbox.suf.purs.gov.rsapi/v3/sdc/commands/CC63C53D-205A-4CBF-AD0C-6617D42AE466
+
+ℹ️ Note:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code, and UI should not be hardcoded but configurable or extracted from a digital certificate.
+
+Method
+PUT
+
+Header
+Add the following HTTP headers to each request:
+	•	TaxCoreAuthenticationToken: <token-value-returned-from-Request-Authentication-Token-method>
+	•	Accept: application/json
+	•	Content-Type: application/json
+
+Authentication
+For authentication details, please refer to Authentication.
+
+Request
+true
+Example
+https://api.sandbox.taxcore.online/api/v3/sdc/commands/CC63C53D-205A-4CBF-AD0C-6617D42AE466
+
+Response
+HTTP 200 OK
+
+
+v4 SDC-TaxCore.API protocol
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Click here to see the details of the v4 protocol
+
+ℹ️ Note:  The v4 endpoints are the only difference compared to the v3 protocol. Everything else (including HTTP Method, Header, Authentication, Request, and Response details) remains the same as in v3.
+
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v4/sdc/commands/{commandId}
+https://api.sandbox.suf.purs.gov.rsapi/v4/sdc/commands/CC63C53D-205A-4CBF-AD0C-6617D42AE466

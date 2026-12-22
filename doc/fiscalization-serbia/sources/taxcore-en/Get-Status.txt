@@ -1,0 +1,605 @@
+This service is used to get status information from SDC.
+⚠️ Warning:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code and UI should not be hardcoded but configurable or extracted from a digital certificate.
+v3 POS-SDC protocol
+Click here to see the details of the v3 protocol
+
+Endpoints
+SDC
+Endpoint
+Example
+V-SDC
+<V-SDC_API_URL_obtained_from_certificate_as_explained_here>/api/v3/status
+https://vsdc.sandbox.suf.purs.gov.rs/api/v3/status
+E-SDC
+http://<E-SDC_ip_address>:<E-SDC_port>/api/v3/status
+http://192.168.88.112:8888/api/v3/status
+Method
+GET
+Header
+Add the following HTTP headers to each request:
+	•	Accept: application/json
+	•	PAC: <PAC_value> (PAC value for the provided client authentication certificate - only for V-SDC)
+Authentication
+V-SDC
+Use the client digital certificate for authentication with each request to V-SDC.Api.
+E-SDC
+E-SDC does not require client authentication.
+Request
+N/A
+Response
+JSON-formatted data in accordance with the table below.
+SDC
+Field
+Description
+Example
+E-SDC
+isPinRequired
+If PIN is not entered, or if a wrong PIN is entered in the previous attempt, this field shall be set to true; otherwise set to false
+true
+E-SDC
+auditRequired
+If Audit is required, this field shall be set to true. Audit is required if the Total Amount of all invoices is 75% or more of the Maximum Limit. Maximum Limit and Total Amount are obtained from the Secure element using Amount Status APDU command
+False
+if
+Total Amount is 1554879
+Maximum Limit is 9000000
+
+True
+If
+Total Amount is 7504899
+Maximum Limit is 10000000
+E-SDC, V-SDC
+sdcDateTime
+Current Local Date and Time in ISO 8601 format
+2017-08-30T11:53:05+13:00
+E-SDC
+lastInvoiceNumber
+Invoice number of the last invoice signed by this E-SDC.
+ORG674J1-ORG674J1-98637
+E-SDC
+protocolVersion
+Always return 1.0.0.0
+1.0.0.0
+E-SDC
+secureElementVersion
+Version obtained from the Secure element using Get Secure Element Version APDU command
+1.1.1
+E-SDC
+hardwareVersion
+Manufacturer-specific hardware version, if applicable
+1.2.7.21
+E-SDC
+softwareVersion
+Manufacturer-specific software version
+1.7.6.5
+E-SDC
+deviceSerialNumber
+Manufacturer-specific serial number of the E-SDC device in format of the Manufacturer Registration Code - MRC
+0108-0012-ASDJKA1SDJL2A
+E-SDC
+make
+Name of the manufacturer
+Acme
+E-SDC
+model
+Manufacturer-specific Model Name
+The Device 442
+E-SDC
+mssc
+Manufacturer-specific Errors, Warnings and info messages
+Array of error codes
+E-SDC
+gsc
+General Errors, Warnings and info messages defined in the Status and Error Codes section
+Array of error codes
+E-SDC, V-SDC
+supportedLanguages
+List of language-culture strings supported by SDC and intercepted with languages supported by specific environment, as per Get Environment Parameters. They define the language and data formats on the invoice journal.
+en-US
+E-SDC, V-SDC
+uid
+UID of the client certificate (V-SDC) or inserted smart card (E-SDC)
+TK7SV2AY
+E-SDC, V-SDC
+taxCoreApi
+Root URL of the TaxCore.API targeted by SDC
+https://api.sandbox.taxcore.dti.rs:443/
+E-SDC, V-SDC
+currentTaxRates
+An object of currently active tax rates
+An object containing validFrom date, group Id and the array of currently active tax categories
+E-SDC, V-SDC
+allTaxRates
+An array of all tax rates
+An array containing validFrom date, group Id and tax categories for each group
+Model
+GetStatusResponse {
+sdcDateTime (string, optional),
+
+supportedLanguages (Array[string], optional),
+
+uid (string, optional),
+
+taxCoreApi (string, optional),
+
+currentTaxRates (TaxRateGroup, optional),
+
+allTaxRates (Array[TaxRateGroup], optional)
+}
+Example for E-SDC
+{
+	"isPinRequired": true,
+	"auditRequired": false,
+	"sdcDateTime": "2021-07-14T18:21:11.3320963+02:00",
+	"lastInvoiceNumber": "CL4KBJCE-CL4KBJCE-1",
+	"protocolVersion": "1.0.0.0",
+	"hardwareVersion": "1.0.0.0",
+	"softwareVersion": "1.0.0.0",
+	"mssc": [
+		"6001"
+	],
+	"gsc": [
+		"0100"
+	],
+	"deviceSerialNumber": "99-3010-22222222",
+	"make": "ExampleSDC",
+	"model": "ExampleSDC",
+	"supportedLanguages": [
+		"en-US",
+	],
+	"uid": "TK7SV2AY",
+	"taxCoreApi": "https://api.sandbox.taxcore.dti.rs:443/",
+	"currentTaxRates": {
+		"validFrom": "2020-08-03T12:56:56",
+		"groupId": 2,
+		"taxCategories": [
+			{
+				"name": "ECAL",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 5,
+						"label": "D"
+					},
+					{
+						"rate": 11,
+						"label": "F"
+					}
+				],
+				"orderId": 1
+			},
+			{
+				"name": "N-TAX",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 0,
+						"label": "N"
+					}
+				],
+				"orderId": 2
+			},
+			{
+				"name": "PBL",
+				"categoryType": 2,
+				"taxRates": [
+					{
+						"rate": 0.5,
+						"label": "P"
+					}
+				],
+				"orderId": 3
+			},
+			{
+				"name": "STT",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 6,
+						"label": "E"
+					}
+				],
+				"orderId": 4
+			},
+			{
+				"name": "VAT",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 9,
+						"label": "A"
+					},
+					{
+						"rate": 0,
+						"label": "B"
+					}
+				],
+				"orderId": 5
+			},
+			{
+				"name": "VAT-EXCL",
+				"categoryType": 1,
+				"taxRates": [
+					{
+						"rate": 0,
+						"label": "C"
+					}
+				],
+				"orderId": 6
+			}
+		]
+	},
+	"allTaxRates": [
+		{
+			"validFrom": "2020-08-02T21:04:00",
+			"groupId": 1,
+			"taxCategories": [
+				{
+					"name": "ECAL",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 5,
+							"label": "D"
+						},
+						{
+							"rate": 11,
+							"label": "F"
+						}
+					],
+					"orderId": 1
+				},
+				{
+					"name": "N-TAX",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 0,
+							"label": "N"
+						}
+					],
+					"orderId": 2
+				},
+				{
+					"name": "PBL",
+					"categoryType": 2,
+					"taxRates": [
+						{
+							"rate": 0.2,
+							"label": "P"
+						}
+					],
+					"orderId": 3
+				},
+				{
+					"name": "STT",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 6,
+							"label": "E"
+						}
+					],
+					"orderId": 4
+				},
+				{
+					"name": "VAT",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 9,
+							"label": "A"
+						},
+						{
+							"rate": 0,
+							"label": "B"
+						}
+					],
+					"orderId": 5
+				},
+				{
+					"name": "VAT-EXCL",
+					"categoryType": 1,
+					"taxRates": [
+						{
+							"rate": 0,
+							"label": "C"
+						}
+					],
+					"orderId": 6
+				}
+			]
+		},
+		{
+			"validFrom": "2022-01-01T00:00:00Z",
+			"groupId": 3,
+			"taxCategories": [
+				{
+					"name": "ECAL",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 10,
+							"label": "F"
+						}
+					],
+					"orderId": 5
+				},
+				{
+					"name": "PB",
+					"categoryType": 2,
+					"taxRates": [
+						{
+							"rate": 0.1,
+							"label": "P"
+						}
+					],
+					"orderId": 6
+				},
+				{
+					"name": "STT",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 1,
+							"label": "E"
+						}
+					],
+					"orderId": 2
+				},
+				{
+					"name": "VAT",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 9,
+							"label": "A"
+						}
+					],
+					"orderId": 1
+				}
+			]
+		}
+	]
+}
+Example for V-SDC
+{
+	"sdcDateTime": "2021-07-14T18:21:11.3320963+02:00",
+	"supportedLanguages": [
+		"en-US",
+		"sr-Cyrl-RS"
+	],
+	"uid": "TK7SV2AY",
+	"taxCoreApi": "https://api.sandbox.taxcore.dti.rs:443/",
+	"currentTaxRates": {
+		"validFrom": "2020-08-03T12:56:56",
+		"groupId": 2,
+		"taxCategories": [
+			{
+				"name": "ECAL",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 5,
+						"label": "D"
+					},
+					{
+						"rate": 11,
+						"label": "F"
+					}
+				],
+				"orderId": 1
+			},
+			{
+				"name": "N-TAX",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 0,
+						"label": "N"
+					}
+				],
+				"orderId": 2
+			},
+			{
+				"name": "PBL",
+				"categoryType": 2,
+				"taxRates": [
+					{
+						"rate": 0.5,
+						"label": "P"
+					}
+				],
+				"orderId": 3
+			},
+			{
+				"name": "STT",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 6,
+						"label": "E"
+					}
+				],
+				"orderId": 4
+			},
+			{
+				"name": "VAT",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 9,
+						"label": "A"
+					},
+					{
+						"rate": 0,
+						"label": "B"
+					}
+				],
+				"orderId": 5
+			},
+			{
+				"name": "VAT-EXCL",
+				"categoryType": 1,
+				"taxRates": [
+					{
+						"rate": 0,
+						"label": "C"
+					}
+				],
+				"orderId": 6
+			}
+		]
+	},
+	"allTaxRates": [
+		{
+			"validFrom": "2020-08-02T21:04:00",
+			"groupId": 1,
+			"taxCategories": [
+				{
+					"name": "ECAL",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 5,
+							"label": "D"
+						},
+						{
+							"rate": 11,
+							"label": "F"
+						}
+					],
+					"orderId": 1
+				},
+				{
+					"name": "N-TAX",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 0,
+							"label": "N"
+						}
+					],
+					"orderId": 2
+				},
+				{
+					"name": "PBL",
+					"categoryType": 2,
+					"taxRates": [
+						{
+							"rate": 0.2,
+							"label": "P"
+						}
+					],
+					"orderId": 3
+				},
+				{
+					"name": "STT",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 6,
+							"label": "E"
+						}
+					],
+					"orderId": 4
+				},
+				{
+					"name": "VAT",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 9,
+							"label": "A"
+						},
+						{
+							"rate": 0,
+							"label": "B"
+						}
+					],
+					"orderId": 5
+				},
+				{
+					"name": "VAT-EXCL",
+					"categoryType": 1,
+					"taxRates": [
+						{
+							"rate": 0,
+							"label": "C"
+						}
+					],
+					"orderId": 6
+				}
+			]
+		},
+		{
+			"validFrom": "2022-01-01T00:00:00Z",
+			"groupId": 3,
+			"taxCategories": [
+				{
+					"name": "ECAL",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 10,
+							"label": "F"
+						}
+					],
+					"orderId": 5
+				},
+				{
+					"name": "PB",
+					"categoryType": 2,
+					"taxRates": [
+						{
+							"rate": 0.1,
+							"label": "P"
+						}
+					],
+					"orderId": 6
+				},
+				{
+					"name": "STT",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 1,
+							"label": "E"
+						}
+					],
+					"orderId": 2
+				},
+				{
+					"name": "VAT",
+					"categoryType": 0,
+					"taxRates": [
+						{
+							"rate": 9,
+							"label": "A"
+						}
+					],
+					"orderId": 1
+				}
+			]
+		}
+	]
+}
+
+
+v4 POS-SDC protocol
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Click here to see the details of the v4 protocol
+
+ℹ️ Note:  The v4 endpoints are the only difference compared to the v3 protocol. Everything else (including HTTP Method, Header, Authentication and Response details) remains the same as in v3.
+
+Endpoints
+SDC
+Endpoint
+Example
+V-SDC
+<V-SDC_API_URL_obtained_from_certificate_as_explained_here>/api/v4/status
+https://vsdc.sandbox.suf.purs.gov.rs/api/v4/status
+E-SDC
+http://<E-SDC_ip_address>:<E-SDC_port>/api/v4/status
+http://192.168.88.112:8888/api/v4/status

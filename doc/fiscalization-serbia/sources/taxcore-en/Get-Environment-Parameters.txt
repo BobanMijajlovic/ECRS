@@ -1,0 +1,88 @@
+This service returns information about environment configuration. The same parameters can also be obtained directly from TaxCore.API with more accuracy, as SDCs' accuracy depends on their synchronization frequency. The fields list in the Response can grow, adding additional information, so integrators should keep that in mind.
+⚠️ Warning:  Development, testing and, technical review are all done in the Sandbox environment. The next step is the administrative review process, which enables getting accreditation for a specific country.  Different countries have different environment names, and every environment has its own URL (see Environments). For this reason, URLs and names in your documentation, code and UI should not be hardcoded but configurable or extracted from a digital certificate.
+v3 POS-SDC protocol
+Click here to see the details of the v3 protocol
+
+Endpoints
+SDC
+Endpoint
+Example
+V-SDC
+<V-SDC_API_URL_obtained_from_certificate_as_explained_here>/api/v3/environment-parameters
+https://vsdc.sandbox.suf.purs.gov.rs/api/v3/environment-parameters
+E-SDC
+http://<ESDC_ip_address>:<ESDC_port>/api/v3/environment-parameters
+http://192.168.88.112:8888/api/v3/environment-parameters
+HTTP Method
+GET
+Header
+Add the following HTTP headers to each request:
+	•	Accept: application/json
+	•	PAC: <PAC_value> (PAC value for the provided client authentication certificate - only for V-SDC)
+Authentication
+V-SDC
+Use the client digital certificate for authentication with each request to V-SDC.Api.
+E-SDC
+E-SDC does not require client authentication.
+Response
+Field
+Description
+organizationName
+Name of the tax authority organization
+serverTimeZone
+Time zone of the server location
+street
+Tax authority street address
+city
+Tax authority city
+country
+Tax authority country
+endpoints
+List of available endpoints
+environmentName
+Name of the environment
+logo
+Link to the tax authority's official logo
+ntpServer
+NTP server used for time synchronization
+supportedLanguages
+Supported language(s) for the environment
+Response Example (not specific for any environment)
+{
+  "organizationName": "Data Tech International",
+  "serverTimeZone": "Fiji Standard Time",
+  "street": "Kruzni put 7",
+  "city": "Belgrade",
+  "country": "RS",
+  "endpoints": {
+    "taxpayerAdminPortal": "https://tap.sandbox.taxcore.dti.rs:443/",
+    "taxCoreApi": "https://api.sandbox.taxcore.dti.rs:443/",
+    "vsdc": "https://vsdc.sandbox.taxcore.dti.rs:443/",
+    "root": "https://frontendui.sandbox.taxcore.dti.rs:443/v/?vl="
+  },
+  "environmentName": "SANDBOX",
+  "logo": "https://i.imgur.com:443/tg5ad6O.png",
+  "ntpServer": "http://0.europe.pool.ntp.org:80/",
+  "supportedLanguages": [
+    "en-US",
+  ]
+}
+
+
+v4 POS-SDC protocol
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Click here to see the details of the v4 protocol
+
+ℹ️ Note:  The v4 endpoints are the only difference compared to the v3 protocol. Everything else (including HTTP Method, Header, Authentication and Response details) remains the same as in v3.
+
+Endpoints
+SDC
+Endpoint
+Example
+V-SDC
+<V-SDC_API_URL_obtained_from_certificate_as_explained_here>/api/v4/environment-parameters
+https://vsdc.sandbox.suf.purs.gov.rs/api/v4/environment-parameters
+E-SDC
+http://<ESDC_ip_address>:<ESDC_port>/api/v4/environment-parameters
+http://192.168.88.112:8888/api/v4/environment-parameters

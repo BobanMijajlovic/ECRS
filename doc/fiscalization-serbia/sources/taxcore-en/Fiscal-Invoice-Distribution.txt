@@ -1,0 +1,9 @@
+Questions in this chapter refer to the manner in which your product can issue (distribute) invoices.
+There are two specific options. If you select them, you must provide a reference to your user manual:
+	•	Paper
+	•	Electronic (e-mail, SMS, chat platforms, or anything alike)
+In addition, there is the option Other in case your invoice distribution type does not fit any of those categories. In this case, you will need to provide both the description of your distribution type and the reference to your User Manual.
+ℹ️ Note:  You can select more than one option.
+
+Initially, all options are marked as mandatory (red color).
+However, when you select at least one option, type in your reference to your user documentation, and save the answers, the others become optional (gray color).

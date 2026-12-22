@@ -1,0 +1,12 @@
+{
+  "requestedBy": "Y9ANWU3Y",
+  "signedBy": "Y9ANWU3Y",
+  "sdcDateTime": "2026-12-05T10:15:12.000+01:00",
+  "invoiceCounter": "1/41ПР",
+  "invoiceCounterExtension": "ПР",
+  "invoiceNumber": "Y9ANWU3Y-Y9ANWU3Y-41",
+  "totalAmount": 9998.00,
+  "taxItems": [
+    { "label": "Ђ", "rate": 20.00, "amount": 1666.33 }
+  ]
+}

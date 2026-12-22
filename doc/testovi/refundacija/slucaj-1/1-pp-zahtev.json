@@ -1,0 +1,33 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 0,
+  "transactionType": 0,
+  "invoiceNumber": "123/1.0",
+  "payment": [
+    { "amount": 40000.00, "paymentType": 2 },
+    { "amount": 17993.00, "paymentType": 1 }
+  ],
+  "items": [
+    {
+      "name": "Stolica Oslo",
+      "quantity": 6,
+      "unitPrice": 4999.00,
+      "labels": ["Ђ"],
+      "totalAmount": 29994.00
+    },
+    {
+      "name": "Sto Oslo",
+      "quantity": 1,
+      "unitPrice": 24999.00,
+      "labels": ["Ђ"],
+      "totalAmount": 24999.00
+    },
+    {
+      "name": "Štof Lana /m",
+      "quantity": 2.5,
+      "unitPrice": 1200.00,
+      "labels": ["Ђ"],
+      "totalAmount": 3000.00
+    }
+  ]
+}

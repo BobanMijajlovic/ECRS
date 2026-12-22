@@ -1,0 +1,21 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 2,
+  "transactionType": 1,
+  "invoiceNumber": "123/1.0",
+  "buyerId": "20:012345678",
+  "referentDocumentNumber": "Y9ANWU3Y-Y9ANWU3Y-41",
+  "referentDocumentDT": "2026-12-05T10:15:12.000+01:00",
+  "payment": [
+    { "amount": 9998.00, "paymentType": 1 }
+  ],
+  "items": [
+    {
+      "name": "Stolica Oslo",
+      "quantity": 2,
+      "unitPrice": 4999.00,
+      "labels": ["Ђ"],
+      "totalAmount": 9998.00
+    }
+  ]
+}

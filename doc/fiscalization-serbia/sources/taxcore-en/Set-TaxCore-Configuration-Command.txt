@@ -1,0 +1,46 @@
+This command's payload contains information about environment configuration. E-SDC stores this information locally and provides it to POS on demand. The same parameters can also be obtained from TaxCore.API. Payload is JSON structure as defined below.
+ℹ️ Note:  This command is an initialization command during E-SDC's first communication with the Tax Service system. After that, it is an update command for every next communication.
+
+Field
+Description
+organizationName
+Name of the Tax Authority organization
+serverTimeZone
+Time zone of the server location
+street
+Tax Authority street address
+city
+Tax Authority city
+country
+Tax Authority country
+endpoints
+List of available endpoints
+environmentName
+Name of the environment
+logo
+Link to the Tax Authority's official logo
+ntpServer
+NTP server used for time synchronization
+supportedLanguages
+List of language-culture strings supported by TaxCore
+Example
+{
+  "organizationName": "Data Tech International",
+  "serverTimeZone": "Fiji Standard Time",
+  "street": "Kruzni put 7",
+  "city": "Belgrade",
+  "country": "RS",
+  "endpoints": {
+    "taxpayerAdminPortal": "https://tap.sandbox.taxcore.dti.rs:443/",
+    "taxCoreApi": "https://api.sandbox.taxcore.dti.rs:443/",
+    "vsdc": "https://vsdc.sandbox.taxcore.dti.rs:443/",
+    "root": "https://frontendui.sandbox.taxcore.dti.rs:443/v/?vl="
+  },
+  "environmentName": "SANDBOX",
+  "logo": "https://i.imgur.com:443/tg5ad6O.png",
+  "ntpServer": "http://0.europe.pool.ntp.org:80/",
+  "supportedLanguages": [
+    "en-US",
+    "sr-Cyrl-RS"
+  ]
+}

@@ -1,0 +1,1988 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "C1280-Naplata.dc.html": {
+      "h": 800,
+      "page": "prodaja",
+      "title": "Srednji 1280×800 · Naplata · provera (10,1″ POS)",
+      "w": 1280,
+      "x": 1360,
+      "y": 8400
+    },
+    "C1280-Prodaja.dc.html": {
+      "h": 800,
+      "page": "prodaja",
+      "title": "Srednji 1280×800 · Prodaja · provera (10,1″ POS)",
+      "w": 1280,
+      "x": 0,
+      "y": 8400
+    },
+    "M-Artikal.dc.html": {
+      "h": 844,
+      "page": "artikli",
+      "title": "Telefon · Novi artikal",
+      "w": 390,
+      "x": 4550,
+      "y": 1580
+    },
+    "M-Artikli.dc.html": {
+      "h": 844,
+      "page": "artikli",
+      "title": "Telefon · Artikli",
+      "w": 390,
+      "x": 4550,
+      "y": 0
+    },
+    "M-Avans-Dodaj-Ukloni.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · Dodaj artikle: potvrda uklanjanja artikla (K1-15, Sto)",
+      "w": 390,
+      "x": 9110,
+      "y": 4400
+    },
+    "M-Avans-Dodaj.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · Dodaj artikle: Veži za K1-12, novi artikli „novo“",
+      "w": 390,
+      "x": 9110,
+      "y": 3400
+    },
+    "M-Avans-Isporuka-Naplata.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · Isporuka robe: naplata, avans −700,00, gotovina 300,00",
+      "w": 390,
+      "x": 12942,
+      "y": 5400
+    },
+    "M-Avans-Isporuka-Visak.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · Isporuka robe: „Na avansu ostaje 100,00“",
+      "w": 390,
+      "x": 11026,
+      "y": 5400
+    },
+    "M-Avans-Isporuka.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · Isporuka robe: račun sa svim artiklima avansa K1-15",
+      "w": 390,
+      "x": 9110,
+      "y": 5400
+    },
+    "M-Avans-Naplata.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · naplata virmanom, Uplaćeno dana, Napomena",
+      "w": 390,
+      "x": 3362,
+      "y": 3400
+    },
+    "M-Avans-Otkazi-Uplatu.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · otkaži jednu uplatu",
+      "w": 390,
+      "x": 7194,
+      "y": 3400
+    },
+    "M-Avans-Otkazi.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · Otkaži avans",
+      "w": 390,
+      "x": 5278,
+      "y": 3400
+    },
+    "M-Avans-Otvoren-K1-12.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans K1-12 · otvoren klikom na povezan avans u Stavkama računa",
+      "w": 390,
+      "x": 4338,
+      "y": 6400
+    },
+    "M-Avans-Otvoren-K1-14.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans K1-14 · otvoren klikom na povezan avans u Stavkama računa",
+      "w": 390,
+      "x": 4808,
+      "y": 6400
+    },
+    "M-Avans-Otvoren-K1-15.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans K1-15 · otvoren klikom na povezan avans u Stavkama računa",
+      "w": 390,
+      "x": 5278,
+      "y": 6400
+    },
+    "M-Avans-Prodaja.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · novi avans (iz menija Avansi, + NOVI), iznos avansa",
+      "w": 390,
+      "x": 2892,
+      "y": 3400
+    },
+    "M-Avans-Skener.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · skeniran prvi račun",
+      "w": 390,
+      "x": 5000,
+      "y": 0
+    },
+    "M-Avans-Ukloni.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · Ukloni artikal sa liste",
+      "w": 390,
+      "x": 11026,
+      "y": 3400
+    },
+    "M-Avans-Uplata-Lanac.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · datum raniji od povezanog avansa",
+      "w": 390,
+      "x": 6254,
+      "y": 2400
+    },
+    "M-Avans-Uplata-Preko.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · uplata veća od preostalog, pitanje",
+      "w": 390,
+      "x": 8170,
+      "y": 2400
+    },
+    "M-Avans-Uplata.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avans · nova uplata, datum uplate",
+      "w": 390,
+      "x": 2892,
+      "y": 2400
+    },
+    "M-Avans.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Telefon · Avansi (meni) · pretraga, tabovi Artikli / Računi, + NOVI",
+      "w": 390,
+      "x": 4550,
+      "y": 0
+    },
+    "M-BrziIzbor-Brisanje.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Brzi izbor · brisanje grupe",
+      "w": 390,
+      "x": 6350,
+      "y": 4600
+    },
+    "M-BrziIzbor-Dodaj.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Brzi izbor · dodaj artikal",
+      "w": 390,
+      "x": 5900,
+      "y": 4600
+    },
+    "M-BrziIzbor-Grupa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Brzi izbor · kartice grupe",
+      "w": 390,
+      "x": 5000,
+      "y": 4600
+    },
+    "M-BrziIzbor-Kartica.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Brzi izbor · izmena kartice",
+      "w": 390,
+      "x": 5450,
+      "y": 4600
+    },
+    "M-BrziIzbor.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Brzi izbor · grupe",
+      "w": 390,
+      "x": 4550,
+      "y": 4600
+    },
+    "M-Izmena.dc.html": {
+      "h": 844,
+      "page": "prodaja",
+      "title": "Telefon · Izmena stavke (modal)",
+      "w": 390,
+      "x": 4550,
+      "y": 1400
+    },
+    "M-IzvArtikli-Prazno.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Izveštaj artikala · bez rezultata",
+      "w": 390,
+      "x": 5450,
+      "y": 3160
+    },
+    "M-IzvArtikli-Pretraga.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Izveštaj artikala · pretraga",
+      "w": 390,
+      "x": 5000,
+      "y": 3160
+    },
+    "M-IzvArtikli.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Izveštaj artikala · danas",
+      "w": 390,
+      "x": 4550,
+      "y": 3160
+    },
+    "M-IzvFinansije-Mali.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Mali telefon 360×640 · Finansijski",
+      "w": 360,
+      "x": 5900,
+      "y": 1580
+    },
+    "M-IzvFinansije-Mesec.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Finansijski · prošli mesec",
+      "w": 390,
+      "x": 5000,
+      "y": 1580
+    },
+    "M-IzvFinansije-Period.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Finansijski · od – do",
+      "w": 390,
+      "x": 5450,
+      "y": 1580
+    },
+    "M-IzvFinansije.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Finansijski · danas",
+      "w": 390,
+      "x": 4550,
+      "y": 1580
+    },
+    "M-Izvestaj-Jedan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Rad kasira · jedan kasir, smene",
+      "w": 390,
+      "x": 5450,
+      "y": 0
+    },
+    "M-Izvestaj-Kasiri.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Rad kasira · izbor kasira",
+      "w": 390,
+      "x": 5000,
+      "y": 0
+    },
+    "M-Izvestaj-Mesec.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Rad kasira · prošli mesec, bez kasira",
+      "w": 390,
+      "x": 5900,
+      "y": 0
+    },
+    "M-Izvestaj.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Rad kasira · danas, svi",
+      "w": 390,
+      "x": 4550,
+      "y": 0
+    },
+    "M-Kartica-Mali.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali telefon 360×640 · Kartica",
+      "w": 360,
+      "x": 5900,
+      "y": 6180
+    },
+    "M-Kartica-Spremno.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Kartica · spremno za zamenu",
+      "w": 390,
+      "x": 5450,
+      "y": 6180
+    },
+    "M-Kartica-Zamena.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Kartica · pre zamene",
+      "w": 390,
+      "x": 5000,
+      "y": 6180
+    },
+    "M-Kartica.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Kartica · podaci i slanje",
+      "w": 390,
+      "x": 4550,
+      "y": 6180
+    },
+    "M-Kasir-Novi.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Telefon · Kasir · novi kasir",
+      "w": 390,
+      "x": 5000,
+      "y": 1580
+    },
+    "M-Kasir-Zauzet.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Telefon · Kasir · PIN zauzet",
+      "w": 390,
+      "x": 5450,
+      "y": 1580
+    },
+    "M-Kasir.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Telefon · Kasir · izmena",
+      "w": 390,
+      "x": 4550,
+      "y": 1580
+    },
+    "M-Kasiri-Iskljuceno.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Telefon · Kasiri · prijava isključena",
+      "w": 390,
+      "x": 5000,
+      "y": 0
+    },
+    "M-Kasiri-Mali.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Mali telefon 360×640 · Kasiri",
+      "w": 360,
+      "x": 5450,
+      "y": 0
+    },
+    "M-Kasiri.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Telefon · Kasiri · prijava uključena",
+      "w": 390,
+      "x": 4550,
+      "y": 0
+    },
+    "M-Naplata-Deo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Naplata · delimično plaćeno",
+      "w": 390,
+      "x": 5000,
+      "y": 3020
+    },
+    "M-Naplata-Kupac.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Naplata · KUPAC: postojeći kupac PIB, promena vrste briše broj",
+      "w": 390,
+      "x": 6350,
+      "y": 3020
+    },
+    "M-Naplata-Kusur.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Naplata · plaćeno, kusur",
+      "w": 390,
+      "x": 5450,
+      "y": 3020
+    },
+    "M-Naplata-Mali.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali telefon 360×640 · Naplata",
+      "w": 360,
+      "x": 6800,
+      "y": 3020
+    },
+    "M-Naplata-Placanja.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Naplata · PLAĆANJA",
+      "w": 390,
+      "x": 5900,
+      "y": 3020
+    },
+    "M-Naplata.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Naplata · početak",
+      "w": 390,
+      "x": 4550,
+      "y": 3020
+    },
+    "M-Povracaj-Gotovo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Povraćaj · izdato, gotovina",
+      "w": 390,
+      "x": 5900,
+      "y": 0
+    },
+    "M-Povracaj-Izuzetak.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Povraćaj · izuzetak: upozorenje",
+      "w": 390,
+      "x": 7250,
+      "y": 0
+    },
+    "M-Povracaj-Mali.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Mali telefon 360×640 · Povraćaj",
+      "w": 360,
+      "x": 6350,
+      "y": 0
+    },
+    "M-Povracaj-Podeljeno.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Povraćaj · kartica i gotovina",
+      "w": 390,
+      "x": 6800,
+      "y": 0
+    },
+    "M-Povracaj-Ponistavanje.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Povraćaj · greška na računu",
+      "w": 390,
+      "x": 5450,
+      "y": 0
+    },
+    "M-Povracaj-Trazi.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Povraćaj · izbor računa",
+      "w": 390,
+      "x": 5000,
+      "y": 0
+    },
+    "M-Povracaj.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Povraćaj · vraćanje robe",
+      "w": 390,
+      "x": 4550,
+      "y": 0
+    },
+    "M-Prijava-Greska.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Prijava · pogrešan PIN",
+      "w": 390,
+      "x": 5450,
+      "y": -1800
+    },
+    "M-Prijava-Mali.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali telefon 360×640 · Prijava",
+      "w": 360,
+      "x": 5900,
+      "y": -1800
+    },
+    "M-Prijava-Prva.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Prijava · prva prijava danas",
+      "w": 390,
+      "x": 5000,
+      "y": -1800
+    },
+    "M-Prijava.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Prijava · kasir prijavljen",
+      "w": 390,
+      "x": 4550,
+      "y": -1800
+    },
+    "M-Prodaja-Artikli.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Prodaja · artikli",
+      "w": 390,
+      "x": 5000,
+      "y": -220
+    },
+    "M-Prodaja-Mali.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali telefon 360×640 · Prodaja",
+      "w": 360,
+      "x": 5900,
+      "y": -220
+    },
+    "M-Prodaja-Racun.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Prodaja · račun",
+      "w": 390,
+      "x": 5450,
+      "y": -220
+    },
+    "M-Prodaja.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Prodaja",
+      "w": 390,
+      "x": 4550,
+      "y": -220
+    },
+    "M-Racuni-Kupac.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Računi · kupac i niz avansa",
+      "w": 390,
+      "x": 5000,
+      "y": 2468
+    },
+    "M-Racuni-Mali.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Mali telefon 360×640 · Računi",
+      "w": 360,
+      "x": 5900,
+      "y": 2468
+    },
+    "M-Racuni-Racun.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Računi · jedan račun (kopija, povraćaj)",
+      "w": 390,
+      "x": 5450,
+      "y": 2468
+    },
+    "M-Racuni.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Telefon · Računi · lista sa filterima",
+      "w": 390,
+      "x": 4550,
+      "y": 2468
+    },
+    "M-Vise.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Telefon · Više (meni)",
+      "w": 390,
+      "x": 6350,
+      "y": -220
+    },
+    "M-Zakljucak-BezPrometa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Zaključak dana · kasa bez prometa",
+      "w": 390,
+      "x": 6350,
+      "y": 4740
+    },
+    "M-Zakljucak-Isecak.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Zaključak dana · presek stanja (isečak)",
+      "w": 390,
+      "x": 5450,
+      "y": 4740
+    },
+    "M-Zakljucak-Potvrda.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Zaključak dana · potvrda",
+      "w": 390,
+      "x": 5000,
+      "y": 4740
+    },
+    "M-Zakljucak-Zakljucen.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Zaključak dana · dan zaključen",
+      "w": 390,
+      "x": 5900,
+      "y": 4740
+    },
+    "M-Zakljucak.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Telefon · Zaključak dana · dan otvoren",
+      "w": 390,
+      "x": 4550,
+      "y": 4740
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Prodaja (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": -220
+    },
+    "PC-Artikal.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "page": "artikli",
+      "title": "Srednji 1366×768 / PC · Novi artikal (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 1580
+    },
+    "PC-Artikli.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "page": "artikli",
+      "title": "Srednji 1366×768 / PC · Artikli (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 0
+    },
+    "PC-Avans.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 / PC · Avansi (meni) · lista, artikli avansa, niz računa, + NOVI AVANS (1366×768)",
+      "w": 1366,
+      "x": 2030,
+      "y": 38
+    },
+    "PC-BrziIzbor.dc.html": {
+      "expand": "fill",
+      "h": 920,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×920 / PC · Brzi izbor (1366×920)",
+      "w": 1366,
+      "x": 2000,
+      "y": 4600
+    },
+    "PC-IzvArtikli.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Srednji 1366×768 / PC · Izveštaj artikala (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 3160
+    },
+    "PC-IzvFinansije.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Srednji 1366×768 / PC · Finansijski izveštaj (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 1580
+    },
+    "PC-Izvestaj.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Srednji 1366×768 / PC · Rad kasira (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 0
+    },
+    "PC-Kartica.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×1080 / PC · Kartica: podaci, šta je poslato, pre zamene (1366×1080)",
+      "w": 1366,
+      "x": 2000,
+      "y": 6180
+    },
+    "PC-Kasir.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Srednji 1366×768 / PC · Kasir (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 1580
+    },
+    "PC-Kasiri.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Srednji 1366×768 / PC · Kasiri (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 0
+    },
+    "PC-Klijenti.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "artikli",
+      "title": "Srednji 1366×768 / PC · Klijenti: firme (naziv, PIB), korporativne kartice",
+      "w": 1366,
+      "x": 2000,
+      "y": 3160
+    },
+    "PC-Povracaj.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 / PC · Povraćaj · vraćanje robe (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 0
+    },
+    "PC-Racuni.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 / PC · Računi: period, vrsta, kupac (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 2468
+    },
+    "PC-Zakljucak.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Srednji 1366×768 / PC · Zaključak dana (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 4740
+    },
+    "Prijava.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Prijava kasira (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": -1800
+    },
+    "S11-Avans-Dodaj-Ukloni.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · Dodaj artikle: ✕ na starom artiklu, potvrda „Ukloniti artikal sa avansa?“ (K1-15, Sto)",
+      "w": 1366,
+      "x": 7664,
+      "y": 4400
+    },
+    "S11-Avans-Dodaj.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · Dodaj artikle: Veži za postojeći avans (primer K1-12), novi artikli „novo“, preostalo",
+      "w": 1366,
+      "x": 7664,
+      "y": 3400
+    },
+    "S11-Avans-Isporuka-Naplata.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · Isporuka robe: naplata, avans K1-15 −700,00, gotovina 300,00",
+      "w": 1366,
+      "x": 11496,
+      "y": 5400
+    },
+    "S11-Avans-Isporuka-Visak.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · Isporuka robe: samo sto, „Na avansu ostaje 100,00“ (ostavi / vrati)",
+      "w": 1366,
+      "x": 9580,
+      "y": 5400
+    },
+    "S11-Avans-Isporuka.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · Isporuka robe: račun sa svim artiklima avansa K1-15, za doplatu 300,00",
+      "w": 1366,
+      "x": 7664,
+      "y": 5400
+    },
+    "S11-Avans-Naplata.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · naplata: Kartica, Ček, Gotovina; Prenos na račun iz PLAĆANJA sa Uplaćeno dana; Napomena; ŠTAM",
+      "w": 1366,
+      "x": 1446,
+      "y": 3400
+    },
+    "S11-Avans-Nema.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · skeniran račun koji nije avans",
+      "w": 1366,
+      "x": 4338,
+      "y": 1200
+    },
+    "S11-Avans-Otkazi-Uplatu.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · kanta na uplati: otkaži jednu uplatu (povraćaj iste vrste i iznosa, poziva se na poslednji ra",
+      "w": 1366,
+      "x": 5748,
+      "y": 3400
+    },
+    "S11-Avans-Otkazi.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · Otkaži avans: sve uplate jednim povraćajem, samo pre prve isporuke; vraća se kako je plaćeno,",
+      "w": 1366,
+      "x": 3832,
+      "y": 3400
+    },
+    "S11-Avans-Otvoren-K1-12.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans K1-12 · otvoren klikom na povezan avans u Stavkama računa",
+      "w": 1366,
+      "x": 0,
+      "y": 6400
+    },
+    "S11-Avans-Otvoren-K1-14.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans K1-14 · otvoren klikom na povezan avans u Stavkama računa",
+      "w": 1366,
+      "x": 1446,
+      "y": 6400
+    },
+    "S11-Avans-Otvoren-K1-15.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans K1-15 · otvoren klikom na povezan avans u Stavkama računa",
+      "w": 1366,
+      "x": 2892,
+      "y": 6400
+    },
+    "S11-Avans-Prodaja.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · novi avans (iz menija Avansi, + NOVI AVANS): artikli su predlog, iznos avansa",
+      "w": 1366,
+      "x": 0,
+      "y": 3400
+    },
+    "S11-Avans-Skener.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · skeniran prvi račun, veza ide na poslednji",
+      "w": 1366,
+      "x": 0,
+      "y": 1200
+    },
+    "S11-Avans-Ukloni.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · Ukloni artikal sa liste: račun se ne izdaje, novac ostaje; poslednji artikal ne može",
+      "w": 1366,
+      "x": 9580,
+      "y": 3400
+    },
+    "S11-Avans-Uplata-Lanac.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · datum unet pre izbora avansa: raniji od povezanog avansa, izdavanje zabranjeno",
+      "w": 1366,
+      "x": 3362,
+      "y": 2400
+    },
+    "S11-Avans-Uplata-Odbijen.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · Avans nije izdat: datum uplate pre povezanog avansa, greška pri izdavanju",
+      "w": 1366,
+      "x": 4808,
+      "y": 2400
+    },
+    "S11-Avans-Uplata-Preko.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · uplata veća od preostalog za artikle: upozorenje, pitanje „Uplati 300,00“ (podrazumevano) ili",
+      "w": 1366,
+      "x": 6724,
+      "y": 2400
+    },
+    "S11-Avans-Uplata-Rok.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · uplata posle roka: upozorenje i potvrda, Odustani je podrazumevano",
+      "w": 1366,
+      "x": 1446,
+      "y": 2400
+    },
+    "S11-Avans-Uplata.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · nova uplata (sve vrste plaćanja), prenos od prethodnog radnog dana, u roku",
+      "w": 1366,
+      "x": 0,
+      "y": 2400
+    },
+    "S11-Avans-Zatvoren.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Srednji 1366×768 · Avans · zatvoren, ne može nova veza",
+      "w": 1366,
+      "x": 1446,
+      "y": 1200
+    },
+    "S11-Izmena.dc.html": {
+      "h": 768,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Izmena stavke (modal)",
+      "w": 1366,
+      "x": 2000,
+      "y": 1400
+    },
+    "S11-Kartica.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Kartica (1366×768)",
+      "w": 1366,
+      "x": 2000,
+      "y": 7380
+    },
+    "S11-Naplata-BezNaknade.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Naplata · BEZ NAKNADE: upozorenje, ceo račun, unete uplate se poništavaju, OTKAŽI / NASTAVI",
+      "w": 1366,
+      "x": 8696,
+      "y": 3020
+    },
+    "S11-Naplata-Korporativna.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Naplata · Korporativna kartica: firma i kartica sa spiska, ceo račun, Vaučer + 10:PIB + 50:kartica",
+      "w": 1366,
+      "x": 11588,
+      "y": 3020
+    },
+    "S11-Naplata-Kupac.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Naplata · KUPAC: vrsta dokumenta (padajuća lista) + broj, prazno i obavezno",
+      "w": 1366,
+      "x": 7250,
+      "y": 3020
+    },
+    "S11-Naplata.dc.html": {
+      "h": 768,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Naplata",
+      "w": 1366,
+      "x": 2000,
+      "y": 3020
+    },
+    "S11-Povracaj-Gotovo.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 · Povraćaj · izdato, gotovina → КР za potpis",
+      "w": 1366,
+      "x": 2892,
+      "y": 1200
+    },
+    "S11-Povracaj-Izuzetak.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 · Povraćaj · izuzetak: upozorenje „novac se vraća kako je naplaćen“",
+      "w": 1366,
+      "x": 5784,
+      "y": 1200
+    },
+    "S11-Povracaj-PIN.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 · Povraćaj · izuzetak: PIN za izuzetke (menadžer)",
+      "w": 1366,
+      "x": 7230,
+      "y": 1200
+    },
+    "S11-Povracaj-Podeljeno.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 · Povraćaj · plaćeno karticom i gotovinom: Prvo gotovina / Prvo kartica",
+      "w": 1366,
+      "x": 4338,
+      "y": 1200
+    },
+    "S11-Povracaj-Ponistavanje.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 · Povraćaj · greška na računu (poništavanje)",
+      "w": 1366,
+      "x": 1446,
+      "y": 1200
+    },
+    "S11-Povracaj-Trazi.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 · Povraćaj · izbor računa (QR, ПФР broj, poslednji)",
+      "w": 1366,
+      "x": 0,
+      "y": 1200
+    },
+    "S11-Prodaja-Avans-Naplata.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Prodaja · Avans · Naplata: Prenos na račun i Uplaćeno dana (datum), ŠTAMPAJ AVANS",
+      "w": 1366,
+      "x": 9752,
+      "y": -220
+    },
+    "S11-Prodaja-Avans-Novi.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Prodaja · prekidač na Avansu: artikli, NAPLATA, ŠTAMPAJ AVANS (prvi avans)",
+      "w": 1366,
+      "x": 8286,
+      "y": -220
+    },
+    "S11-Prodaja-Avans-Podaci.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Prodaja · Avans · Naplata: otvoren prozor Podaci avansa (datum, dokument kupca, napomena)",
+      "w": 1366,
+      "x": 13238,
+      "y": -220
+    },
+    "S11-Prodaja-Avans.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Srednji 1366×768 · Prodaja · povezan avans K1-15 na vrhu Stavki računa, Odveži",
+      "w": 1366,
+      "x": 6820,
+      "y": -220
+    },
+    "S11-Racuni-Kupac.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 · Računi · niz avansa jednog kupca",
+      "w": 1366,
+      "x": 1446,
+      "y": 3668
+    },
+    "S11-Racuni-Refundacije.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Srednji 1366×768 · Računi · samo refundacije, od – do",
+      "w": 1366,
+      "x": 0,
+      "y": 3668
+    },
+    "S16-Artikal.dc.html": {
+      "h": 1080,
+      "page": "artikli",
+      "title": "Veliki 1920×1080 · Novi artikal (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 1580
+    },
+    "S16-Artikli.dc.html": {
+      "h": 1080,
+      "page": "artikli",
+      "title": "Veliki 1920×1080 · Artikli (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "S16-Avans.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Veliki 1920×1080 · Avansi (meni) · lista avansa, artikli avansa i niz računa sa vezama",
+      "w": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "S16-BrziIzbor.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Brzi izbor (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 4600
+    },
+    "S16-Izmena.dc.html": {
+      "h": 1080,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Izmena stavke (modal)",
+      "w": 1920,
+      "x": 0,
+      "y": 1400
+    },
+    "S16-IzvArtikli.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Veliki 1920×1080 · Izveštaj artikala (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 3160
+    },
+    "S16-IzvFinansije.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Veliki 1920×1080 · Finansijski izveštaj (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 1580
+    },
+    "S16-Izvestaj.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Veliki 1920×1080 · Rad kasira (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "S16-Kartica.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Kartica (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 6180
+    },
+    "S16-Kasir.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Veliki 1920×1080 · Kasir (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 1580
+    },
+    "S16-Kasiri.dc.html": {
+      "h": 1080,
+      "page": "kasiri",
+      "title": "Veliki 1920×1080 · Kasiri (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "S16-Klijenti.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "artikli",
+      "title": "Veliki 1920×1080 · Klijenti",
+      "w": 1920,
+      "x": 0,
+      "y": 3160
+    },
+    "S16-Naplata-BezNaknade.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Naplata · BEZ NAKNADE: upozorenje, ceo račun, unete uplate se poništavaju, OTKAŽI / NASTAVI",
+      "w": 1920,
+      "x": 15034,
+      "y": 3020
+    },
+    "S16-Naplata-Korporativna.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Naplata · Korporativna kartica: firma i kartica sa spiska, ceo račun, Vaučer + 10:PIB + 50:kartica",
+      "w": 1920,
+      "x": 17034,
+      "y": 3020
+    },
+    "S16-Naplata.dc.html": {
+      "h": 1080,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Naplata",
+      "w": 1920,
+      "x": 0,
+      "y": 3020
+    },
+    "S16-Povracaj.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Veliki 1920×1080 · Povraćaj · vraćanje robe (1920×1080)",
+      "w": 1920,
+      "x": -176,
+      "y": 0
+    },
+    "S16-Prijava.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Prijava kasira (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": -1800
+    },
+    "S16-Prodaja-Avans-Naplata.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Prodaja · Avans · Naplata: kartica Avans (datum, dokument kupca, napomena)",
+      "w": 1920,
+      "x": 11218,
+      "y": -220
+    },
+    "S16-Prodaja.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Veliki 1920×1080 · Prodaja (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": -220
+    },
+    "S16-Racuni.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Veliki 1920×1080 · Računi (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 2468
+    },
+    "S16-Zakljucak.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Veliki 1920×1080 · Zaključak dana (1920×1080)",
+      "w": 1920,
+      "x": 0,
+      "y": 4740
+    },
+    "S9-Artikal.dc.html": {
+      "h": 768,
+      "page": "artikli",
+      "title": "Mali 1024×768 · Novi artikal (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 1580
+    },
+    "S9-Artikli.dc.html": {
+      "h": 768,
+      "page": "artikli",
+      "title": "Mali 1024×768 · Artikli (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 0
+    },
+    "S9-Avans.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "avans",
+      "title": "Mali 1024×768 · Avansi (meni) · artikli i računi avansa u dva taba",
+      "w": 1024,
+      "x": 3446,
+      "y": 0
+    },
+    "S9-BrziIzbor.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali 1024×768 · Brzi izbor (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 4600
+    },
+    "S9-Izmena.dc.html": {
+      "h": 768,
+      "page": "prodaja",
+      "title": "Mali 1024×768 · Izmena stavke (modal)",
+      "w": 1024,
+      "x": 3446,
+      "y": 1400
+    },
+    "S9-IzvArtikli.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Mali 1024×768 · Izveštaj artikala (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 3160
+    },
+    "S9-IzvFinansije.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Mali 1024×768 · Finansijski izveštaj (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 1580
+    },
+    "S9-Izvestaj.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Mali 1024×768 · Rad kasira (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 0
+    },
+    "S9-Kartica.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali 1024×768 · Kartica (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 6180
+    },
+    "S9-Kasir.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "kasiri",
+      "title": "Mali 1024×768 · Kasir (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 1580
+    },
+    "S9-Kasiri.dc.html": {
+      "h": 768,
+      "page": "kasiri",
+      "title": "Mali 1024×768 · Kasiri (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 0
+    },
+    "S9-Klijenti.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "artikli",
+      "title": "Mali 1024×768 · Klijenti",
+      "w": 1024,
+      "x": 3446,
+      "y": 3160
+    },
+    "S9-Naplata-BezNaknade.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali 1024×768 · Naplata · BEZ NAKNADE: upozorenje, ceo račun, unete uplate se poništavaju, OTKAŽI / NASTAVI",
+      "w": 1024,
+      "x": 20138,
+      "y": 3020
+    },
+    "S9-Naplata-Korporativna.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali 1024×768 · Naplata · Korporativna kartica: firma i kartica sa spiska, ceo račun, Vaučer + 10:PIB + 50:kartica",
+      "w": 1024,
+      "x": 21242,
+      "y": 3020
+    },
+    "S9-Naplata.dc.html": {
+      "h": 768,
+      "page": "prodaja",
+      "title": "Mali 1024×768 · Naplata",
+      "w": 1024,
+      "x": 3446,
+      "y": 3020
+    },
+    "S9-Povracaj.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Mali 1024×768 · Povraćaj · vraćanje robe (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 0
+    },
+    "S9-Prijava.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali 1024×768 · Prijava kasira (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": -1800
+    },
+    "S9-Prodaja.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "page": "prodaja",
+      "title": "Mali 1024×768 · Prodaja (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": -220
+    },
+    "S9-Racuni.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "povracaj",
+      "title": "Mali 1024×768 · Računi (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 2468
+    },
+    "S9-Zakljucak.dc.html": {
+      "expand": "fill",
+      "h": 768,
+      "is_interactive": true,
+      "page": "izvestaji",
+      "title": "Mali 1024×768 · Zaključak dana (1024×768)",
+      "w": 1024,
+      "x": 3446,
+      "y": 4740
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-01T10:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "login",
+    "sale",
+    "art",
+    "artnew",
+    "kasiri",
+    "kasir",
+    "report",
+    "rep_izvfinansije",
+    "rep_izvartikli",
+    "rep_zakljucak",
+    "edit",
+    "pay",
+    "tiles",
+    "refund",
+    "card",
+    "racuni",
+    "avans"
+  ],
+  "notes": {
+    "art": {
+      "kind": "title1",
+      "maxW": 4940,
+      "page": "artikli",
+      "text": "Artikli — lista · 16″ · 11″/PC · 9″ · telefon",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "artnew": {
+      "kind": "title1",
+      "maxW": 4940,
+      "page": "artikli",
+      "text": "Novi artikal · 16″ · 11″/PC · 9″ · telefon",
+      "w": 240,
+      "x": 0,
+      "y": 1280
+    },
+    "avans": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "avans",
+      "text": "Avansi — poseban meni Avansi (levi meni na PC-u, donji na telefonu); na prodajnom ekranu samo Pozovi avans, koji otvara isti ekran; + NOVI AVANS; nova uplata sa svim vrstama plaćanja, za prenos na račun datum uplate iz kalendara, posle roka uz potvrdu; nikad pre povezanog avansa (crvena greška, račun se ne izdaje); Otkaži avans (ceo) ili kanta na uplati (samo ta uplata), oba samo pre prve isporuke; uplata veća od preostalog za artikle: upozorenje, a kasir bira „Uplati preostalo“ ili „Ipak uplati“",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "card": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "prodaja",
+      "text": "Kartica — podaci sa kartice, šta je poslato Poreskoj upravi i serveru, koraci pre zamene · 16″ · 11″/PC · 9″ · telefon",
+      "w": 240,
+      "x": 0,
+      "y": 5880
+    },
+    "edit": {
+      "kind": "title1",
+      "maxW": 4940,
+      "page": "prodaja",
+      "text": "Izmena stavke — modal (klik na stavku računa)",
+      "w": 240,
+      "x": 0,
+      "y": 1060
+    },
+    "kasir": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "kasiri",
+      "text": "Kasir — PIN (jedinstven), prijave i odjave",
+      "w": 240,
+      "x": 0,
+      "y": 1280
+    },
+    "kasiri": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "kasiri",
+      "text": "Kasiri — lista, prijava na kasi uključena/isključena · 16″ · 11″/PC · 9″",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "login": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "prodaja",
+      "text": "Prijava kasira — PIN 4 cifre · 16″ · 11″ · 9″",
+      "w": 240,
+      "x": 0,
+      "y": -2100
+    },
+    "pay": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "prodaja",
+      "text": "Naplata — iznos na tastaturi pa način plaćanja",
+      "w": 240,
+      "x": 0,
+      "y": 2680
+    },
+    "racuni": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "povracaj",
+      "text": "Računi — sve što je fiskalizovano: period od – do, vrsta (refundacije, avansi, kopije…), kupac i njegov niz avansa",
+      "w": 240,
+      "x": 0,
+      "y": 2168
+    },
+    "refund": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "povracaj",
+      "text": "Povraćaj — vraćanje robe, zamena, greška na računu (ПР, КР za gotovinu) · novac samo kako je plaćeno, drugi način samo kao izuzetak uz upozorenje",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "rep_izvartikli": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "izvestaji",
+      "text": "Izveštaj — artikli: količina i iznos po artiklu · period od – do",
+      "w": 240,
+      "x": 0,
+      "y": 2860
+    },
+    "rep_izvfinansije": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "izvestaji",
+      "text": "Izveštaj — finansijski: po stopama, po plaćanju, po danima · period od – do",
+      "w": 240,
+      "x": 0,
+      "y": 1280
+    },
+    "rep_zakljucak": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "izvestaji",
+      "text": "Zaključak dana — presek stanja (danas) i zaključak, po kasi",
+      "w": 240,
+      "x": 0,
+      "y": 4440
+    },
+    "report": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "izvestaji",
+      "text": "Izveštaj — rad kasira: danas ili period, jedan ili više kasira",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "sale": {
+      "kind": "title1",
+      "maxW": 4940,
+      "page": "prodaja",
+      "text": "Prodaja — 16″ · 11″ · 9″ · telefon",
+      "w": 240,
+      "x": 0,
+      "y": -520
+    },
+    "tiles": {
+      "kind": "title1",
+      "maxW": 4470,
+      "page": "prodaja",
+      "text": "Brzi izbor — grupe, kartice, šabloni",
+      "w": 240,
+      "x": 0,
+      "y": 4300
+    }
+  },
+  "order": [
+    "S16-Prijava.dc.html",
+    "Prijava.dc.html",
+    "S9-Prijava.dc.html",
+    "M-Prijava.dc.html",
+    "M-Prijava-Prva.dc.html",
+    "M-Prijava-Greska.dc.html",
+    "M-Prijava-Mali.dc.html",
+    "S16-Prodaja.dc.html",
+    "Main.dc.html",
+    "S9-Prodaja.dc.html",
+    "M-Prodaja.dc.html",
+    "M-Prodaja-Artikli.dc.html",
+    "M-Prodaja-Racun.dc.html",
+    "M-Prodaja-Mali.dc.html",
+    "M-Vise.dc.html",
+    "S11-Prodaja-Avans.dc.html",
+    "S11-Prodaja-Avans-Novi.dc.html",
+    "S11-Prodaja-Avans-Naplata.dc.html",
+    "S16-Prodaja-Avans-Naplata.dc.html",
+    "S11-Prodaja-Avans-Podaci.dc.html",
+    "S16-Artikli.dc.html",
+    "PC-Artikli.dc.html",
+    "S9-Artikli.dc.html",
+    "M-Artikli.dc.html",
+    "S16-Artikal.dc.html",
+    "PC-Artikal.dc.html",
+    "S9-Artikal.dc.html",
+    "M-Artikal.dc.html",
+    "S16-Kasiri.dc.html",
+    "PC-Kasiri.dc.html",
+    "S9-Kasiri.dc.html",
+    "M-Kasiri.dc.html",
+    "M-Kasiri-Iskljuceno.dc.html",
+    "M-Kasiri-Mali.dc.html",
+    "S16-Kasir.dc.html",
+    "PC-Kasir.dc.html",
+    "S9-Kasir.dc.html",
+    "M-Kasir.dc.html",
+    "M-Kasir-Novi.dc.html",
+    "M-Kasir-Zauzet.dc.html",
+    "S16-Izvestaj.dc.html",
+    "PC-Izvestaj.dc.html",
+    "S9-Izvestaj.dc.html",
+    "M-Izvestaj.dc.html",
+    "M-Izvestaj-Kasiri.dc.html",
+    "M-Izvestaj-Jedan.dc.html",
+    "M-Izvestaj-Mesec.dc.html",
+    "S16-IzvFinansije.dc.html",
+    "PC-IzvFinansije.dc.html",
+    "S9-IzvFinansije.dc.html",
+    "M-IzvFinansije.dc.html",
+    "M-IzvFinansije-Mesec.dc.html",
+    "M-IzvFinansije-Period.dc.html",
+    "M-IzvFinansije-Mali.dc.html",
+    "S16-IzvArtikli.dc.html",
+    "PC-IzvArtikli.dc.html",
+    "S9-IzvArtikli.dc.html",
+    "M-IzvArtikli.dc.html",
+    "M-IzvArtikli-Pretraga.dc.html",
+    "M-IzvArtikli-Prazno.dc.html",
+    "S16-Zakljucak.dc.html",
+    "PC-Zakljucak.dc.html",
+    "S9-Zakljucak.dc.html",
+    "M-Zakljucak.dc.html",
+    "M-Zakljucak-Potvrda.dc.html",
+    "M-Zakljucak-Isecak.dc.html",
+    "M-Zakljucak-Zakljucen.dc.html",
+    "M-Zakljucak-BezPrometa.dc.html",
+    "S16-Izmena.dc.html",
+    "S11-Izmena.dc.html",
+    "S9-Izmena.dc.html",
+    "M-Izmena.dc.html",
+    "S16-Naplata.dc.html",
+    "S11-Naplata.dc.html",
+    "S9-Naplata.dc.html",
+    "M-Naplata.dc.html",
+    "M-Naplata-Deo.dc.html",
+    "M-Naplata-Kusur.dc.html",
+    "M-Naplata-Placanja.dc.html",
+    "M-Naplata-Kupac.dc.html",
+    "M-Naplata-Mali.dc.html",
+    "S11-Naplata-Kupac.dc.html",
+    "S16-BrziIzbor.dc.html",
+    "PC-BrziIzbor.dc.html",
+    "S9-BrziIzbor.dc.html",
+    "M-BrziIzbor.dc.html",
+    "M-BrziIzbor-Grupa.dc.html",
+    "M-BrziIzbor-Kartica.dc.html",
+    "M-BrziIzbor-Dodaj.dc.html",
+    "M-BrziIzbor-Brisanje.dc.html",
+    "S16-Povracaj.dc.html",
+    "PC-Povracaj.dc.html",
+    "S9-Povracaj.dc.html",
+    "M-Povracaj.dc.html",
+    "M-Povracaj-Trazi.dc.html",
+    "M-Povracaj-Ponistavanje.dc.html",
+    "M-Povracaj-Gotovo.dc.html",
+    "M-Povracaj-Mali.dc.html",
+    "M-Povracaj-Podeljeno.dc.html",
+    "M-Povracaj-Izuzetak.dc.html",
+    "S11-Povracaj-Trazi.dc.html",
+    "S11-Povracaj-Ponistavanje.dc.html",
+    "S11-Povracaj-Gotovo.dc.html",
+    "S11-Povracaj-Podeljeno.dc.html",
+    "S11-Povracaj-Izuzetak.dc.html",
+    "S11-Povracaj-PIN.dc.html",
+    "S16-Kartica.dc.html",
+    "PC-Kartica.dc.html",
+    "S9-Kartica.dc.html",
+    "M-Kartica.dc.html",
+    "M-Kartica-Zamena.dc.html",
+    "M-Kartica-Spremno.dc.html",
+    "M-Kartica-Mali.dc.html",
+    "S11-Kartica.dc.html",
+    "S16-Racuni.dc.html",
+    "PC-Racuni.dc.html",
+    "S9-Racuni.dc.html",
+    "M-Racuni.dc.html",
+    "M-Racuni-Kupac.dc.html",
+    "M-Racuni-Racun.dc.html",
+    "M-Racuni-Mali.dc.html",
+    "S11-Racuni-Refundacije.dc.html",
+    "S11-Racuni-Kupac.dc.html",
+    "S16-Avans.dc.html",
+    "PC-Avans.dc.html",
+    "S9-Avans.dc.html",
+    "M-Avans.dc.html",
+    "M-Avans-Skener.dc.html",
+    "S11-Avans-Skener.dc.html",
+    "S11-Avans-Zatvoren.dc.html",
+    "S11-Avans-Nema.dc.html",
+    "S11-Avans-Uplata.dc.html",
+    "S11-Avans-Uplata-Rok.dc.html",
+    "M-Avans-Uplata.dc.html",
+    "S11-Avans-Uplata-Lanac.dc.html",
+    "S11-Avans-Uplata-Odbijen.dc.html",
+    "M-Avans-Uplata-Lanac.dc.html",
+    "S11-Avans-Uplata-Preko.dc.html",
+    "M-Avans-Uplata-Preko.dc.html",
+    "S11-Avans-Prodaja.dc.html",
+    "S11-Avans-Naplata.dc.html",
+    "M-Avans-Prodaja.dc.html",
+    "M-Avans-Naplata.dc.html",
+    "S11-Avans-Otkazi.dc.html",
+    "M-Avans-Otkazi.dc.html",
+    "S11-Avans-Otkazi-Uplatu.dc.html",
+    "M-Avans-Otkazi-Uplatu.dc.html",
+    "S11-Avans-Dodaj.dc.html",
+    "M-Avans-Dodaj.dc.html",
+    "S11-Avans-Dodaj-Ukloni.dc.html",
+    "M-Avans-Dodaj-Ukloni.dc.html",
+    "S11-Avans-Isporuka.dc.html",
+    "M-Avans-Isporuka.dc.html",
+    "S11-Avans-Isporuka-Visak.dc.html",
+    "M-Avans-Isporuka-Visak.dc.html",
+    "S11-Avans-Isporuka-Naplata.dc.html",
+    "M-Avans-Isporuka-Naplata.dc.html",
+    "S11-Avans-Ukloni.dc.html",
+    "M-Avans-Ukloni.dc.html",
+    "S11-Avans-Otvoren-K1-12.dc.html",
+    "M-Avans-Otvoren-K1-12.dc.html",
+    "S11-Avans-Otvoren-K1-14.dc.html",
+    "M-Avans-Otvoren-K1-14.dc.html",
+    "S11-Avans-Otvoren-K1-15.dc.html",
+    "M-Avans-Otvoren-K1-15.dc.html",
+    "S11-Naplata-BezNaknade.dc.html",
+    "S11-Naplata-Korporativna.dc.html",
+    "S16-Naplata-BezNaknade.dc.html",
+    "S16-Naplata-Korporativna.dc.html",
+    "S9-Naplata-BezNaknade.dc.html",
+    "S9-Naplata-Korporativna.dc.html",
+    "C1280-Prodaja.dc.html",
+    "C1280-Naplata.dc.html",
+    "S16-Klijenti.dc.html",
+    "S9-Klijenti.dc.html",
+    "PC-Klijenti.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "prodaja",
+      "name": "Prodaja"
+    },
+    {
+      "id": "artikli",
+      "name": "Artikli"
+    },
+    {
+      "id": "kasiri",
+      "name": "Kasiri"
+    },
+    {
+      "id": "izvestaji",
+      "name": "Izveštaji"
+    },
+    {
+      "id": "povracaj",
+      "name": "Povraćaj i računi"
+    },
+    {
+      "id": "avans",
+      "name": "Avans"
+    }
+  ],
+  "title": "ECRS Sale Screen Concepts"
+}

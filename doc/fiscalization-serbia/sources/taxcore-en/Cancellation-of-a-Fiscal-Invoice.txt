@@ -1,0 +1,54 @@
+In case the cashier or customer notices an error on an issued invoice, the invoicing system allows the taxpayer to cancel that invoice and issue a new, correct one.
+Both Sale and Refund invoices can be canceled in case of error. Note that invoice cancellation should be performed only for Normal and Advance types of invoices.
+⚠️ Warning:  Issue a cancellation invoice only if no payment has been received for the invoice being canceled.  If payment has already been received, do not issue a cancellation invoice. Instead, issue a standard Refund invoice.
+
+Cancellation of Sale Invoices
+If there is an error on a Normal Sale or Advance Sale invoice, the taxpayer can cancel it by issuing a Normal Refund or Advance Refund invoice.
+	•	Normal Sale invoice is cancelled with a Normal Refund invoice
+	•	Advance Sale invoice is cancelled with an Advance Refund invoice
+If the user selects the cancellation option on the invoicing system, the system generates a Normal Refund or an Advance Refund invoice based on the invoice being canceled. The generated invoice retains the original invoice details, apart from the cancellation-specific information described below.
+Invoice cancellation can be performed in one of the following ways:
+ℹ️ Note:  Always check your jurisdiction's Technical Guideline to check which method applies to you.
+1. Cancellation using the Buyer ID field
+When using this approach:
+	•	The Buyer ID field must be populated with the Taxpayer Identification Number (TIN) of the seller.
+	•	The Reference Number field is populated with the SDC Number of the Sale invoice being canceled.
+2. Cancellation using the documentFunction field
+When using this approach:
+	•	The Reference Number field is populated with the SDC Number of the Sale invoice being canceled.
+ℹ️ Note:  In this cancellation method, the taxpayer issues the invoice with the Cancellation Invoice value submitted in the documentFunction field of the invoice request sent by the invoicing system. Unlike the Buyer ID method, no additional field is displayed on the invoice journal. The Reference Number field is still populated with the SDC Number of the invoice being canceled.  See Create Invoice and Web POS for more information about the documentFunction field.
+Example: Cancellation invoice using the Buyer ID field
+Normal Sale invoice with an error
+Cancellation invoice
+￼
+￼
+Example: Cancellation invoice using the documentFunction field
+Normal Sale invoice with an error
+Cancellation invoice
+￼
+￼
+
+Cancellation of Refund Invoices
+If there is an error on the Normal Refund or Advance Refund invoice, the taxpayer can cancel those invoices by issuing a Normal Sale or Advance Sale invoice.
+	•	Normal Refund invoice is cancelled with an Normal Sale invoice
+	•	Advance Refund invoice is cancelled with an Advance Sale invoice
+If the user selects the cancellation option on the invoicing system, the system generates a Normal Sale or an Advance Sale invoice based on the invoice being canceled. The generated invoice retains the original invoice details, apart from the cancellation-specific information described below.
+Invoice cancellation can be performed in one of the following ways:
+Cancellation using the Buyer ID field
+When using this approach:
+	•	The Buyer ID field must be populated with the Taxpayer Identification Number (TIN) of the seller.
+	•	The Reference Number field is populated with the SDC Number of the Refund invoice being canceled.
+Cancellation using the documentFunction field
+When using this approach:
+	•	The Reference Number field is populated with the SDC Number of the Refund invoice being canceled.
+ℹ️ Note:  In this cancellation method, the taxpayer issues the invoice with the Cancellation Invoice value submitted in the documentFunction field of the invoice request sent by the invoicing system. Unlike the Buyer ID method, no additional field is displayed on the invoice journal. The Reference Number field is still populated with the SDC Number of the invoice being canceled.  See Create Invoice and Web POS for more information about the documentFunction field.
+Example: Cancellation invoice using the Buyer ID field
+Normal Refund invoice with an error
+Cancellation invoice
+￼
+￼
+Example: Cancellation invoice using the documentFunction field
+Normal Refund invoice with an error
+Cancellation invoice
+￼
+￼

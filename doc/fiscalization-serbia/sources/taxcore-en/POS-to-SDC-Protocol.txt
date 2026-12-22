@@ -1,0 +1,27 @@
+This section describes the API exposed by SDC solutions (E-SDC and V-SDC) to POS (invoicing systems).
+
+Protocol versions
+The protocol is versioned, with some endpoints containing breaking-change differences between the versions, while others only use different endpoints depending on the version.
+Currently, two protocol versions are supported: v3 and v4. Version 4 introduces additional mandatory and optional request fields and new response data. The implementation of either protocol version depends on the invoice content requirements from different Tax Authorities.
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Each jurisdiction publishes official Technical Guideline for the Accreditation of EFD Solutions outlining these requirements - you can find the links to these documents here.
+
+Endpoint options
+The Create Invoice command is the same for both V-SDCs and E-SDCs to simplify the implementation of POSes. Some other services defined in this section are specific to either V-SDC or E-SDC implementations because they cater to differences between Connected and Semi-Connected modes of operation and specifics of authentication and authorization.
+
+Network Connectivity of E-SDCs
+E-SDC device shall be equipped with an Ethernet port or a Wireless controller in accordance with IEEE 802.3, with speed no less than 100Mb/s, in order to access a local area network.
+The physical connection to a network can be established with a standard LAN cable, Cat.5 or similar with better features. The ends of the cables shall be equipped with RJ-45 plug male connectors since an E-SDC is equipped with a female RJ-45 connector.
+E-SDC shall have a globally unique MAC-48 address in accordance with IEEE 802, which is stored on a specialized MAC Address chip, or an address obtained by the authorized vendor stored in the non-volatile memory during the manufacturing.
+IP Address and other network settings on an E-SDC shall be configurable. The technical implementation of these features is in the scope of the E-SDC manufacturer.
+
+Content
+	1	Get Environment Parameters This service returns information about environment configuration. The same parameters can also be obtained directly from TaxCore.API with more accuracy, as SDCs' accuracy depends on their synchronization frequency. The fields list in the Response can grow, adding additional information, so integrators should keep that in mind.
+	2	Attention This command is used by POS to verify if E-SDC is available. The command is used before the Create Invoice or Send Pin requests. This significantly lowers the possibility of communication errors, including timeout errors. Only if a valid response is received should the POS immediately send the next command.
+	3	Get Status This service is used to get status information from SDC.
+	4	Verify PIN This service is used to verify a PIN entered by a cashier on a POS. Once the PIN is entered, it is validated using the Secure Element on a smart card. The request is sent as plain text, and the response is plain text (still application/json HTTP header must be provided).
+	5	Create Invoice This section contains the description of the Create Invoice command.
+	6	Get Last Signed Invoice Get the last signed invoice by RequestId. It is used in case POS did not get a response from E-SDC after the Create Invoice service was invoked. The response is the same as for the Create Invoice service. RequestId field from the request is used to determine whether the last invoice was successfully created.
+	7	Error Messages Format This section describes the structure and format of error messages that SDC returns to POS. The format is the same in all protocol versions.
+	8	Status and Error Codes All protocols share the same Info, Error, and Warning codes.

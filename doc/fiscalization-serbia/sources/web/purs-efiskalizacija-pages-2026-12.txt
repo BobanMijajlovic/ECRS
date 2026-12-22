@@ -1,0 +1,7 @@
+URL: https://www.purs.gov.rs/eFiskalizacija/zakoni/7775/zakon-o-fiskalizaciji.html (and /eFiskalizacija/tehnicki-vodic.html)
+Fetched: 2026-12-15T06:12Z
+
+Zakon o fiskalizaciji (Sl. glasnik RS 153/20, 96/21, 138/22, 80/26) - listed as current on PURS eFiskalizacija > Zakoni.
+Tehnicki vodic page lists 4 documents: Tehnicko uputstvo za administrativni i tehnicki pregled ESIR/L-PFR (id 7343), manual testing ESIR (8023), manual testing L-PFR (8025), Tehnicki vodic (7161). The pages show no version number or date in HTML (files load by script).
+Pravilnik list on PURS: 31/21, 99/21, 10/22, 49/22, 50/22, 57/22 (no newer).
+Novosti (eFiskalizacija) newest item: 25.04.2023 - nothing from 2024-2026.

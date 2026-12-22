@@ -1,0 +1,47 @@
+Get the last signed invoice by RequestId. It is used in case POS did not get a response from E-SDC after the Create Invoice service was invoked. The response is the same as for the Create Invoice service. RequestId field from the request is used to determine whether the last invoice was successfully created.
+⚠️ Warning:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code and UI should not be hardcoded but configurable or extracted from a digital certificate.
+v3 POS-SDC protocol
+Click here to see the details of the v3 protocol
+
+Endpoints
+SDC
+Endpoint
+Example
+V-SDC
+<V-SDC_API_URL_obtained_from_certificate_as_explained_here>/api/v3/invoices/{requestId}
+https://vsdc.sandbox.suf.purs.gov.rs/api/v3/invoices/4c5730b50eb7b50e7a0292600a67ce16
+E-SDC
+http://<ESDC_ip_address>:<port>/api/v3/invoices/{requestId}
+http://192.168.88.112:8888/api/v3/invoices/4c5730b50eb7b50e7a0292600a67ce16
+Method
+GET
+Authentication
+V-SDC
+N/A
+E-SDC
+E-SDC does not require client authentication.
+Request
+N/A
+Response
+If found, the same response structure as the response model for the Create Invoice service. If not found, null is returned.
+ℹ️ Note:  The main purpose of the command is to receive information about the last signed invoice, so that in case of failure, POS can decide whether it is necessary to repeat an invoice request. Various alternative scenarios may arise from this, which E-SDC should process in accordance with its technical capabilities and capacities, as well as depending on the intended implementation and the guarantees it can offer to POS:  1. If more than one POS is using the same E-SDC, the uniqueness of the RequestId should be ensured at the level of all acceding POS. In this regard, it is recommended to use a GUID with each request, or a combination of POS_id + request_id. Also, in this case, the last invoice according to the POS, or one of the last N requests, should be saved, depending on the capabilities of the E-SDC.  2. If one E-SDC is issuing invoices with multiple POSs and multiple Secure Elements, then the E-SDC should store at least 1 latest invoice response for each unique combination of request_id + secure element UID. Depending on the implementation, E-SDC can store more than 1 latest response for each combination.  3. The E-SDC should store this data in non-volatile memory so that in the event of a failure (e.g., power failure) it can read the stored data.  4. E-SDC should keep this data at least until the next request.
+
+
+
+v4 POS-SDC protocol
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Click here to see the details of the v4 protocol
+
+ℹ️ Note:  The v4 endpoints are the only difference compared to the v3 protocol. Everything else (including HTTP Method, Header, Authentication, Request and Response details) remains the same as in v3.
+
+Endpoints
+SDC
+Endpoint
+Example
+V-SDC
+<V-SDC_API_URL_obtained_from_certificate_as_explained_here>/api/v4/invoices/{requestId}
+https://vsdc.sandbox.suf.purs.gov.rs/api/v4/invoices/4c5730b50eb7b50e7a0292600a67ce16
+E-SDC
+http://<ESDC_ip_address>:<port>/api/v4/invoices/{requestId}
+http://192.168.88.112:8888/api/v4/invoices/4c5730b50eb7b50e7a0292600a67ce16

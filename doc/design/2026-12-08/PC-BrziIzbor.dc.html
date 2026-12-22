@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>PC · Brzi izbor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+a.ecrs-press,a.ecrs-press:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; height: {{z.h}}; overflow: hidden; display: flex; flex-wrap: wrap; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+
+  <nav aria-label="Glavni meni" style="flex: 1 1 84px; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 6px; padding: 14px 8px; background: #134E4A">
+    <div style="width: 68px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 15px; letter-spacing: 0.04em">ECRS</div>
+    <a href="Main.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"></path></svg>
+      Prodaja
+    </a>
+    <a href="#" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>
+      Računi
+    </a>
+    <a href="PC-Artikli.dc.html" aria-current="page" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path></svg>
+      Artikli
+    </a>
+    <a href="PC-Kasiri.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+      Kasiri
+    </a>
+    <a href="PC-IzvFinansije.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      Izveštaji
+    </a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; height: {{z.h}}; overflow-y: auto; display: flex; flex-direction: column">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #5B6372"><a href="PC-Artikli.dc.html">Artikli</a> › Brzi izbor</span>
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Brzi izbor: grupe i kartice</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <span role="status" style="font-size: 14px; font-weight: 600; color: #14532D">{{ msg }}</span>
+        <button type="button" class="ecrs-press" onClick="{{ save }}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Sačuvaj</button>
+      </div>
+    </header>
+
+    <div style="flex-grow: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; padding: 16px">
+
+      <section aria-labelledby="grupe-h" style="flex: 1 1 260px; max-width: {{z.gMax}}; display: flex; flex-direction: column; gap: 10px; padding: 14px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 id="grupe-h" style="margin: 0; font-size: 16px; font-weight: 700">Grupe <span style="font-weight: 500; color: #5B6372">· {{ groupCount }}</span></h2>
+          <button type="button" onClick="{{ addGroup }}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid {{accent}}; background: #FFFFFF; color: {{accent}}; font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            Nova grupa
+          </button>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #5B6372">Redosled odozgo nadole je redosled na kasi.</p>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{ groupRows }}" as="g" hint-placeholder-count="6">
+            <li style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: {{g.bg}}; border: 1.5px solid {{g.bd}}">
+                <button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="flex: 1 1 150px; min-width: 0; min-height: {{z.btn}}; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #14171F; font: inherit; text-align: left; cursor: pointer">
+                  <span style="width: 22px; font-size: 13px; font-weight: 700; color: #5B6372">{{ g.n }}.</span>
+                  <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+                    <span style="font-size: 15px; font-weight: {{g.fw}}; color: {{g.nameFg}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ g.name }}</span>
+                    <sc-if value="{{ g.hidden }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size: 12px; font-weight: 600; color: #5B6372">Skrivena na kasi</span>
+                    </sc-if>
+                  </span>
+                  <span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EEF0F3; color: #343A46">{{ g.count }}</span>
+                </button>
+                <span style="margin-left: auto; display: flex; gap: 4px">
+                <button type="button" onClick="{{ g.up }}" disabled="{{ g.first }}" aria-label="Pomeri gore: {{ g.name }}" style="width: {{z.btn}}; height: {{z.btn}}; border-radius: 10px; border: 0; background: #F1F3F6; color: #343A46; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{g.upOp}}">
+                  <svg aria-hidden="true" width="{{z.ico}}" height="{{z.ico}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                </button>
+                <button type="button" onClick="{{ g.down }}" disabled="{{ g.last }}" aria-label="Pomeri dole: {{ g.name }}" style="width: {{z.btn}}; height: {{z.btn}}; border-radius: 10px; border: 0; background: #F1F3F6; color: #343A46; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{g.downOp}}">
+                  <svg aria-hidden="true" width="{{z.ico}}" height="{{z.ico}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <button type="button" onClick="{{ g.toggle }}" aria-pressed="{{ g.hiddenPressed }}" aria-label="Sakrij grupu na kasi: {{ g.name }}" title="{{ g.toggleTitle }}" style="width: {{z.btn}}; height: {{z.btn}}; border-radius: 10px; border: 0; background: #F1F3F6; color: #343A46; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">
+                  <svg aria-hidden="true" width="{{z.ico}}" height="{{z.ico}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{g.eyeD}}"></path></svg>
+                </button>
+                <button type="button" onClick="{{ g.ask }}" aria-label="Obriši grupu {{ g.name }}" style="width: {{z.btn}}; height: {{z.btn}}; border-radius: 10px; border: 0; background: #F1F3F6; color: #B91C1C; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">
+                  <svg aria-hidden="true" width="{{z.ico}}" height="{{z.ico}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+                </span>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <sc-if value="{{ hasGroup }}" hint-placeholder-val="{{ true }}">
+        <section aria-labelledby="kartice-h" style="position: relative; flex: 1 1 300px; max-width: {{z.tMax}}; display: flex; flex-direction: column; gap: 10px; padding: 14px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px">
+          <h2 id="kartice-h" style="margin: 0; font-size: 16px; font-weight: 700">Kartice u grupi <span style="font-weight: 500; color: #5B6372">· {{ tileCount }}</span></h2>
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #343A46">Naziv grupe
+            <input type="text" value="{{ gName }}" onChange="{{ rename }}" style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #14171F">
+          </label>
+          <sc-if value="{{ gHidden }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 8px 10px; border-radius: 10px; background: #F1F5F9; font-size: 13px; font-weight: 600; color: #343A46">Grupa je skrivena: ne vidi se na kasi, kartice su sačuvane.</p>
+          </sc-if>
+          <button type="button" onClick="{{ togglePicker }}" aria-expanded="{{ pickerExpanded }}" style="height: 44px; border-radius: 10px; border: 0; background: {{accent}}; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            Dodaj karticu (artikal)
+          </button>
+          <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+            <div role="group" aria-label="Izbor artikla" style="position: absolute; top: 168px; left: 14px; right: 14px; z-index: 5; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 14px; border: 1.5px solid #C3C9D2; background: #FFFFFF; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22)">
+              <label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #AEB4BE; color: #5B6372">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Traži artikal</span>
+                <input type="text" value="{{ q }}" onChange="{{ search }}" placeholder="Naziv ili PLU" style="flex-grow: 1; min-width: 0; height: 38px; border: 0; outline: none; font: inherit; font-size: 15px; color: #14171F; background: transparent">
+              </label>
+              <div style="max-height: 320px; overflow-y: auto; display: flex; flex-direction: column">
+                <sc-for list="{{ pickList }}" as="o" hint-placeholder-count="6">
+                  <button type="button" onClick="{{ o.add }}" disabled="{{ o.inGroup }}" style="min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 4px 8px; border: 0; border-bottom: 1px solid #E3E6EB; background: transparent; color: {{o.fg}}; font: inherit; text-align: left; cursor: pointer">
+                    <span style="width: 44px; font-size: 12px; font-weight: 700; color: #5B6372">{{ o.plu }}</span>
+                    <span style="flex-grow: 1; font-size: 15px; font-weight: 600">{{ o.name }}</span>
+                    <span style="font-size: 13px; font-weight: 600; color: #5B6372">{{ o.note }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noTiles }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 18px 8px; text-align: center; font-size: 14px; color: #5B6372">Grupa je prazna. Dodaj prvu karticu.</p>
+          </sc-if>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px">
+            <sc-for list="{{ tileRows }}" as="r" hint-placeholder-count="8">
+              <li style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: {{r.rowBg}}; border: 1.5px solid {{r.rowBd}}">
+                <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="flex: 1 1 150px; min-width: 0; min-height: {{z.btn}}; display: flex; align-items: center; gap: 8px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: #14171F; font: inherit; text-align: left; cursor: pointer">
+                  <span style="width: 22px; font-size: 13px; font-weight: 700; color: #5B6372">{{ r.n }}.</span>
+                  <span aria-hidden="true" style="flex-shrink: 0; width: 26px; height: 26px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid {{r.bd}}; background: {{r.bg}}"></span>
+                  <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+                    <span style="font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.name }}</span>
+                    <span style="font-size: 12px; color: #5B6372">{{ r.tplLabel }}</span>
+                  </span>
+                </button>
+                <span style="margin-left: auto; display: flex; gap: 4px">
+                <button type="button" onClick="{{ r.up }}" disabled="{{ r.first }}" aria-label="Pomeri gore: {{ r.name }}" style="width: {{z.btn}}; height: {{z.btn}}; border-radius: 10px; border: 0; background: #F1F3F6; color: #343A46; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{r.upOp}}">
+                  <svg aria-hidden="true" width="{{z.ico}}" height="{{z.ico}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                </button>
+                <button type="button" onClick="{{ r.down }}" disabled="{{ r.last }}" aria-label="Pomeri dole: {{ r.name }}" style="width: {{z.btn}}; height: {{z.btn}}; border-radius: 10px; border: 0; background: #F1F3F6; color: #343A46; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{r.downOp}}">
+                  <svg aria-hidden="true" width="{{z.ico}}" height="{{z.ico}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <button type="button" onClick="{{ r.ask }}" aria-label="Ukloni karticu {{ r.name }}" style="width: {{z.btn}}; height: {{z.btn}}; border-radius: 10px; border: 0; background: #F1F3F6; color: #B91C1C; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">
+                  <svg aria-hidden="true" width="{{z.ico}}" height="{{z.ico}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+                </span>
+              </li>
+            </sc-for>
+          </ol>
+        </section>
+
+        <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <section aria-labelledby="pregled-h" style="display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+              <h2 id="pregled-h" style="margin: 0; font-size: 16px; font-weight: 700">Pregled na kasi</h2>
+              <div role="group" aria-label="Ekran" style="display: flex; gap: 4px">
+                <sc-for list="{{ screens }}" as="sc" hint-placeholder-count="3">
+                  <button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.pressed }}" style="height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid {{sc.bd}}; background: {{sc.bg}}; color: {{sc.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{ sc.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: 13px; color: #5B6372">Prva kartica je gore levo, sledeće idu nadesno pa u novi red. Broj kolona zavisi od ekrana. Sve kartice su iste veličine.</p>
+            <div style="display: grid; grid-template-columns: repeat({{cols}}, minmax(0, 1fr)); gap: 8px">
+              <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="8">
+                <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" aria-label="{{ t.n }}. {{ t.name }}" style="position: relative; height: 104px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 4px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid {{t.bd}}; outline: {{t.outline}}; outline-offset: 2px; background: {{t.bg}}; color: {{t.fg}}; text-align: left; font: inherit; cursor: pointer">
+                  <sc-if value="{{ t.isNc }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-size: 15px; font-weight: 600; line-height: 1.25">{{ t.name }}</span>
+                    <span style="font-size: 19px; font-weight: 800">{{ t.price }}</span>
+                  </sc-if>
+                  <sc-if value="{{ t.isNcp }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 12px; font-weight: 700; opacity: 0.85">PLU {{ t.plu }}</span>
+                    <span style="font-size: 14px; font-weight: 600; line-height: 1.25">{{ t.name }}</span>
+                    <span style="display: flex; align-items: center; gap: 6px; font-size: 19px; font-weight: 800">{{ t.price }}<span style="font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: {{t.badge}}">{{ t.tax }}</span></span>
+                  </sc-if>
+                  <sc-if value="{{ t.isSnc }}" hint-placeholder-val="{{ false }}">
+                    <span style="display: flex; align-items: center; gap: 8px; height: 100%">
+                      <sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}">
+                        <span aria-hidden="true" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 10px; background: {{t.chip}}; display: inline-flex; align-items: center; justify-content: center">
+                          <sc-if value="{{ t.isPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{t.src}}" alt="" style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px"></sc-if>
+                          <sc-if value="{{ t.isIcon }}" hint-placeholder-val="{{ true }}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{t.imgC}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.imgD}}"></path></svg></sc-if>
+                        </span>
+                      </sc-if>
+                      <span style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                        <span style="font-size: 14px; font-weight: 600; line-height: 1.25">{{ t.name }}</span>
+                        <span style="font-size: 19px; font-weight: 800">{{ t.price }}</span>
+                      </span>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{ t.isVs }}" hint-placeholder-val="{{ false }}">
+                    <sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}">
+                      <span aria-hidden="true" style="flex-grow: 1; min-height: 0; border-radius: 8px; overflow: hidden; background: {{t.chip}}; display: flex; align-items: center; justify-content: center">
+                        <sc-if value="{{ t.isPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{t.src}}" alt="" style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px"></sc-if>
+                        <sc-if value="{{ t.isIcon }}" hint-placeholder-val="{{ true }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{t.imgC}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.imgD}}"></path></svg></sc-if>
+                      </span>
+                    </sc-if>
+                    <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px">
+                      <span style="min-width: 0; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ t.name }}</span>
+                      <span style="flex-shrink: 0; font-size: 17px; font-weight: 800">{{ t.priceShort }}</span>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{ t.isHs }}" hint-placeholder-val="{{ false }}">
+                    <span style="width: 62%; height: 100%; padding-right: 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 4px">
+                      <span style="font-size: 13px; font-weight: 600; line-height: 1.2; overflow: hidden">{{ t.name }}</span>
+                      <span style="font-size: 18px; font-weight: 800">{{ t.priceShort }}</span>
+                    </span>
+                    <sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ true }}">
+                      <span aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; width: 38%; overflow: hidden; background: {{t.chip}}; display: flex; align-items: center; justify-content: center">
+                        <sc-if value="{{ t.isPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{t.src}}" alt="" style="width: 100%; height: 100%; object-fit: contain"></sc-if>
+                        <sc-if value="{{ t.isIcon }}" hint-placeholder-val="{{ true }}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{t.imgC}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.imgD}}"></path></svg></sc-if>
+                      </span>
+                    </sc-if>
+                  </sc-if>
+                  <span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #0F766E; color: #FFFFFF; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">{{ t.n }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </section>
+
+          <sc-if value="{{ hasTile }}" hint-placeholder-val="{{ true }}">
+            <section aria-labelledby="kartica-h" style="display: flex; flex-direction: column; gap: 14px; padding: 14px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px">
+              <h2 id="kartica-h" style="margin: 0; font-size: 16px; font-weight: 700">Kartica {{ cur.n }}: {{ cur.name }}</h2>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 14px">
+                <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #343A46">Artikal
+                  <select value="{{ cur.prod }}" onChange="{{ setProd }}" style="height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 15px; color: #14171F">
+                    <sc-for list="{{ prodOpts }}" as="o" hint-placeholder-count="12">
+                      <option value="{{ o.id }}">{{ o.label }}</option>
+                    </sc-for>
+                  </select>
+                </label>
+                <div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 4px">
+                  <span id="sablon-l" style="font-size: 13px; font-weight: 600; color: #343A46">Šablon</span>
+                  <div role="group" aria-labelledby="sablon-l" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+                    <sc-for list="{{ tpls }}" as="p" hint-placeholder-count="4">
+                      <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" style="min-height: 44px; padding: 4px 6px; border-radius: 10px; border: 1.5px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; cursor: pointer">{{ p.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 14px">
+                <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
+                  <span id="pozadina-l" style="font-size: 13px; font-weight: 600; color: #343A46">Boja kartice</span>
+                  <div role="group" aria-labelledby="pozadina-l" style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{ bgs }}" as="c" hint-placeholder-count="12">
+                      <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" aria-label="{{ c.label }}" style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid {{c.bd}}; outline: {{c.outline}}; outline-offset: 2px; background: {{c.v}}; cursor: pointer"></button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px">
+                  <span id="slova-l" style="font-size: 13px; font-weight: 600; color: #343A46">Boja slova</span>
+                  <div role="group" aria-labelledby="slova-l" style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{ fgs }}" as="c" hint-placeholder-count="7">
+                      <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" aria-label="{{ c.label }}" style="min-width: 40px; height: 40px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid #C3C9D2; outline: {{c.outline}}; outline-offset: 2px; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: {{c.fs}}; font-weight: 800; cursor: pointer">{{ c.text }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span id="slika-l" style="font-size: 13px; font-weight: 600; color: #343A46">Slika <span style="font-weight: 500; color: #5B6372">· {{ imgNote }}</span></span>
+                <div role="group" aria-labelledby="slika-l" style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <sc-for list="{{ imgs }}" as="m" hint-placeholder-count="13">
+                    <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.pressed }}" aria-label="{{ m.label }}" title="{{ m.label }}" style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid #C3C9D2; outline: {{m.outline}}; outline-offset: 2px; background: #F9FAFB; color: #5B6372; display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer">
+                      <sc-if value="{{ m.none }}" hint-placeholder-val="{{ false }}">Bez</sc-if>
+                      <sc-if value="{{ m.isPhoto }}" hint-placeholder-val="{{ false }}">
+                        <img src="{{m.src}}" alt="" style="width: 46px; height: 46px; object-fit: contain; border-radius: 8px">
+                      </sc-if>
+                      <sc-if value="{{ m.some }}" hint-placeholder-val="{{ true }}">
+                        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{m.c}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.d}}"></path></svg>
+                      </sc-if>
+                    </button>
+                  </sc-for>
+                  <button type="button" onClick="{{ upload }}" style="height: 52px; padding: 0 12px; border-radius: 10px; border: 1.5px dashed #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>
+                    Dodaj svoju
+                  </button>
+                </div>
+                <p style="margin: 0; font-size: 12px; color: #5B6372">Naša biblioteka slika je besplatna (fotografije: Wikimedia Commons). Sopstvene slike: {{ ownUsed }} od {{ ownMax }}, PNG ili JPG do 200 KB.</p>
+              </div>
+            </section>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 23, 42, 0.45)">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="potvrda-h" aria-describedby="potvrda-t" style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; padding: 22px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35)">
+        <h2 id="potvrda-h" style="margin: 0; font-size: 20px; font-weight: 700; color: #14171F">{{ confirmTitle }}</h2>
+        <div id="potvrda-t" style="display: flex; flex-direction: column; gap: 6px">
+          <p style="margin: 0; font-size: 16px; color: #14171F">{{ confirmText }}</p>
+          <sc-if value="{{ confirmIsGroup }}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FEF2F2; font-size: 15px; font-weight: 700; color: #991B1B">{{ confirmCount }}</p>
+          </sc-if>
+          <p style="margin: 0; font-size: 14px; color: #5B6372">{{ confirmNote }}</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+          <button type="button" onClick="{{ confirmCancel }}" style="height: 48px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Odustani</button>
+          <sc-if value="{{ confirmCanHide }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ confirmHide }}" style="height: 48px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #0F766E; background: #FFFFFF; color: #0F766E; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Samo sakrij</button>
+          </sc-if>
+          <button type="button" onClick="{{ confirmOk }}" style="height: 48px; padding: 0 18px; border-radius: 10px; border: 0; background: #B91C1C; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{ confirmOkLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#2F5BEA","#0F766E","#B45309","#7C3AED"]},"size":{"editor":"enum","options":["xl","md","sm"],"default":"md"},"$preview":{"width":1366,"height":920}}'>
+class Component extends DCLogic {
+  catalog() {
+    return [
+      { id: 'hleb', plu: '1001', name: 'Hleb beli 500 g', price: 79.99, tax: 'Е', unit: 'kom' },
+      { id: 'kifla', plu: '1002', name: 'Kifla', price: 25, tax: 'Ђ', unit: 'kom' },
+      { id: 'banane', plu: '2001', name: 'Banane', price: 159.99, tax: 'Ђ', unit: 'kg' },
+      { id: 'jabuke', plu: '2002', name: 'Jabuke', price: 119.99, tax: 'Ђ', unit: 'kg' },
+      { id: 'paradajz', plu: '2003', name: 'Paradajz', price: 189.99, tax: 'Ђ', unit: 'kg' },
+      { id: 'mleko', plu: '3001', name: 'Mleko 2,8% 1 l', price: 159.99, tax: 'Е', unit: 'kom' },
+      { id: 'jogurt', plu: '3002', name: 'Jogurt 1 kg', price: 189.99, tax: 'Е', unit: 'kom' },
+      { id: 'jaja', plu: '3005', name: 'Jaja 10 kom', price: 249.99, tax: 'Е', unit: 'kom' },
+      { id: 'voda', plu: '4001', name: 'Voda 1,5 l', price: 69.99, tax: 'Ђ', unit: 'kom' },
+      { id: 'pivo', plu: '4003', name: 'Jelen pivo 0,5 l', price: 129.99, tax: 'Ђ', unit: 'kom' },
+      { id: 'cokolada', plu: '5001', name: 'Čokolada mlečna 100 g', price: 179.99, tax: 'Ђ', unit: 'kom' },
+      { id: 'keks', plu: '5002', name: 'Keks 300 g', price: 149.99, tax: 'Ђ', unit: 'kom' }
+    ];
+  }
+
+  // Line drawings stand in for the real photo library.
+  images() {
+    return {
+      hleb: { label: 'Hleb', c: '#B45309', src: '/_blob/ec43cd5c54934bb3d1131e49dde0867b', d: 'M5 10a3 3 0 0 1 0-6h14a3 3 0 0 1 0 6v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z' },
+      kifla: { label: 'Kifla', c: '#B45309', d: 'M3 15c2-6 6-9 9-9s7 3 9 9c-2 1-4 0-5-2-1 3-3 4-4 4s-3-1-4-4c-1 2-3 3-5 2z' },
+      banane: { label: 'Banana', c: '#A16207', src: '/_blob/a7311186b6d24c62ef91b1401c3540fb', d: 'M4 13c3 6 13 7 16-4 .4-1.6-.2-3-1.2-3-1 3.5-4.3 7-8.8 7-2.6 0-4.6-.9-6 0z' },
+      jabuke: { label: 'Jabuka', c: '#B91C1C', d: 'M12 7c-3-2-8-1-8 5 0 4 3 9 6 9 1 0 1.5-.5 2-.5s1 .5 2 .5c3 0 6-5 6-9 0-6-5-7-8-5z M12 7c0-2 1-4 3-4' },
+      paradajz: { label: 'Paradajz', c: '#DC2626', d: 'M4 13a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M9 4l3 3 3-3' },
+      mleko: { label: 'Mleko', c: '#1D4ED8', d: 'M8 2h8v4l2 3v13H6V9l2-3z M6 9h12' },
+      jogurt: { label: 'Jogurt', c: '#0E7490', d: 'M5 7h14l-2 14H7z M4 4h16v3H4z' },
+      jaja: { label: 'Jaja', c: '#92400E', d: 'M12 3c-4 0-7 7-7 11a7 7 0 0 0 14 0c0-4-3-11-7-11z' },
+      voda: { label: 'Voda', c: '#0369A1', d: 'M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z M8 13h8' },
+      pivo: { label: 'Pivo', c: '#A16207', src: '/_blob/49d6357616fe160b50efb1e59c917335', d: 'M6 6h10v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z M16 9h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2 M6 10h10' },
+      cokolada: { label: 'Čokolada', c: '#7C2D12', src: '/_blob/423eb43617fb98086e8da2cdaf88b3f2', d: 'M6 3h12v18H6z M6 9h12 M6 15h12 M12 3v18' },
+      keks: { label: 'Keks', c: '#92400E', d: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M9 9h.01 M14 10h.01 M10 14h.01 M15 15h.01' }
+    };
+  }
+
+  seed() {
+    const t = (id, prod, tpl, bg, img) => ({ id, prod, tpl, bg, fg: 'auto', img: img === undefined ? prod : img });
+    return [
+      { id: 'g1', name: 'Najprodavanije', tiles: [
+        t('t1', 'hleb', 'vs', '#FFFFFF'), t('t2', 'mleko', 'nc', '#DBEAFE'), t('t3', 'banane', 'vs', '#FEF3C7'), t('t4', 'kifla', 'nc', '#FFFFFF'),
+        t('t5', 'jogurt', 'ncp', '#FFFFFF'), t('t6', 'voda', 'snc', '#DBEAFE'), t('t7', 'pivo', 'hs', '#FFFFFF'), t('t8', 'cokolada', 'hs', '#BE185D')
+      ] },
+      { id: 'g2', name: 'Pekara', tiles: [t('t9', 'hleb', 'nc', '#FFFFFF'), t('t10', 'kifla', 'nc', '#FFFFFF')] },
+      { id: 'g3', name: 'Voće i povrće', tiles: [t('t11', 'banane', 'snc', '#FFFFFF'), t('t12', 'jabuke', 'snc', '#FFFFFF'), t('t13', 'paradajz', 'snc', '#FFFFFF')] },
+      { id: 'g4', name: 'Mlečni', tiles: [t('t14', 'mleko', 'nc', '#FFFFFF'), t('t15', 'jogurt', 'nc', '#FFFFFF'), t('t16', 'jaja', 'nc', '#FFFFFF')] },
+      { id: 'g5', name: 'Piće', tiles: [t('t17', 'voda', 'nc', '#FFFFFF'), t('t18', 'pivo', 'nc', '#FFFFFF')] },
+      { id: 'g6', name: 'Slatkiši', tiles: [t('t19', 'cokolada', 'nc', '#FFFFFF'), t('t20', 'keks', 'nc', '#FFFFFF')] },
+      { id: 'g7', name: 'Doručak', tiles: [t('t21', 'hleb', 'nc', '#FFFFFF'), t('t22', 'mleko', 'nc', '#FFFFFF'), t('t23', 'jaja', 'nc', '#FFFFFF'), t('t24', 'jogurt', 'nc', '#FFFFFF')] },
+      { id: 'g8', name: 'Akcija nedelje', hidden: true, tiles: [t('t25', 'keks', 'nc', '#FEF3C7'), t('t26', 'voda', 'nc', '#FEF3C7')] },
+      { id: 'g9', name: 'Grickalice', tiles: [t('t27', 'cokolada', 'nc', '#FFFFFF'), t('t28', 'keks', 'nc', '#FFFFFF')] }
+    ];
+  }
+
+  fmt(n) {
+    const [i, d] = n.toFixed(2).split('.');
+    return i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + d;
+  }
+
+  renderVals() {
+    const s = this.state || {};
+    const accent = this.props.accent ?? '#0F766E';
+    const size = this.props.size ?? 'md';
+    const z = {
+      xl: { h: '1080px', btn: '56px', ico: '26', gMax: '400px', tMax: '420px' },
+      md: { h: '920px', btn: '48px', ico: '24', gMax: '360px', tMax: '380px' },
+      sm: { h: '768px', btn: '48px', ico: '24', gMax: 'none', tMax: 'none' }
+    }[size];
+    const all = this.catalog();
+    const byId = {};
+    all.forEach((p) => { byId[p.id] = p; });
+    const IMG = this.images();
+    const groups = s.groups || this.seed();
+    const g = groups.find((x) => x.id === s.gid) || groups[0];
+    const cur = g && (g.tiles.find((x) => x.id === s.tid) || g.tiles[0]);
+    const newId = (p) => p + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+
+    const move = (arr, i, d) => {
+      const j = i + d;
+      if (j < 0 || j >= arr.length) return arr;
+      const a = arr.slice();
+      const x = a[i]; a[i] = a[j]; a[j] = x;
+      return a;
+    };
+    const setGroups = (next, extra) => this.setState(Object.assign({ groups: next, msg: '' }, extra || {}));
+    const patchGroup = (fn) => groups.map((x) => (x.id === g.id ? fn(x) : x));
+    const patchTile = (patch) => setGroups(patchGroup((x) => Object.assign({}, x, { tiles: x.tiles.map((t) => (t.id === cur.id ? Object.assign({}, t, patch) : t)) })));
+
+    const tpls0 = [
+      { id: 'nc', label: 'Naziv i cena' },
+      { id: 'ncp', label: 'Naziv, cena, PDV' },
+      { id: 'snc', label: 'Slika, naziv, cena' },
+      { id: 'vs', label: 'Velika slika' },
+      { id: 'hs', label: 'Pola slika' }
+    ];
+    const tplLabel = {};
+    tpls0.forEach((t) => { tplLabel[t.id] = t.label; });
+
+    const bgs0 = [
+      ['#FFFFFF', 'Bela'], ['#FEF3C7', 'Svetložuta'], ['#DCFCE7', 'Svetlozelena'], ['#DBEAFE', 'Svetloplava'], ['#FCE7F3', 'Svetloroze'], ['#EDE9FE', 'Svetloljubičasta'],
+      ['#B45309', 'Narandžasta'], ['#15803D', 'Zelena'], ['#1D4ED8', 'Plava'], ['#7C3AED', 'Ljubičasta'], ['#BE185D', 'Roze'], ['#1F2937', 'Tamnosiva']
+    ];
+    const DARK = ['#B45309', '#15803D', '#1D4ED8', '#7C3AED', '#BE185D', '#1F2937'];
+    const fgs0 = [['auto', 'Automatski'], ['#14171F', 'Crna'], ['#FFFFFF', 'Bela'], ['#991B1B', 'Tamnocrvena'], ['#14532D', 'Tamnozelena'], ['#1E3A8A', 'Tamnoplava'], ['#713F12', 'Braon']];
+    const fgOf = (t) => (t.fg === 'auto' ? (DARK.includes(t.bg) ? '#FFFFFF' : '#14171F') : t.fg);
+
+    const tiles = g ? g.tiles.map((t, i) => {
+      const p = byId[t.prod];
+      const dark = DARK.includes(t.bg);
+      const im = IMG[t.img];
+      const sel = cur && t.id === cur.id;
+      return {
+        n: i + 1, name: p.name, plu: p.plu, tax: p.tax,
+        price: this.fmt(p.price) + (p.unit === 'kg' ? ' / kg' : ''),
+        priceShort: this.fmt(p.price),
+        bg: t.bg, fg: fgOf(t), bd: t.bg === '#FFFFFF' ? '#C3C9D2' : t.bg,
+        badge: dark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.08)',
+        chip: im && im.src ? '#FFFFFF' : dark ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.85)',
+        hasImg: !!im, isPhoto: !!(im && im.src), isIcon: !!(im && !im.src), src: im && im.src ? im.src : '', imgD: im ? im.d : '', imgC: im ? im.c : '#5B6372',
+        isNc: t.tpl === 'nc', isNcp: t.tpl === 'ncp', isSnc: t.tpl === 'snc', isVs: t.tpl === 'vs', isHs: t.tpl === 'hs',
+        outline: sel ? '3px solid ' + accent : '0', pressed: sel ? 'true' : 'false',
+        pick: () => this.setState({ tid: t.id })
+      };
+    }) : [];
+
+    const EYE = 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0';
+    const EYE_OFF = 'M3 3l18 18 M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1 M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6 M9.9 9.9a3 3 0 0 0 4.2 4.2';
+    const setHidden = (id, hidden) => setGroups(groups.map((x) => (x.id === id ? Object.assign({}, x, { hidden }) : x)), { confirm: null });
+
+    const groupRows = groups.map((x, i) => {
+      const sel = g && x.id === g.id;
+      return {
+        n: i + 1, name: x.name, count: x.tiles.length, hidden: !!x.hidden,
+        nameFg: x.hidden ? '#5B6372' : '#14171F', eyeD: x.hidden ? EYE_OFF : EYE,
+        hiddenPressed: x.hidden ? 'true' : 'false', toggleTitle: x.hidden ? 'Prikaži na kasi' : 'Sakrij na kasi',
+        bg: sel ? '#E6F4F1' : '#FFFFFF', bd: sel ? accent : 'transparent', fw: sel ? 700 : 500, pressed: sel ? 'true' : 'false',
+        first: i === 0, last: i === groups.length - 1, upOp: i === 0 ? 0.3 : 1, downOp: i === groups.length - 1 ? 0.3 : 1,
+        pick: () => this.setState({ gid: x.id, tid: null, picker: false }),
+        up: () => setGroups(move(groups, i, -1)),
+        down: () => setGroups(move(groups, i, 1)),
+        toggle: () => setHidden(x.id, !x.hidden),
+        ask: () => this.setState({ confirm: { kind: 'group', id: x.id }, picker: false })
+      };
+    });
+
+    const tileRows = g ? g.tiles.map((t, i) => {
+      const sel = cur && t.id === cur.id;
+      return {
+        n: i + 1, name: byId[t.prod].name, tplLabel: tplLabel[t.tpl],
+        bg: t.bg, bd: t.bg === '#FFFFFF' ? '#AEB4BE' : t.bg,
+        rowBg: sel ? '#E6F4F1' : '#FFFFFF', rowBd: sel ? accent : 'transparent', pressed: sel ? 'true' : 'false',
+        first: i === 0, last: i === g.tiles.length - 1, upOp: i === 0 ? 0.3 : 1, downOp: i === g.tiles.length - 1 ? 0.3 : 1,
+        pick: () => this.setState({ tid: t.id }),
+        up: () => setGroups(patchGroup((x) => Object.assign({}, x, { tiles: move(x.tiles, i, -1) }))),
+        down: () => setGroups(patchGroup((x) => Object.assign({}, x, { tiles: move(x.tiles, i, 1) }))),
+        ask: () => this.setState({ confirm: { kind: 'tile', id: t.id }, picker: false })
+      };
+    }) : [];
+
+    const artikala = (n) => {
+      const d = n % 10, h = n % 100;
+      return n + (d === 1 && h !== 11 ? ' artikal' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? ' artikla' : ' artikala');
+    };
+    const c = s.confirm;
+    const cGroup = c && c.kind === 'group' ? groups.find((x) => x.id === c.id) : null;
+    const cTile = c && c.kind === 'tile' && g ? g.tiles.find((x) => x.id === c.id) : null;
+    const confirm = cGroup ? {
+      title: 'Obrisati grupu?',
+      text: 'Grupa „' + cGroup.name + '“ se briše sa svim svojim karticama.',
+      count: cGroup.tiles.length ? 'U grupi: ' + artikala(cGroup.tiles.length) : 'Grupa je prazna.',
+      note: cGroup.hidden ? 'Artikli ostaju u katalogu.' : 'Artikli ostaju u katalogu. Ako će grupa trebati kasnije, sakrij je umesto brisanja.',
+      okLabel: 'Obriši grupu', canHide: !cGroup.hidden,
+      ok: () => {
+        const next = groups.filter((y) => y.id !== cGroup.id);
+        const wasSel = g && cGroup.id === g.id;
+        setGroups(next, { confirm: null, gid: wasSel ? (next[0] && next[0].id) : g.id, tid: wasSel ? null : s.tid });
+      }
+    } : cTile ? {
+      title: 'Ukloniti karticu?',
+      text: '„' + byId[cTile.prod].name + '“ se uklanja iz grupe „' + g.name + '“.',
+      count: '', note: 'Artikal ostaje u katalogu i u drugim grupama.',
+      okLabel: 'Ukloni', canHide: false,
+      ok: () => setGroups(patchGroup((x) => Object.assign({}, x, { tiles: x.tiles.filter((y) => y.id !== cTile.id) })), { confirm: null, tid: cur && cur.id === cTile.id ? null : s.tid })
+    } : null;
+
+    const q = s.q || '';
+    const inGroup = {};
+    if (g) g.tiles.forEach((t) => { inGroup[t.prod] = true; });
+    const pickList = all
+      .filter((p) => !q || (p.name + ' ' + p.plu).toLowerCase().includes(q.toLowerCase()))
+      .map((p) => ({
+        plu: p.plu, name: p.name, inGroup: !!inGroup[p.id],
+        note: inGroup[p.id] ? 'već u grupi' : this.fmt(p.price),
+        fg: inGroup[p.id] ? '#5B6372' : '#14171F',
+        add: () => {
+          const id = newId('t');
+          setGroups(patchGroup((x) => Object.assign({}, x, { tiles: x.tiles.concat([{ id, prod: p.id, tpl: 'nc', bg: '#FFFFFF', fg: 'auto', img: IMG[p.id] ? p.id : null }]) })), { tid: id, picker: false, q: '' });
+        }
+      }));
+
+    const screen = s.screen || size;
+    const screens = [{ id: 'xl', label: 'Veliki', cols: 5 }, { id: 'md', label: 'Srednji', cols: 4 }, { id: 'sm', label: 'Mali', cols: 4 }]
+      .map((x) => Object.assign({}, x, x.id === screen
+        ? { bg: '#0F766E', fg: '#FFFFFF', bd: '#0F766E', pressed: 'true' }
+        : { bg: '#FFFFFF', fg: '#14171F', bd: '#AEB4BE', pressed: 'false' }, { pick: () => this.setState({ screen: x.id }) }));
+
+    const curFg = cur ? fgOf(cur) : '#14171F';
+    const curTplHasImg = cur && (cur.tpl === 'snc' || cur.tpl === 'vs' || cur.tpl === 'hs');
+    const imgs = [{ id: null, label: 'Bez slike' }].concat(Object.keys(IMG).map((k) => Object.assign({ id: k }, IMG[k])))
+      .map((m) => Object.assign({}, m, {
+        none: !m.id, some: !!m.id && !m.src, isPhoto: !!m.src,
+        outline: cur && cur.img === m.id ? '3px solid ' + accent : '0',
+        pressed: cur && cur.img === m.id ? 'true' : 'false',
+        pick: () => patchTile({ img: m.id })
+      }));
+
+    return {
+      accent,
+      z,
+      msg: s.msg || '',
+      groupCount: groups.length,
+      groupRows,
+      hasGroup: !!g,
+      gName: g ? g.name : '',
+      gHidden: !!(g && g.hidden),
+      confirmOpen: !!confirm,
+      confirmIsGroup: !!cGroup,
+      confirmTitle: confirm ? confirm.title : '',
+      confirmText: confirm ? confirm.text : '',
+      confirmCount: confirm ? confirm.count : '',
+      confirmNote: confirm ? confirm.note : '',
+      confirmOkLabel: confirm ? confirm.okLabel : '',
+      confirmCanHide: !!(confirm && confirm.canHide),
+      confirmOk: confirm ? confirm.ok : () => {},
+      confirmHide: () => cGroup && setHidden(cGroup.id, true),
+      confirmCancel: () => this.setState({ confirm: null }),
+      tileCount: g ? g.tiles.length : 0,
+      noTiles: !!g && g.tiles.length === 0,
+      tileRows,
+      tiles,
+      cols: screens.find((x) => x.id === screen).cols,
+      screens,
+      pickerOpen: !!s.picker,
+      pickerExpanded: s.picker ? 'true' : 'false',
+      pickList,
+      q,
+      hasTile: !!cur,
+      cur: cur ? { n: g.tiles.indexOf(cur) + 1, name: byId[cur.prod].name, prod: cur.prod } : { n: 0, name: '', prod: '' },
+      prodOpts: all.map((p) => ({ id: p.id, label: p.plu + ' · ' + p.name })),
+      tpls: tpls0.map((t) => Object.assign({}, t, cur && cur.tpl === t.id
+        ? { bg: '#0F766E', fg: '#FFFFFF', bd: '#0F766E', pressed: 'true' }
+        : { bg: '#FFFFFF', fg: '#14171F', bd: '#AEB4BE', pressed: 'false' }, { pick: () => patchTile({ tpl: t.id }) })),
+      bgs: bgs0.map(([v, label]) => ({
+        v, label, bd: v === '#FFFFFF' ? '#AEB4BE' : v,
+        outline: cur && cur.bg === v ? '3px solid ' + accent : '0', pressed: cur && cur.bg === v ? 'true' : 'false',
+        pick: () => patchTile({ bg: v })
+      })),
+      fgs: fgs0.map(([v, label]) => ({
+        label, text: v === 'auto' ? 'Auto' : 'Aa', fs: v === 'auto' ? '13px' : '17px',
+        bg: cur ? cur.bg : '#FFFFFF', fg: v === 'auto' ? curFg : v,
+        outline: cur && cur.fg === v ? '3px solid ' + accent : '0', pressed: cur && cur.fg === v ? 'true' : 'false',
+        pick: () => patchTile({ fg: v })
+      })),
+      imgs,
+      imgNote: curTplHasImg ? 'prikazuje se u ovom šablonu' : 'vidi se samo u šablonima sa slikom',
+      ownUsed: 7,
+      ownMax: 30,
+      rename: (e) => setGroups(patchGroup((x) => Object.assign({}, x, { name: e.target.value }))),
+      addGroup: () => {
+        const id = newId('g');
+        setGroups(groups.concat([{ id, name: 'Nova grupa', tiles: [] }]), { gid: id, tid: null, picker: true });
+      },
+      togglePicker: () => this.setState({ picker: !s.picker, q: '' }),
+      search: (e) => this.setState({ q: e.target.value }),
+      setProd: (e) => patchTile({ prod: e.target.value, img: IMG[e.target.value] ? e.target.value : cur.img }),
+      upload: () => this.setState({ msg: 'Otpremanje slike: iskoristiće 1 od preostalih ' + (30 - 7) + ' mesta' }),
+      save: () => this.setState({ msg: 'Sačuvano · kase dobijaju izmene pri sledećoj sinhronizaciji' })
+    };
+  }
+}
+</script>
+</body>
+</html>

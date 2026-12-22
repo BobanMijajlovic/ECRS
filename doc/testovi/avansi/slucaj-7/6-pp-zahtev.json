@@ -1,0 +1,20 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 0,
+  "transactionType": 0,
+  "invoiceNumber": "123/1.0",
+  "referentDocumentNumber": "Y9ANWU3Y-Y9ANWU3Y-62",
+  "referentDocumentDT": "2026-12-20T15:30:06.000+01:00",
+  "payment": [
+    { "amount": 0.00, "paymentType": 1 }
+  ],
+  "items": [
+    {
+      "name": "Brašno /kg",
+      "quantity": 40,
+      "unitPrice": 10.00,
+      "labels": ["Ђ"],
+      "totalAmount": 400.00
+    }
+  ]
+}

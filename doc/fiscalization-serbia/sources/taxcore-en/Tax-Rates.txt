@@ -1,0 +1,239 @@
+This service returns the information about defined tax rates for the environment.
+ℹ️ Note:  The same parameters can also be obtained from any SDC device (E-SDC or V-SDC), which is the preferred option for obtaining this information - see POS to SDC Protocol.
+
+Endpoint
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v3/tax-rates
+https://api.sandbox.suf.purs.gov.rsapi/v3/tax-rates
+ℹ️ Note:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code, and UI should not be hardcoded but configurable or extracted from a digital certificate.
+
+HTTP Method
+GET
+
+Authentication
+No authentication
+Response
+Field
+Description
+currentTaxRates
+The currently active tax rate group.
+allTaxRates
+All tax rate groups ever used for the environment - can be used for reference when issuing refunds. Also includes all approved future tax rate groups, with the date of their activation.
+Example
+{
+  "currentTaxRates": [
+    {
+      "validFrom": "2020-08-03T12:56:56",
+      "groupId": 2,
+      "taxCategories": [
+        {
+          "name": "ECAL",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 5,
+              "label": "D"
+            },
+            {
+              "rate": 11,
+              "label": "F"
+            }
+          ],
+          "orderId": 1
+        },
+        {
+          "name": "N-TAX",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 0,
+              "label": "N"
+            }
+          ],
+          "orderId": 2
+        },
+        {
+          "name": "PBL",
+          "categoryType": 2,
+          "taxRates": [
+            {
+              "rate": 0.5,
+              "label": "P"
+            }
+          ],
+          "orderId": 3
+        },
+        {
+          "name": "STT",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 6,
+              "label": "E"
+            }
+          ],
+          "orderId": 4
+        },
+        {
+          "name": "VAT",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 9,
+              "label": "A"
+            },
+            {
+              "rate": 0,
+              "label": "B"
+            }
+          ],
+          "orderId": 5
+        },
+        {
+          "name": "VAT-EXCL",
+          "categoryType": 1,
+          "taxRates": [
+            {
+              "rate": 0,
+              "label": "C"
+            }
+          ],
+          "orderId": 6
+        }
+      ]
+    }
+  ],
+  "allTaxRates": [
+    {
+      "validFrom": "2020-08-02T21:04:00",
+      "groupId": 1,
+      "taxCategories": [
+        {
+          "name": "ECAL",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 5,
+              "label": "D"
+            },
+            {
+              "rate": 11,
+              "label": "F"
+            }
+          ],
+          "orderId": 1
+        },
+        {
+          "name": "N-TAX",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 0,
+              "label": "N"
+            }
+          ],
+          "orderId": 2
+        },
+        {
+          "name": "PBL",
+          "categoryType": 2,
+          "taxRates": [
+            {
+              "rate": 0.2,
+              "label": "P"
+            }
+          ],
+          "orderId": 3
+        },
+        {
+          "name": "STT",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 6,
+              "label": "E"
+            }
+          ],
+          "orderId": 4
+        },
+        {
+          "name": "VAT",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 9,
+              "label": "A"
+            },
+            {
+              "rate": 0,
+              "label": "B"
+            }
+          ],
+          "orderId": 5
+        },
+        {
+          "name": "VAT-EXCL",
+          "categoryType": 1,
+          "taxRates": [
+            {
+              "rate": 0,
+              "label": "C"
+            }
+          ],
+          "orderId": 6
+        }
+      ]
+    },
+    {
+      "validFrom": "2022-01-01T00:00:00Z",
+      "groupId": 3,
+      "taxCategories": [
+        {
+          "name": "ECAL",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 10,
+              "label": "F"
+            }
+          ],
+          "orderId": 5
+        },
+        {
+          "name": "PB",
+          "categoryType": 2,
+          "taxRates": [
+            {
+              "rate": 0.1,
+              "label": "P"
+            }
+          ],
+          "orderId": 6
+        },
+        {
+          "name": "STT",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 1,
+              "label": "E"
+            }
+          ],
+          "orderId": 2
+        },
+        {
+          "name": "VAT",
+          "categoryType": 0,
+          "taxRates": [
+            {
+              "rate": 9,
+              "label": "A"
+            }
+          ],
+          "orderId": 1
+        }
+      ]
+    }
+  ]
+}

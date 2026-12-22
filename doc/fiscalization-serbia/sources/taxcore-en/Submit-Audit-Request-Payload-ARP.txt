@@ -1,0 +1,62 @@
+The E-SDC invokes the Start Audit APDU command and receives 260 bytes of data that represent the Audit Request Payload (ARP). ARP has to be converted to a string using Base64 encoding.
+The E-SDC invokes the Amount Status APDU command and receives the current sum and limit for the secure element.
+These 3 values are submitted to the endpoint https://<taxcore_api_url>/api/v3/sdc/audit-proof as an Audit-Proof Request structure in the body of the HTTP request.
+Compose an HTTPS POST request as follows:
+	1	Add headers "Accept: application/json", "Content-Type: application/json", and a header that contains the authentication token;
+	2	Create a request structure as per the model below and add it to the body of the HTTP POST request;
+	3	Submit a POST Request to the endpoint below.
+
+v3 SDC-TaxCore.API protocol
+Click here to see the details of the v3 protocol
+
+Endpoints
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v3/sdc/audit-proof
+https://api.sandbox.suf.purs.gov.rsapi/v3/sdc/audit-proof
+
+ℹ️ Note:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code, and UI should not be hardcoded but configurable or extracted from a digital certificate.
+
+Method
+POST
+
+Header
+Add the following HTTP headers to each request:
+	•	TaxCoreAuthenticationToken: <token-value-returned-from-Request-Authentication-Token-method>
+	•	Accept: application/json
+	•	Content-Type: application/json
+
+Authentication
+For authentication details please refer to Authentication.
+
+Request
+JSON structure as defined in section Format of the Audit-Proof Request
+Model
+ProofOfAuditRequest {
+auditRequestPayload (string),
+
+sum (integer) 64bit unsigned,
+
+limit (integer) 64bit unsigned
+}
+Example
+{
+  "auditRequestPayload": "d4A/iLtwmDYeZyacm/nDlCF...",
+  "sum": 11034,
+  "limit": 100000
+}
+Response
+HTTP 200 OK
+
+
+v4 SDC-TaxCore.API protocol
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Click here to see the details of the v4 protocol
+
+ℹ️ Note:  The v4 endpoints are the only difference compared to the v3 protocol. Everything else (including HTTP Method, Header, Authentication, Request, and Response details) remains the same as in v3.
+
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v4/sdc/commands
+https://api.sandbox.suf.purs.gov.rsapi/v4/sdc/commands

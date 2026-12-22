@@ -1,0 +1,63 @@
+URL: https://www.parlament.gov.rs/upload/archive/files/lat/pdf/predlozi_zakona/14_saziv/2166-25%20-%20lat..pdf (Predlog zakona, first part; adopted text Sl. glasnik RS 109/2025 per KPMG)
+Fetched: 2026-12-12T21:11Z
+
+PREDLOG
+Z A K O N
+O IZMENAMA I DOPUNAMA ZAKONA O
+ELEKTRONSKOM FAKTURISANJU
+Član 1.
+U Zakonu o elektronskom fakturisanju („Službeni glasnik RS”, br. 44/21,
+129/21, 138/22, 92/23 i 94/24), u članu 1. stav 1. posle reči: „elektronsko
+evidentiranje poreza na dodatu vrednost” dodaju se zapeta i reči: „čuvanje
+dokumenata obrađenih, odnosno sačinjenih u sistemu elektronskih faktura”
+.
+Član 2.
+U članu 3. stav 2. tačka 1) reči: „koji uređuje fiskalizaciju” zamenjuju se
+rečima: „kojim se uređuje fiskalizacija, osim za:ˮ i dodaju se podtač. (1) i (2), koje
+glase:
+„(1) promet na malo koji se vrši imaocu korporacijske kartice određenog
+propisima kojima se uređuje fiskalizacija i primljeni avans za taj promet,
+(2) promet na malo koji se vrši subjektu javnog sektora, ako je subjekt javnog
+sektora podneo zahtev za izdavanje elektronske fakture u roku od sedam dana od
+dana izvršenog prometa na malo”.
+Dodaje se stav 3, koji glasi:
+„Elektronska faktura iz stava 2. tačka 1) ovog člana ne izdaje se pre nego što
+je izdat fiskalni račun u skladu sa zakonom kojim se uređuje fiskalizacija.”.
+Član 3.
+U članu 4. stav 2. tačka 1) posle reči: „za koji ne nastaje poreska obaveza za
+poreski period na koji se odnosi elektronska faktura” dodaju se zapeta i reči: „kao i
+obveznika poreza na dodatu vrednost koji nije izdao elektronsku fakturu u smislu
+člana 3. stav 2. tačka 1) ovog zakona”.
+Član 4.
+U članu 5. stav 3. reči: „kao i za elektronsko evidentiranje poreza na dodatu
+vrednost” zamenjuju se rečima: „za elektronsko evidentiranje poreza na dodatu
+vrednost, kao i za čuvanje dokumenata sačinjenih, odnosno obrađenih u sistemu
+elektronskih faktura”.
+U stavu 6. posle reči: „odnosno za elektronsko evidentiranje prethodnog
+porezaˮ dodaju se zapeta i reči: „kao i za čuvanje dokumenata sačinjenih, odnosno
+obrađenih u sistemu elektronskih fakturaˮ
+.
+Posle stava 9. dodaje se novi stav 10, koji glasi:
+„Sistem elektronskih faktura može se koristiti za sačinjavanje, slanje, prijem,
+čuvanje i obradu drugih dokumenata u vezi sa transakcijama.ˮ.
+Dosadašnji st. 10. i 11. postaju st. 11. i 12.
+U dosadašnjem stavu 12, koji postaje stav 13, reči: „iz stava 11. ovog člana”
+zamenjuju se rečima: „iz stava 12. ovog člana”.
+U dosadašnjem stavu 13, koji postaje stav 14, posle reči: „način pristupanja i
+korišćenja sistema elektronskih faktura,” dodaju se reči: „drugi dokumenti u vezi sa
+transakcijama,”.
+2
+Član 5.
+U članu 9. posle stava 4. dodaje se novi stav 5, koji glasi:
+„Primalac elektronske fakture koji je subjekt privatnog sektora, može da
+neposredno primi i elektronsku fakturu izdatu u skladu sa evropskim standardom
+elektronskog fakturisanja po osnovu transakcije u kojoj se kao izdavalac javlja strano
+lice, po uspostavljanju tehničko-tehnoloških uslova u sistemu elektronskih faktura.ˮ.
+U dosadašnjem stavu 5, koji postaje stav 6, reči: „Poslovi iz st. 1, 3. i 4.ˮ
+zamenjuju se rečima: „Poslovi iz st. 1, 3, 4. i 5.ˮ.
+Član 6.
+Naziv člana 15. menja se i glasi: „Čuvanje dokumenata u sistemu
+elektronskih faktura”.
+U članu 15. posle stava 8. dodaje se novi stav 9, koji glasi:
+„Na dokumenta koja su sačinjena, odnosno obrađena u sistemu elektronskih
+faktura shodno se primenjuju odredbe st. 1 - 8. ovog člana.ˮ.

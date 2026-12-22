@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Telefon · Prijava kasira</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-select{appearance:none;-webkit-appearance:none;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23343A46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+a.ecrs-press,a.ecrs-press:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: {{z.w}}; height: {{z.h}}; overflow: hidden; display: flex; flex-direction: column; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+  <header style="flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: {{z.bandPad}}; background: #0F766E; color: #FFFFFF">
+    <div style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #CCFBF1">ECRS</span>
+      <span style="font-size: 18px; font-weight: 700">Market Centar</span>
+      <span style="font-size: 12px; color: #CCFBF1">Kasa 1 · Bulevar oslobođenja 12</span>
+    </div>
+    <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+      <span style="font-size: {{z.clockFs}}; font-weight: 800; line-height: 1">{{ clock }}</span>
+      <span style="font-size: 12px; color: #CCFBF1">čet, 3. dec 2026.</span>
+    </div>
+  </header>
+  <main style="flex-grow: 1; min-height: 0; overflow-y: auto; padding: {{z.pad}}; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: {{z.gap}}">
+    <sc-if value="{{ hasCur }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: {{z.gap}}">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #C3C9D2">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #0F766E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800">{{ initials }}</span>
+          <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+            <span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ curName }}</span>
+            <span style="font-size: 12px; color: #5B6372">Na kasi od {{ curSince }} · ID {{ curId }}</span>
+          </span>
+          <button type="button" onClick="{{ logout }}" style="flex-shrink: 0; height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Odjava</button>
+        </div>
+        <a href="M-Prodaja.dc.html" class="ecrs-press" style="height: {{z.goH}}; border-radius: 14px; background: #15803D; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">Nastavi na prodaju</a>
+      </div>
+    </sc-if>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center">
+      <h1 style="margin: 0; font-size: {{z.titleFs}}; font-weight: 800">Prijava</h1>
+      <p style="margin: 0; font-size: 14px; color: #5B6372">Unesi svoj PIN (4 cifre)</p>
+    </div>
+    <div role="status" aria-label="{{ dotsAria }}" style="display: flex; justify-content: center; gap: 16px">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+        <span aria-hidden="true" style="width: {{z.dot}}; height: {{z.dot}}; box-sizing: border-box; border-radius: 50%; border: 3px solid {{d.bd}}; background: {{d.bg}}"></span>
+      </sc-for>
+    </div>
+    <p role="alert" style="margin: 0; min-height: 20px; text-align: center; font-size: 14px; font-weight: 700; color: {{msgFg}}">{{ msg }}</p>
+    <div role="group" aria-label="Tastatura za PIN" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+        <button type="button" class="ecrs-press" onClick="{{ k.press }}" aria-label="{{ k.aria }}" style="height: {{z.keyH}}; border-radius: 14px; border: 1.5px solid {{k.bd}}; background: {{k.bg}}; color: #FFFFFF; font: inherit; font-size: {{k.fs}}; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">{{ k.label }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ z.showEv }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDE1E6">
+        <span style="font-size: 11px; font-weight: 700; color: #5B6372; text-transform: uppercase; letter-spacing: 0.06em">Danas na ovoj kasi</span>
+        <sc-if value="{{ noEvents }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; color: #5B6372">Danas se još niko nije prijavio.</span>
+        </sc-if>
+        <ol aria-label="Prijave i odjave danas" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px">
+          <sc-for list="{{ events }}" as="ev" hint-placeholder-count="3">
+            <li style="display: flex; gap: 10px; font-size: 13px"><span style="width: 40px; font-weight: 700">{{ ev.t }}</span><span style="color: {{ev.fg}}">{{ ev.text }}</span></li>
+          </sc-for>
+        </ol>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["md","sm"],"default":"md"},"view":{"editor":"enum","options":["cur", "first", "error"],"default":"cur"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const view = this.props.view ?? 'cur';
+    const z = {
+      md: { w: '390px', h: '844px', bandPad: '16px', clockFs: '32px', pad: '14px 16px', gap: '10px', goH: '56px', titleFs: '24px', dot: '20px', keyH: '66px', keyFs: 32, showEv: true },
+      sm: { w: '360px', h: '640px', bandPad: '10px 14px', clockFs: '26px', pad: '8px 14px', gap: '6px', goH: '48px', titleFs: '20px', dot: '16px', keyH: '50px', keyFs: 26, showEv: false }
+    }[this.props.size ?? 'md'];
+    // Demo only: the ESIR core checks the PIN (auth.login, ADR-0023) and records every login and logout.
+    const users = { '1234': { id: '2', name: 'Jovan Nikolić' }, '4821': { id: '6', name: 'Nikola Marković' }, '2580': { id: '3', name: 'Ana Jovanović' } };
+    const short = (u) => { const p = u.name.split(' '); return p[0] + ' ' + p[1][0] + '.'; };
+    const now = '10:09';
+    const pin = s.pin ?? (view === 'first' ? '12' : '');
+    const cur = s.cur === undefined ? (view === 'cur' ? { u: users['1234'], since: '08:02' } : null) : s.cur;
+    // first: nobody has logged in on this till today; error: the last cashier logged out, then a wrong PIN.
+    const events = s.events || { first: [], error: [
+      { t: '08:02', text: 'Jovan N. · prijava' },
+      { t: '10:05', text: 'Jovan N. · odjava' }
+    ] }[view] || [
+      { t: '07:58', text: 'Marija P. · prijava' },
+      { t: '08:01', text: 'Marija P. · odjava' },
+      { t: '08:02', text: 'Jovan N. · prijava' }
+    ];
+    const err = s.err ?? view === 'error';
+    const ok = (msg, next, add) => this.setState({ pin: '', msg, err: false, cur: next, events: events.concat(add) });
+
+    const press = (k) => () => {
+      if (k === 'C') return this.setState({ pin: '', msg: '', err: false });
+      if (k === 'B') return this.setState({ pin: pin.slice(0, -1), msg: '', err: false });
+      const next = pin + k;
+      if (next.length < 4) return this.setState({ pin: next, msg: '', err: false });
+      const u = users[next];
+      if (!u) return this.setState({ pin: '', msg: 'Pogrešan PIN, pokušaj ponovo', err: true });
+      if (cur && cur.u.id === u.id) return this.setState({ pin: '', msg: u.name.split(' ')[0] + ', već si prijavljen', err: false });
+      // Another cashier's PIN logs the current one out and takes over the till.
+      const add = (cur ? [{ t: now, text: short(cur.u) + ' · odjava (preuzeo ' + short(u) + ')' }] : []).concat([{ t: now, text: short(u) + ' · prijava' }]);
+      ok(cur ? short(u) + ' preuzima kasu · ' + short(cur.u) + ' odjavljen' : 'Zdravo, ' + u.name.split(' ')[0], { u, since: now }, add);
+    };
+    const num = { bg: '#374151', bd: '#1F2937', fs: z.keyFs + 'px' };
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'B'].map((k) => Object.assign({},
+      k === 'C' ? { bg: '#B91C1C', bd: '#B91C1C', fs: z.keyFs + 'px' } : k === 'B' ? { bg: '#4B5563', bd: '#1F2937', fs: Math.round(z.keyFs * 0.8) + 'px' } : num,
+      { label: k === 'B' ? '⌫' : k, aria: k === 'C' ? 'Obriši PIN' : k === 'B' ? 'Obriši poslednju cifru' : k, press: press(k) }));
+    const dots = [0, 1, 2, 3].map((i) => i < pin.length ? { bg: '#0F766E', bd: '#0F766E' } : { bg: 'transparent', bd: err ? '#B91C1C' : '#AEB4BE' });
+
+    return {
+      z, keys, dots,
+      clock: now, noEvents: !events.length,
+      events: events.slice(-3).map((e) => ({ t: e.t, text: e.text, fg: e.text.includes('prijava') && !e.text.includes('odjava') ? '#FFFFFF' : '#CCFBF1' })),
+      dotsAria: 'Uneto ' + pin.length + ' od 4 cifre',
+      msg: s.msg ?? (view === 'error' ? 'Pogrešan PIN, pokušaj ponovo' : ''),
+      msgFg: err ? '#B91C1C' : '#14532D',
+      hasCur: !!cur,
+      curName: cur ? cur.u.name : '', curId: cur ? cur.u.id : '', curSince: cur ? cur.since : '',
+      initials: cur ? cur.u.name.split(' ').map((w) => w[0]).join('') : '',
+      logout: () => this.setState({ cur: null, pin: '', msg: short(cur.u) + ' odjavljen', err: false, events: events.concat([{ t: now, text: short(cur.u) + ' · odjava' }]) })
+    };
+  }
+}
+</script>
+</body>
+</html>

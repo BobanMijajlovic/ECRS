@@ -1,0 +1,46 @@
+This command is used by POS to verify if E-SDC is available. The command is used before the Create Invoice or Send Pin requests. This significantly lowers the possibility of communication errors, including timeout errors. Only if a valid response is received should the POS immediately send the next command.
+⚠️ Warning:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code and UI should not be hardcoded but configurable or extracted from a digital certificate.
+v3 POS-SDC protocol
+Click here to see the details of the v3 protocol
+Endpoints
+SDC
+Endpoint
+Example
+V-SDC
+<V-SDC_API_URL_obtained_from_certificate_as_explained_here>/api/v3/attention
+https://vsdc.sandbox.suf.purs.gov.rs/api/v3/attention
+E-SDC
+http://<ESDC_ip_address>:<ESDC_port>/api/v3/attention
+http://192.168.88.112:8888/api/v3/attention
+Method
+GET
+Header
+Add the following HTTP headers to each request
+	•	Accept: application/json
+Authentication
+V-SDC
+V-SDC.API does not require client authentication.
+E-SDC
+E-SDC does not require client authentication.
+Request
+N/A
+Response
+HTTP Code 200
+
+
+v4 POS-SDC protocol
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Click here to see the details of the v4 protocol
+
+ℹ️ Note:  The v4 endpoints are the only difference compared to the v3 protocol. Everything else (including HTTP Method, Header, Authentication and Response details) remains the same as in v3.
+Endpoints
+SDC
+Endpoint
+Example
+V-SDC
+<V-SDC_API_URL_obtained_from_certificate_as_explained_here>/api/v4/attention
+https://vsdc.sandbox.suf.purs.gov.rs/api/v4/attention
+E-SDC
+http://<ESDC_ip_address>:<ESDC_port>/api/v4/attention
+http://192.168.88.112:8888/api/v4/attention

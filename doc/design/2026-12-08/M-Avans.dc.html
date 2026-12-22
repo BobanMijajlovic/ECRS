@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Telefon · Avansi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-press{transition:filter 60ms ease}
+.ecrs-press:active{filter:brightness(0.9)}
+.ecrs-trash:hover{background:#FEF3F2 !important}
+</style>
+</helmet>
+<div style="position: relative; width: {{z.w}}; height: {{z.h}}; overflow: hidden; display: flex; flex-direction: column; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+
+  <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+    <header style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <a href="M-Prodaja.dc.html" aria-label="Nazad na račun" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></a>
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+          <h1 style="margin: 0; font-size: 19px; font-weight: 700">Avansi</h1>
+          <span style="font-size: 12px; color: #5B6372">uplata, isporuka ili povraćaj</span>
+        </div>
+        <a href="M-Avans-Prodaja.dc.html" class="ecrs-press" style="flex-shrink: 0; height: 44px; padding: 0 12px; border-radius: 10px; background: #0F766E; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); text-decoration: none; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center">+ NOVI</a>
+      </div>
+      <label for="ecrs-m-avans-q" style="font-size: 12px; font-weight: 700; color: #343A46">Skeniraj QR sa bilo kog računa avansa ili ukucaj</label>
+      <div style="display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 4px 0 10px; border-radius: 12px; border: 2px solid #0F766E; background: #FFFFFF">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"></path><path d="M7 8v8M10 8v8M13 8v8M16 8v8"></path></svg>
+        <input id="ecrs-m-avans-q" type="text" value="{{ q }}" onInput="{{ setQ }}" placeholder="ПФР broj, K1-12, ime, telefon" autocomplete="off" style="flex-grow: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; font-weight: 600; color: #14171F">
+        <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ clearQ }}" aria-label="Obriši pretragu" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; border: 0; background: #EEF0F3; color: #343A46; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">×</button>
+        </sc-if>
+      </div>
+      <span style="font-size: 12px; color: #33605B">Bilo koji račun iz avansa nalazi ceo avans. Veza za sledeći račun bira se sama.</span>
+      <div role="group" aria-label="Koji avansi" style="display: flex; gap: 6px">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="2">
+          <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ f.label }}</button>
+        </sc-for>
+      </div>
+    </header>
+    <ul aria-label="Avansi" style="flex-grow: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 10px 12px 16px; list-style: none; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+        <li>
+          <button type="button" onClick="{{ r.pick }}" style="width: 100%; display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid #E3E6EB; background: #FFFFFF; text-align: left; font: inherit; color: #14171F; cursor: pointer">
+            <span style="height: 28px; border-radius: 8px; background: {{r.chipBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">{{ r.id }}</span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.buyer }}</span>
+              <span style="font-size: 12px; color: #5B6372; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.meta }}</span>
+              <sc-if value="{{ r.hasMatch }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 12px; font-weight: 700; color: #0F5E57">pronađen po {{ r.match }}</span>
+              </sc-if>
+            </span>
+            <span style="text-align: right; display: flex; flex-direction: column; gap: 2px">
+              <strong style="font-size: 14px; white-space: nowrap; color: {{r.amtFg}}">{{ r.avail }}</strong>
+              <span style="font-size: 11px; font-weight: 700; color: {{r.stateFg}}">{{ r.stateLabel }}</span>
+            </span>
+          </button>
+        </li>
+      </sc-for>
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+        <li style="padding: 24px 12px; display: flex; flex-direction: column; gap: 8px; text-align: center">
+          <strong style="font-size: 15px">{{ emptyTitle }}</strong>
+          <span style="font-size: 13px; color: #5B6372">{{ emptyText }}</span>
+        </li>
+      </sc-if>
+    </ul>
+  </sc-if>
+
+  <sc-if value="{{ isChain }}" hint-placeholder-val="{{ false }}">
+    <header style="flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button type="button" onClick="{{ back }}" aria-label="Nazad na pretragu" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <h1 style="margin: 0; font-size: 19px; font-weight: 800; flex-grow: 1">Avans {{ c.id }}</h1>
+        <sc-if value="{{ c.canX }}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="ecrs-trash" aria-haspopup="dialog" onClick="{{ c.xGo }}" aria-label="{{ c.xLabel }}" title="{{ c.xLabel }}" style="flex-shrink: 0; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #B42318; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path></svg></button>
+        </sc-if>
+        <span style="padding: 3px 10px; border-radius: 999px; background: {{c.stateBg}}; color: {{c.stateFg}}; font-size: 12px; font-weight: 700">{{ c.stateLabel }}</span>
+      </div>
+      <span style="font-size: 13px; color: #343A46">{{ c.who }}</span>
+    </header>
+    <main style="flex-grow: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px">
+      <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 12px">
+        <sc-for list="{{ c.balance }}" as="b" hint-placeholder-count="4">
+          <div style="padding: 6px 10px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E3E6EB; display: flex; flex-direction: column"><dt style="color: #5B6372">{{ b.k }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 800; color: {{b.fg}}">{{ b.v }}</dd></div>
+        </sc-for>
+      </dl>
+      <span style="font-size: 12px; color: #5B6372">Uplaćeno po načinu: <strong style="color: #14171F">{{ c.byPay }}</strong></span>
+      <sc-if value="{{ c.hasBanner }}" hint-placeholder-val="{{ false }}">
+        <p role="status" style="margin: 0; padding: 10px 12px; border-radius: 12px; background: {{c.bannerBg}}; border: 1.5px solid {{c.bannerBd}}; color: {{c.bannerFg}}; font-size: 13px; font-weight: 600">{{ c.banner }}</p>
+      </sc-if>
+      <sc-if value="{{ c.hasTabs }}" hint-placeholder-val="{{ false }}">
+        <div role="tablist" aria-label="Sadržaj avansa" style="flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #E3E6EB">
+          <sc-for list="{{ c.tabs }}" as="t" hint-placeholder-count="2">
+            <button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="height: 44px; border-radius: 9px; border: 0; background: {{t.bg}}; color: {{t.fg}}; box-shadow: {{t.sh}}; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{ t.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ c.showItems }}" hint-placeholder-val="{{ true }}">
+      <section aria-label="Artikli u avansu" style="display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E3E6EB">
+        <strong style="font-size: 14px">Artikli u avansu <span style="font-weight: 500; font-size: 12px; color: #5B6372">· {{ c.itemsCount }} · cene iz avansa</span></strong>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+          <sc-for list="{{ c.items }}" as="i" hint-placeholder-count="3">
+            <li style="display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-bottom: 1px solid #F0F1F4">
+              <span style="display: flex; align-items: baseline; gap: 8px">
+                <span style="flex-grow: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: {{i.deco}}; opacity: {{i.op}}">{{ i.name }} <span style="font-size: 11px; color: #5B6372">{{ i.label }}</span></span>
+                <strong style="font-size: 14px; white-space: nowrap">{{ i.total }}</strong>
+              </span>
+              <span style="display: flex; align-items: center; gap: 8px">
+                <span style="flex-grow: 1; font-size: 12px; color: #5B6372">{{ i.qty }} × {{ i.price }}</span>
+                <span style="flex-shrink: 0; padding: 1px 8px; border-radius: 999px; background: {{i.stBg}}; color: {{i.stFg}}; font-size: 11px; font-weight: 700">{{ i.st }}</span>
+                <button type="button" class="ecrs-press" disabled="{{ i.rmOff }}" onClick="{{ i.rm }}" aria-label="{{ i.rmLabel }}" style="display: {{i.rmD}}; height: 40px; padding: 0 12px; border-radius: 8px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; opacity: {{i.rmOp}}">Ukloni</button>
+              </span>
+            </li>
+          </sc-for>
+        </ul>
+        <span style="font-size: 12px; color: #343A46">{{ c.itemsSum }}</span>
+        <strong style="font-size: 13px; color: #0F5E57">{{ c.itemsOwed }}</strong>
+        <sc-if value="{{ c.hasRmNote }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 12px; color: #5B6372">{{ c.rmNote }}</span>
+        </sc-if>
+        <sc-if value="{{ c.hasRmDone }}" hint-placeholder-val="{{ false }}">
+        <span role="status" style="font-size: 12px; font-weight: 700; color: #0F5E57">{{ c.rmDone }}</span>
+        </sc-if>
+      </section>
+      </sc-if>
+      <sc-if value="{{ c.showRecs }}" hint-placeholder-val="{{ true }}">
+      <strong style="font-size: 14px; margin-top: 2px">Računi u avansu <span style="font-weight: 500; font-size: 12px; color: #5B6372">· svaki se poziva na prethodni</span></strong>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+        <sc-for list="{{ c.nodes }}" as="n" hint-placeholder-count="3">
+          <li style="display: flex; padding-left: {{n.indent}}">
+            <span aria-hidden="true" style="flex: 0 0 22px; display: flex; flex-direction: column; align-items: center">
+              <span style="width: 3px; height: 14px; background: {{n.lineTop}}"></span>
+              <span style="width: {{n.dot}}; height: {{n.dot}}; border-radius: 50%; background: {{n.dotBg}}; border: 2px solid {{n.dotBd}}; box-sizing: border-box"></span>
+              <span style="width: 3px; flex-grow: 1; background: {{n.lineBot}}"></span>
+            </span>
+            <div style="flex-grow: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 3px 0; padding: 6px 8px 6px 10px; border-radius: 12px; border: 1.5px solid {{n.bd}}; background: {{n.bg}}">
+              <a href="M-Racuni.dc.html" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; color: #14171F; text-decoration: none">
+                <span style="display: flex; align-items: center; gap: 8px">
+                  <span style="padding: 2px 7px; border-radius: 7px; background: {{n.chipBg}}; color: {{n.chipFg}}; border: 1.5px solid #0F766E; font-size: 12px; font-weight: 800">{{ n.tag }}</span>
+                  <span style="flex-grow: 1; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ n.when }} · {{ n.no }}</span>
+                </span>
+                <span style="min-width: 0; font-size: 12px; color: {{n.relFg}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ n.rel }}</span>
+              </a>
+              <sc-if value="{{ n.canDel }}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="ecrs-trash" onClick="{{ n.del }}" aria-label="{{ n.delLabel }}" title="{{ n.delLabel }}" style="flex-shrink: 0; align-self: stretch; width: 48px; margin: -6px 0; padding: 0; border: 0; background: transparent; color: #B42318; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path></svg></button>
+              </sc-if>
+              <sc-if value="{{ n.delGap }}" hint-placeholder-val="{{ false }}">
+                <span aria-hidden="true" style="flex-shrink: 0; width: 48px"></span>
+              </sc-if>
+              <a href="M-Racuni.dc.html" tabindex="-1" style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: #14171F; text-decoration: none">
+                <strong style="font-size: 14px; white-space: nowrap; color: {{n.amtFg}}">{{ n.amt }}</strong>
+                <sc-if value="{{ n.hasFlag }}" hint-placeholder-val="{{ false }}">
+                  <span style="padding: 1px 7px; border-radius: 999px; background: {{n.flagBg}}; color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: 0.03em">{{ n.flag }}</span>
+                </sc-if>
+              </a>
+            </div>
+          </li>
+        </sc-for>
+        <sc-if value="{{ c.isOpenHere }}" hint-placeholder-val="{{ true }}">
+          <li style="display: flex">
+            <span aria-hidden="true" style="flex: 0 0 22px; display: flex; flex-direction: column; align-items: center">
+              <span style="width: 3px; height: 14px; background: #0F766E"></span>
+              <span style="width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; border: 2px dashed #0F766E; box-sizing: border-box"></span>
+            </span>
+            <div style="flex-grow: 1; min-width: 0; margin: 3px 0; padding: 8px 10px; border-radius: 12px; border: 1.5px dashed #0F766E; background: #F0FAF8; display: flex; flex-direction: column; gap: 2px">
+              <strong style="font-size: 13px; color: #0F5E57">Sledeći račun poziva se na {{ c.tailTag }} · {{ c.tailWhen }}</strong>
+              <span style="font-size: 12px; color: #33605B; overflow-wrap: anywhere">{{ c.tailNo }}</span>
+              <span style="font-size: 12px; color: #33605B">Kasa bira poslednji račun, kasir ne bira vezu.</span>
+            </div>
+          </li>
+        </sc-if>
+      </ol>
+      </sc-if>
+      <sc-if value="{{ c.hasActNote }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 12px; color: #5B6372">{{ c.actNote }}</span>
+      </sc-if>
+    </main>
+    <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 12px 14px; background: #FFFFFF; border-top: 1px solid #E3E6EB">
+      <sc-for list="{{ c.actions }}" as="a" hint-placeholder-count="3">
+        <sc-if value="{{ a.isBtn }}" hint-placeholder-val="{{ true }}"><button type="button" class="ecrs-press" disabled="{{ a.off }}" onClick="{{ a.go }}" style="min-height: 48px; padding: 6px 8px; border-radius: 12px; border: 0; background: {{a.bg}}; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; opacity: {{a.op}}">{{ a.label }}</button></sc-if>
+          <sc-if value="{{ a.isLink2 }}" hint-placeholder-val="{{ false }}"><a href="M-Avans-Isporuka.dc.html" class="ecrs-press" style="min-height: 48px; padding: 6px 8px; border-radius: 12px; border: 0; text-decoration: none; display: flex; align-items: center; justify-content: center; text-align: center; background: {{a.bg}}; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ a.label }}</a></sc-if>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ d.on }}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(15,23,42,0.45)">
+    <div role="dialog" aria-modal="true" aria-label="Nova uplata avansa" style="max-height: calc(100% - 40px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 18px; border-radius: 18px 18px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(15,23,42,0.25)">
+      <div style="display: flex; align-items: flex-start; gap: 10px">
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 800">{{ d.title }}</h2>
+          <span style="font-size: 13px; color: #343A46">{{ d.who }}</span>
+          <span style="font-size: 12px; font-weight: 600; color: #0F5E57">{{ d.ref }}</span>
+        </div>
+        <button type="button" onClick="{{ d.close }}" aria-label="Zatvori" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; border: 0; background: #EEF0F3; color: #343A46; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">×</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <label for="ecrs-m-amt" style="font-size: 13px; font-weight: 600">Iznos uplate</label>
+        <div style="position: relative; display: flex; gap: 8px">
+          <input id="ecrs-m-amt" type="text" inputmode="decimal" value="{{ d.amt }}" onInput="{{ d.setAmt }}" placeholder="0,00" style="flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #C3C9D2; font: inherit; font-size: 20px; font-weight: 700; text-align: right">
+          <sc-if value="{{ d.rateMany }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ d.toggleRate }}" aria-haspopup="listbox" aria-expanded="{{ d.rateExp }}" aria-label="Poreska stopa" style="flex: 0 0 auto; height: 48px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #C3C9D2; background: #FFFFFF; color: #14171F; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ d.rateLabel }} ▾</button>
+          </sc-if>
+          <sc-if value="{{ d.rateOne }}" hint-placeholder-val="{{ true }}">
+            <span aria-label="Poreska stopa" style="flex: 0 0 auto; height: 48px; padding: 0 12px; border-radius: 10px; background: #EEF0F3; color: #343A46; font-size: 16px; font-weight: 700; display: flex; align-items: center">{{ d.rateLabel }}</span>
+          </sc-if>
+          <sc-if value="{{ d.rateOpen }}" hint-placeholder-val="{{ false }}">
+            <div role="listbox" aria-label="Poreska stopa" style="position: absolute; top: 52px; right: 0; z-index: 2; min-width: 230px; display: flex; flex-direction: column; border: 1.5px solid #C3C9D2; border-radius: 12px; overflow: hidden; background: #FFFFFF; box-shadow: 0 8px 24px rgba(15,23,42,0.18)">
+              <sc-for list="{{ d.rates }}" as="r" hint-placeholder-count="2">
+                <button type="button" role="option" aria-selected="{{ r.on }}" onClick="{{ r.pick }}" style="min-height: 48px; padding: 0 14px; border: 0; border-bottom: 1px solid #DDE1E6; background: {{r.bg}}; color: {{r.fg}}; display: flex; justify-content: space-between; align-items: center; gap: 12px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><span>{{ r.label }}</span><span style="font-size: 13px; font-weight: 600">{{ r.sum }}</span></button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <sc-if value="{{ d.hasOwed }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 12px; color: #5B6372">{{ d.owedLine }}</span>
+      </sc-if>
+      <sc-if value="{{ d.isOver }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: #FEF3E2; border: 1.5px solid #F5C27A">
+          <span style="flex: 1 1 200px; font-size: 13px; font-weight: 600; color: #7C3D06">{{ d.overMsg }}</span>
+          <sc-if value="{{ d.canTrim }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ d.trim }}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #B45309; background: #FFFFFF; color: #7C3D06; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{ d.trimLabel }}</button>
+          </sc-if>
+        </div>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; font-weight: 600">Način plaćanja</span>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{ d.pays }}" as="p" hint-placeholder-count="4">
+            <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="height: 48px; padding: 0 6px; border-radius: 12px; border: 2px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; font: inherit; font-size: 14px; font-weight: 800; line-height: 1.1; cursor: pointer">{{ p.label }}</button>
+          </sc-for>
+          <button type="button" onClick="{{ d.toggleMore }}" aria-expanded="{{ d.moreExp }}" aria-haspopup="true" style="grid-column: 1 / -1; height: 48px; padding: 0 8px; border-radius: 12px; border: 1.5px solid {{d.moreBd}}; background: {{d.moreBg}}; color: {{d.moreFg}}; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{ d.moreLabel }}</button>
+        </div>
+        <sc-if value="{{ d.moreOpen }}" hint-placeholder-val="{{ false }}">
+          <div role="group" aria-label="Ostali načini plaćanja" style="display: flex; flex-direction: column; border: 1.5px solid #C3C9D2; border-radius: 12px; overflow: hidden">
+            <sc-for list="{{ d.others }}" as="p" hint-placeholder-count="3">
+              <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="min-height: 48px; padding: 0 14px; border: 0; border-bottom: 1px solid #DDE1E6; background: {{p.bg}}; color: {{p.fg}}; text-align: left; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{ p.label }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <label for="ecrs-pdate" style="font-size: 13px; font-weight: 600">Uplaćeno dana</label>
+        <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px">
+          <button type="button" onClick="{{ d.today.pick }}" aria-pressed="{{ d.today.on }}" style="height: 52px; padding: 0 10px; border-radius: 12px; border: 2px solid {{d.today.bd}}; background: {{d.today.bg}}; color: {{d.today.fg}}; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Danas · {{ d.today.sub }}</button>
+          <input id="ecrs-pdate" type="date" aria-label="Drugi datum uplate" value="{{ d.date }}" min="{{ d.min }}" max="{{ d.max }}" onInput="{{ d.setDate }}" style="min-width: 0; height: 52px; padding: 0 10px; border-radius: 12px; border: 2px solid {{d.otherBd}}; font: inherit; font-size: 16px; font-weight: 600">
+        </div>
+        <span style="font-size: 12px; color: #5B6372">{{ d.day }} · {{ d.range }}</span>
+      </div>
+      <sc-if value="{{ d.hasMsg }}" hint-placeholder-val="{{ false }}">
+        <p role="status" style="margin: 0; padding: 10px 12px; border-radius: 12px; background: {{d.msgBg}}; border: 1.5px solid {{d.msgBd}}; color: {{d.msgFg}}; font-size: 13px; font-weight: 600">{{ d.msg }}</p>
+      </sc-if>
+      <span style="font-size: 12px; color: #343A46">Na računu: <strong>{{ d.print }}</strong></span>
+      <sc-if value="{{ d.noConf }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px">
+        <button type="button" class="ecrs-press" onClick="{{ d.close }}" style="min-height: 50px; border-radius: 12px; border: 0; background: #4B5563; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Odustani</button>
+        <button type="button" class="ecrs-press" disabled="{{ d.off }}" onClick="{{ d.go }}" style="min-height: 50px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; opacity: {{d.op}}">{{ d.issue }}</button>
+      </div>
+      </sc-if>
+      <sc-if value="{{ d.refused }}" hint-placeholder-val="{{ false }}">
+        <div role="alertdialog" aria-label="Avans nije izdat" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; background: #FEF3F2; border: 2px solid #D92D20">
+          <strong style="font-size: 14px; color: #912018">⛔ {{ d.refTitle }}</strong>
+          <span style="font-size: 13px; color: #912018">{{ d.refText }}</span>
+          <span style="font-size: 13px; font-weight: 700; color: #912018">{{ d.refHow }}</span>
+          <button type="button" class="ecrs-press" autofocus onClick="{{ d.fix }}" style="min-height: 52px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Promeni datum</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ d.conf }}" hint-placeholder-val="{{ false }}">
+        <div role="alertdialog" aria-label="Potvrda datuma posle roka" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; background: #FEF3E2; border: 2px solid #F5C27A">
+          <strong style="font-size: 14px; color: #7C3D06">⚠ Rok za avans je prošao</strong>
+          <span style="font-size: 13px; color: #7C3D06">{{ d.confText }}</span>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+            <button type="button" class="ecrs-press" autofocus onClick="{{ d.back }}" style="min-height: 50px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Odustani</button>
+            <button type="button" onClick="{{ d.confirm }}" style="min-height: 50px; border-radius: 12px; border: 1.5px solid #B45309; background: #FFFFFF; color: #7C3D06; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Ipak izdaj sa ovim datumom</button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ d.overAsk }}" hint-placeholder-val="{{ false }}">
+        <div role="alertdialog" aria-label="Uplata veća od preostalog" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; background: #FEF3E2; border: 2px solid #F5C27A">
+          <strong style="font-size: 14px; color: #7C3D06">⚠ Uplata je veća od preostalog iznosa</strong>
+          <span style="font-size: 13px; color: #7C3D06">{{ d.overText }}</span>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+            <button type="button" class="ecrs-press" autofocus onClick="{{ d.overNo }}" style="min-height: 50px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{ d.trimLabel }}</button>
+            <button type="button" onClick="{{ d.overYes }}" style="min-height: 50px; border-radius: 12px; border: 1.5px solid #B45309; background: #FFFFFF; color: #7C3D06; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ d.overYesLabel }}</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ x.on }}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(15,23,42,0.45)">
+    <div role="alertdialog" aria-modal="true" aria-label="Otkaži avans" style="max-height: calc(100% - 40px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 18px; border-radius: 18px 18px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(15,23,42,0.25)">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #912018">{{ x.title }}</h2>
+        <span style="font-size: 13px; color: #343A46">{{ x.who }}</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #14171F">{{ x.lead }}</p>
+      <span style="font-size: 13px; font-weight: 700; color: #343A46">{{ x.count }}</span>
+      <sc-if value="{{ x.hasAll }}" hint-placeholder-val="{{ true }}">
+        <span style="font-size: 12px; color: #5B6372">{{ x.allNote }}</span>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; border: 1px solid #E3E6EB; border-radius: 12px; overflow: hidden">
+        <sc-for list="{{ x.rows }}" as="r" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #F0F1F4; opacity: {{r.op}}">
+            <span style="flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: #0F766E; color: #FFFFFF; font-size: 12px; font-weight: 800">{{ r.tag }}</span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><strong style="font-size: 14px">{{ r.k }}</strong><span style="font-size: 12px; color: #5B6372">{{ r.how }}</span></span>
+            <strong style="font-size: 16px; white-space: nowrap; text-decoration: {{r.deco}}">{{ r.v }}</strong>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; font-weight: 600">{{ x.idTitle }}</span>
+          <select value="{{ x.type }}" onChange="{{ x.setType }}" aria-label="Vrsta dokumenta" style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #C3C9D2; background: #FFFFFF; color: #14171F; font: inherit; font-size: 16px; font-weight: 600">
+            <option value="" disabled selected="{{ x.t0 }}">Izaberi vrstu dokumenta</option>
+            <option value="10" selected="{{ x.t10 }}">PIB</option>
+            <option value="11" selected="{{ x.t11 }}">JMBG preduzetnika</option>
+            <option value="20" selected="{{ x.t20 }}">Lična karta</option>
+            <option value="23" selected="{{ x.t23 }}">Pasoš</option>
+            <option value="30" selected="{{ x.t30 }}">Strani pasoš</option>
+            <option value="36" selected="{{ x.t36 }}">Lična karta EU</option>
+          </select>
+          <input type="text" autocomplete="off" value="{{ x.id }}" onInput="{{ x.setId }}" placeholder="{{ x.idPh }}" aria-label="Broj dokumenta" style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #C3C9D2; font: inherit; font-size: 18px; font-weight: 600">
+          <span style="font-size: 12px; color: {{x.idFg}}">{{ x.idHint }}</span>
+        </div>
+      <sc-if value="{{ x.isWire }}" hint-placeholder-val="{{ false }}">
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Broj računa kupca, za povraćaj prenosom
+          <input type="text" inputmode="numeric" value="{{ x.acc }}" onInput="{{ x.setAcc }}" placeholder="160-0000000000000-00" style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #C3C9D2; font: inherit; font-size: 18px; font-weight: 600">
+        </label>
+      </sc-if>
+      <span style="font-size: 12px; color: #5B6372">Potrebna je dozvola za povraćaj; bez nje kasa traži PIN menadžera.</span>
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px">
+        <button type="button" class="ecrs-press" autofocus onClick="{{ x.close }}" style="min-height: 50px; border-radius: 12px; border: 0; background: #4B5563; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Odustani</button>
+        <button type="button" class="ecrs-press" disabled="{{ x.off }}" onClick="{{ x.confirm }}" style="min-height: 50px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; opacity: {{x.op}}">{{ x.go }}</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+  <sc-if value="{{ rm.on }}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(15,23,42,0.45)">
+    <div role="alertdialog" aria-modal="true" aria-label="Ukloni artikal sa avansa" style="max-height: calc(100% - 40px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 18px; border-radius: 18px 18px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(15,23,42,0.25)">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #14171F">Ukloniti artikal sa avansa?</h2>
+        <span style="font-size: 13px; color: #5B6372">{{ rm.who }}</span>
+      </div>
+      <strong style="font-size: 16px">{{ rm.item }}</strong>
+      <dl style="margin: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; background: #F4F5F7">
+        <sc-for list="{{ rm.rows }}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><dt style="color: #5B6372">{{ r.k }}</dt><dd style="margin: 0; font-weight: 800">{{ r.v }}</dd></div>
+        </sc-for>
+      </dl>
+      <sc-if value="{{ rm.over }}" hint-placeholder-val="{{ false }}">
+        <span style="padding: 8px 12px; border-radius: 10px; background: #FEF3E2; border: 1.5px solid #F5C27A; color: #7C3D06; font-size: 13px; font-weight: 600">{{ rm.overText }}</span>
+      </sc-if>
+      <span style="font-size: 13px; color: #343A46">{{ rm.note }}</span>
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px">
+        <button type="button" class="ecrs-press" autofocus onClick="{{ rm.close }}" style="min-height: 52px; border-radius: 12px; border: 0; background: #4B5563; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Odustani</button>
+        <button type="button" class="ecrs-press" onClick="{{ rm.confirm }}" style="min-height: 52px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{ rm.go }}</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["md","sm"],"default":"md"},"view":{"editor":"enum","options":["list","scan","closed","none","pay","prev","old","chain","relink","refused","over","cancel","cancelOne"],"default":"list"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const size = this.props.size ?? 'md';
+    const screen = s.screen ?? (this.props.sel ? 'chain' : null) ?? (['scan', 'pay', 'prev', 'old', 'chain', 'relink', 'refused', 'over', 'cancel', 'cancelOne', 'remove'].includes(this.props.view ?? 'list') ? 'chain' : 'list');
+    const z = { md: { w: '390px', h: '844px' }, sm: { w: '360px', h: '640px' } }[size] || { w: '390px', h: '844px' };
+    const view = this.props.view ?? 'list';
+    const start = {
+      list: ['', 'open', null], scan: ['E3B30A31-E3B30A31-20', 'open', null], closed: ['Tomić', 'open', null],
+      none: ['E3B30A31-E3B30A31-18440', 'open', null],
+      pay: ['', 'open', 'K1-12', true, '2026-12-07', '', 'Prenos na račun'],
+      prev: ['', 'open', 'K1-12', true, '2026-12-04', '300,00', 'Prenos na račun'],
+      old: ['', 'open', 'K1-12', true, '2026-12-03', '300,00', 'Prenos na račun', true],
+      chain: ['', 'open', 'K1-12', true, '2026-11-27', '300,00', 'Prenos na račun'],
+      relink: ['', 'open', 'K1-14', true, '2026-12-03', '300,00', 'Prenos na račun', false, true],
+      refused: ['', 'open', 'K1-14', true, '2026-12-03', '300,00', 'Prenos na račun', false, true, true],
+      cancel: ['', 'open', 'K1-12'],
+      cancelOne: ['', 'open', 'K1-12'],
+      remove: ['', 'open', 'K1-15'],
+      over: ['', 'open', 'K1-15', true, '2026-12-07', '500,00', 'Platna kartica', false, false, false, true]
+    }[view];
+    const q = s.q ?? start[0];
+    const filter = s.filter ?? start[1];
+    const money = (n) => (n < 0 ? '−' : '') + Math.abs(n).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const K1 = 'E3B30A31-E3B30A31-';
+    const C = [
+      { id: 'K1-14', state: 'open', last: '04.12.', buyer: 'Gradnja Plus d.o.o.', phone: '011 345 6789', bid: '10: 108765432', what: 'Crep glineni · Blok 25 cm · Armatura Ø10', items: [['Crep glineni', 3000, 'kom', 100, 'Ђ', 3000], ['Blok 25 cm', 2000, 'kom', 200, 'Ђ', 2000], ['Armatura Ø10', 8000, 'kg', 100, 'Ђ', 0]], byPay: 'Prenos na račun 1.000.000,00',
+        paid: 1000000, used: 700000, back: 0, recs: [
+          ['АП', 17902, '01.11.', '09:30', 1000000, 'Prenos na račun', 0],
+          ['АР', 18215, '20.11.', '11:10', 300000, 'isporuka crepa', 17902],
+          ['ПП', 18216, '20.11.', '11:10', 300000, 'crep, plaćeno avansom', 18215],
+          ['АР', 18430, '04.12.', '17:40', 400000, 'isporuka blokova', 18215],
+          ['ПП', 18431, '04.12.', '17:40', 400000, 'blokovi, plaćeno avansom', 18430]] },
+      { id: 'K1-15', state: 'open', last: '02.12.', buyer: 'Jelena Simić', phone: '063 555 0101', bid: '20: 012345678', what: 'Sto 600,00 · 4 stolice 400,00', items: [['Sto', 1, 'kom', 600, 'Ђ', 0], ['Stolice', 4, 'kom', 100, 'Е', 0]], byPay: 'Gotovina 700,00',
+        paid: 700, used: 0, back: 0, recs: [['АП', 18388, '02.12.', '16:20', 700, 'Gotovina', 0]] },
+      { id: 'K1-12', state: 'open', last: '28.11.', buyer: 'Milan Petrović', phone: '064 123 4567', bid: '', what: 'Brašno T-500 · 200 kg × 10,00', items: [['Brašno T-500', 200, 'kg', 10, 'Ђ', 0]], byPay: 'Kartica 500,00 · Gotovina 500,00',
+        paid: 1000, used: 0, back: 0, recs: [
+          ['АП', 20, '20.11.', '14:05', 500, 'Kartica', 0],
+          ['АП', 34, '28.11.', '10:12', 500, 'Gotovina', 20]] },
+      { id: 'K1-9', state: 'closed', last: '01.10.', buyer: 'Zoran Tomić', phone: '065 222 3344', bid: '', what: 'Ugaona garnitura', items: [['Ugaona garnitura', 1, 'kom', 2400, 'Ђ', 1]], byPay: 'Gotovina 2.000,00',
+        paid: 2000, used: 2000, back: 0, recs: [
+          ['АП', 15001, '10.09.', '18:02', 2000, 'Gotovina', 0],
+          ['АР', 15620, '01.10.', '10:15', 2000, 'isporuka', 15001],
+          ['ПП', 15621, '01.10.', '10:15', 2400, 'roba 2.400,00 · doplata 400,00', 15620]] }
+    ];
+    const plain = { 18440: 'ПП 05.12. 10:41, 1.240,00 · Gotovina' };
+    const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const qn = norm(q.trim());
+    const qd = q.replace(/\D/g, '');
+    const labelOf = (c) => {
+      const n = {};
+      const out = {};
+      c.recs.forEach((r) => { n[r[0]] = (n[r[0]] || 0) + 1; out[r[1]] = r[0] + n[r[0]]; });
+      return out;
+    };
+    const recHit = (c) => {
+      if (!qn) return null;
+      const hit = c.recs.find((r) => qn === String(r[1]) || qn.endsWith('-' + r[1]));
+      return hit ? labelOf(c)[hit[1]] + ' …-' + hit[1] : null;
+    };
+    const hits = (c) => !qn || recHit(c) || norm(c.id).includes(qn) || norm(c.buyer).includes(qn) ||
+      (qd.length >= 3 && (c.phone.replace(/\D/g, '').includes(qd) || c.bid.replace(/\D/g, '').includes(qd)));
+    const list = C.filter((c) => hits(c) && (qn || filter === 'all' || (c.state === 'open')));
+    const selC = list.find((c) => c.id === (s.sel ?? this.props.sel ?? start[2])) || list[0] || null;
+    const stateOf = (c) => c.state === 'closed' ? ['Zatvoren', '#5B6372', '#EEF0F3'] : ['Otvoren', '#0F5E57', '#E6F4F1'];
+    const rows = list.map((c) => {
+      const on = selC && c.id === selC.id;
+      const st = stateOf(c);
+      const m = recHit(c);
+      return {
+        id: c.id, buyer: c.buyer, what: c.what,
+        meta: c.recs.length + (c.recs.length === 1 ? ' račun' : ' računa') + ' · poslednji ' + c.last,
+        hasMatch: !!m, match: m || '',
+        avail: money(c.paid - c.used - c.back), amtFg: c.state === 'closed' ? '#5B6372' : '#0F5E57',
+        stateLabel: st[0], stateFg: st[1],
+        chipBg: c.state === 'open' ? '#0F766E' : '#6B7280',
+        on: on ? 'true' : 'false', bg: on ? '#E6F4F1' : '#FFFFFF', edge: on ? '#0F766E' : 'transparent',
+        pick: () => this.setState({ sel: c.id, screen: 'chain', tab: undefined })
+      };
+    });
+    const xr = s.xr || [];
+    const onSpine = (r) => r[0] !== 'ПП' && !(r[0] === 'АР' && String(r[5]).startsWith('povraćaj uplate'));
+    C.forEach((c) => {
+      c.recs.filter((r) => r[0] === 'АП' && xr.includes(r[1])).forEach((r) => {
+        const at = c.recs.indexOf(r) + 1;
+        c.recs = c.recs.slice(0, at).concat([['АР', 18600 + xr.indexOf(r[1]), '07.12.', '10:30', r[4], 'povraćaj uplate od ' + r[2] + ' · ' + r[5], r[1]]], c.recs.slice(at));
+        c.back += r[4]; c.last = '07.12.';
+      });
+      if (c.paid > 0 && c.back >= c.paid) { c.state = 'closed'; c.cancelled = true; }
+    });
+    C.forEach((c) => {
+      if (!(s.cx || []).includes(c.id)) return;
+      c.recs = c.recs.concat([['АР', 18501, '07.12.', '10:30', c.paid - c.back, 'povraćaj, avans otkazan', c.recs.filter(onSpine).pop()[1]]]);
+      c.back = c.paid; c.state = 'closed'; c.last = '07.12.'; c.cancelled = true;
+    });
+    // Only the whole advance is cancelled, and only before the first delivery (user's decision, 2026-12-06).
+    // After a delivery the rest goes back through Isporuka robe ("Vrati višak").
+    const canCancel = (c) => c.state === 'open' && c.used === 0 && c.paid - c.back > 0;
+    // One payment back (user's decision, 2026-12-06): the trash icon on an АП. The АР repeats that АП's items and
+    // payment type and references the chain's tail, so a middle АП is refunded without breaking the chain.
+    const canOne = (c, r) => canCancel(c) && r[0] === 'АП' && !xr.includes(r[1]);
+    // Removing an article changes only the chain's list in the database (ADR-0029): no receipt, the money stays.
+    const rmd = s.rm || [];
+    const rmLast = s.rmLast || '';
+    const isRm = (c, k) => rmd.includes(c.id + ':' + k);
+    C.forEach((c) => { c.items = c.items || []; c.goods = c.items.reduce((sum, i, k) => sum + (isRm(c, k) ? 0 : i[1] * i[3]), 0); });
+    const nOpen = C.filter((c) => c.state === 'open').length;
+    const filters = [['open', 'Otvoreni (' + nOpen + ')'], ['all', 'Svi']].map(([id, label]) => {
+      const on = filter === id;
+      return { label, on: on ? 'true' : 'false', bg: on ? '#0F766E' : '#FFFFFF', fg: on ? '#FFFFFF' : '#14171F', bd: on ? '#0F766E' : '#C3C9D2', pick: () => this.setState({ filter: id }) };
+    });
+    let c = { hasBanner: false, nodes: [], actions: [], balance: [] };
+    if (selC) {
+      const lab = labelOf(selC);
+      const pfx = selC.pfx || K1;
+      const spine = selC.recs.filter(onSpine);
+      const tail = spine[spine.length - 1];
+      const scanned = selC.recs.find((r) => qn && (qn === String(r[1]) || qn.endsWith('-' + r[1])));
+      const st = stateOf(selC);
+      const here = selC.state === 'open';
+      const rmLeft = selC.items.filter((i, k) => !isRm(selC, k) && i[5] < i[1]).length;
+      const nodes = selC.recs.map((r) => {
+        const side = !onSpine(r);
+        const isTail = r === tail;
+        const isScan = scanned && r === scanned;
+        const si = spine.indexOf(r);
+        const gone = r[0] === 'АП' && xr.includes(r[1]);
+        const flag = isScan ? 'SKENIRAN' : gone ? 'VRAĆENO' : isTail && here ? 'POSLEDNJI' : '';
+        return {
+          tag: lab[r[1]], no: '…-' + r[1], when: r[2] + ' ' + r[3], pay: r[0] === 'ПП' ? 'roba' : r[5],
+          amt: money(r[0] === 'АР' ? -r[4] : r[4]), amtFg: r[0] === 'АР' ? '#B42318' : '#14171F',
+          rel: side ? '↳ ' + (r[0] === 'ПП' ? r[5] + ' · ' : '') + 'poziva se na ' + lab[r[6]] + ' …-' + r[6] : r[6] ? 'poziva se na ' + lab[r[6]] + ' …-' + r[6] : 'prvi u avansu, bez veze',
+          relFg: side ? '#5B6372' : '#0F5E57',
+          indent: side ? '28px' : '0px',
+          chipBg: r[0] === 'АП' ? '#0F766E' : '#FFFFFF', chipFg: r[0] === 'АП' ? '#FFFFFF' : '#0F5E57',
+          dot: side ? '10px' : '14px', dotBg: side ? '#FFFFFF' : '#0F766E', dotBd: '#0F766E',
+          lineTop: side ? 'transparent' : si > 0 ? '#0F766E' : 'transparent',
+          lineBot: side ? 'transparent' : (si < spine.length - 1 || here) ? '#0F766E' : 'transparent',
+          bd: isScan ? '#0F766E' : isTail && here ? '#0F766E' : '#E3E6EB',
+          bg: isScan ? '#E6F4F1' : '#FFFFFF',
+          hasFlag: !!flag, flag, flagBg: isScan ? '#0F766E' : gone ? '#6B7280' : '#0F766E',
+          canDel: canOne(selC, r), delGap: !canOne(selC, r) && selC.recs.some((q) => canOne(selC, q)), delLabel: 'Otkaži uplatu ' + lab[r[1]] + ' od ' + r[2], del: () => this.setState({ xdlg: true, xRec: r[1], xId: undefined })
+        };
+      });
+      let banner = '';
+      let bannerTone = 'info';
+      if (selC.state === 'closed') { banner = 'Avans ' + selC.id + ' je zatvoren ' + selC.last + ' Na njega se ne može vezati novi račun. Za novu uplatu kupca izdaje se novi avans.'; bannerTone = 'muted'; }
+      else if (scanned && scanned !== tail) banner = 'Skeniran je ' + lab[scanned[1]] + ' …-' + scanned[1] + ' od ' + scanned[2] + ' To nije poslednji račun u avansu. Sledeći račun poziva se na poslednji: ' + lab[tail[1]] + ' …-' + tail[1] + ' od ' + tail[2];
+      const tone = { info: ['#E6F4F1', '#5EC2B4', '#0F3D38'], warn: ['#FEF3E2', '#F5C27A', '#7C3D06'], muted: ['#EEF0F3', '#C3C9D2', '#343A46'] }[bannerTone];
+      const avail = selC.paid - selC.used - selC.back;
+      const act = (label, bg, ok, go, link) => ({ label, bg, off: !ok, op: ok ? 1 : 0.4, go: ok && go ? go : () => {}, isLink2: link === 2 && ok, isBtn: !(link && ok) });
+      const tabbed = true && selC.items.length > 0;
+      const tab = tabbed ? (s.tab ?? (scanned ? 'racuni' : 'artikli')) : '';
+      c = {
+        id: selC.id, stateLabel: st[0], stateFg: st[1], stateBg: st[2],
+        who: [selC.buyer, selC.phone, selC.bid].filter(Boolean).join(' · '), what: 'Artikli: ' + selC.what, byPay: selC.byPay,
+        // Prices are the ones stored on the chain when the article was added, not today's catalog price (D-02).
+        hasItems: selC.items.length > 0,
+        canX: canCancel(selC), xLabel: 'Otkaži ceo avans · ' + money(selC.paid - selC.back), xGo: () => this.setState({ xdlg: true, xId: undefined, xRec: null }),
+        hasActNote: here && avail > 0 && !canCancel(selC), actNote: 'Otkaži ceo avans je moguć samo pre prve isporuke. Ostatak avansa vraća se kroz Račun.',
+        // Small screens show the articles and the receipts as two tabs; a scanned receipt opens on Računi.
+        hasTabs: tabbed, showItems: selC.items.length > 0 && (!tabbed || tab === 'artikli'), showRecs: !tabbed || tab === 'racuni',
+        tabs: [['artikli', 'Artikli · ' + selC.items.length], ['racuni', 'Računi · ' + selC.recs.length]].map(([id, label]) => {
+          const on = tab === id;
+          return { label, on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#14171F' : '#5B6372', sh: on ? '0 1px 3px rgba(0, 0, 0, 0.18)' : 'none', pick: () => this.setState({ tab: id }) };
+        }),
+        itemsFlex: tabbed ? '1 1 auto' : '0 0 auto', itemsMaxH: tabbed ? 'none' : '132px',
+        items: selC.items.map(([name, qty, unit, price, label, done], k) => {
+          const qf = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          const gone = isRm(selC, k);
+          const st = gone ? ['Uklonjeno · danas', '#5B6372', '#EEF0F3'] : selC.cancelled ? ['Otkazano', '#5B6372', '#EEF0F3'] : done >= qty ? ['Isporučeno', '#0F5E57', '#E6F4F1'] : done > 0 ? ['Isporučeno ' + qf(done) + ' od ' + qf(qty) + ' ' + unit, '#B45309', '#FEF3E2'] : ['Čeka isporuku', '#343A46', '#EEF0F3'];
+          // Only an article not delivered at all can go, and never the last one still waiting: dropping everything
+          // is Otkaži ceo avans, where the money goes back (user's decision, 2026-12-06).
+          const waits = here && !selC.cancelled && !gone && done === 0;
+          const ok = waits && rmLeft > 1;
+          return { name, label, qty: qf(qty) + ' ' + unit, price: money(price), total: money(qty * price), st: st[0], stFg: st[1], stBg: st[2],
+            deco: gone ? 'line-through' : 'none', op: gone ? 0.55 : 1, rmD: waits ? 'inline-block' : 'none', rmOff: !ok, rmOp: ok ? 1 : 0.4,
+            rmLabel: 'Ukloni ' + name + ' sa avansa', rm: ok ? () => this.setState({ rmAsk: k }) : () => {} };
+        }),
+        hasRmNote: here && !selC.cancelled && rmLeft === 1 && selC.items.some((i, k) => !isRm(selC, k) && i[5] === 0),
+        rmNote: 'Poslednji artikal koji čeka isporuku ne može da se ukloni. ' + (canCancel(selC) ? 'Ako kupac odustaje od svega, koristi Otkaži ceo avans (kanta gore).' : 'Ako kupac odustaje od ostatka, novac se vraća kroz Račun.'),
+        hasRmDone: !!rmLast && rmLast.split(':')[0] === selC.id,
+        rmDone: rmLast ? 'Uklonjen ' + (selC.items[+rmLast.split(':')[1]] || [''])[0] + ' · novac ostaje na avansu, račun se ne izdaje. Kupcu po želji: Štampaj karticu.' : '',
+        itemsCount: (() => { const n = selC.items.filter((i, k) => !isRm(selC, k)).length; return n + (n === 1 ? ' artikal' : n < 5 ? ' artikla' : ' artikala'); })(),
+        itemsSum: 'Ukupno ' + money(selC.goods) + ' · isporučeno ' + money(selC.items.reduce((sum, i, k) => sum + (isRm(selC, k) ? 0 : Math.min(i[5], i[1]) * i[3]), 0)),
+        itemsOwed: selC.state === 'closed' ? 'Avans zatvoren' : selC.goods - selC.paid + selC.back < 0 ? 'Više uplaćeno ' + money(selC.paid - selC.back - selC.goods) + ' · vraća se pri preuzimanju' : 'Preostalo za uplatu ' + money(selC.goods - selC.paid + selC.back),
+        balance: [
+          { k: 'Uplaćeno', v: money(selC.paid), fg: '#14171F' },
+          { k: 'Iskorišćeno', v: money(selC.used), fg: '#14171F' },
+          { k: 'Vraćeno', v: money(selC.back), fg: '#14171F' },
+          { k: 'Na raspolaganju', v: money(avail), fg: avail > 0 ? '#B45309' : '#5B6372' }
+        ],
+        hasBanner: !!banner, banner, bannerBg: tone[0], bannerBd: tone[1], bannerFg: tone[2],
+        nodes, isOpenHere: here,
+        tailTag: lab[tail[1]], tailNo: pfx + tail[1], tailWhen: tail[2] + ' ' + tail[3],
+        actions: [
+          act('Nova uplata', '#0F766E', here, () => this.setState({ dlg: true, rate: undefined, rateOpen: false, pDate: TODAY, amt: '', pay: 'Prenos na račun', payMore: false, overAsk: false, overOk: false })),
+          act('Račun', '#0F766E', here && avail > 0, null, 2),
+          act('Štampaj karticu', '#4B5563', true)
+        ]
+      };
+    }
+    // Mock "today" and calendar; the real till takes the date from the clock and the calendar from the server.
+    // Only a wire may carry an earlier date. The deadline (next working day, Обавезе обвезника p. 21) only warns:
+    // the state declares extra non-working days, so the calendar can be wrong and must never block a receipt.
+    const TODAY = '2026-12-07';
+    const D = (t) => new Date(t + 'T12:00:00Z');
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const dmyF = (t) => t.slice(8, 10) + '.' + t.slice(5, 7) + '.' + t.slice(0, 4);
+    const HOL = ['01-01', '01-02', '01-07', '02-15', '02-16', '05-01', '05-02', '11-11'];
+    const workday = (d) => d.getUTCDay() % 6 !== 0 && !HOL.includes(iso(d).slice(5));
+    const prevWork = (t) => { const d = D(t); do d.setUTCDate(d.getUTCDate() - 1); while (!workday(d)); return iso(d); };
+    const nextWork = (t) => { const d = D(t); do d.setUTCDate(d.getUTCDate() + 1); while (!workday(d)); return iso(d); };
+    const minD = prevWork(TODAY);
+    const yearMin = (() => { const d = D(TODAY); d.setUTCDate(d.getUTCDate() - 30); return iso(d); })();
+    const DAYS = ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'četvrtak', 'petak', 'subota'];
+    const dlgOn = !!(s.dlg ?? start[3]) && !!selC && selC.state === 'open';
+    const payT = s.pay ?? start[6] ?? 'Prenos na račun';
+    const OTHER_PAYS = ['Instant plaćanje', 'Vaučer', 'Drugo bezgotovinsko'];
+    const isWire = payT === 'Prenos na račun';
+    const pDate = s.pDate ?? start[4] ?? TODAY;
+    const amtS = s.amt ?? start[5] ?? '';
+    const amtN = parseFloat(amtS.replace(/\./g, '').replace(',', '.'));
+    const okDate = /^\d{4}-\d{2}-\d{2}$/.test(pDate);
+    const future = okDate && pDate > TODAY;
+    const tooOld = okDate && pDate < yearMin;
+    // A later АП may not be paid before the receipt it references (ADR-0029). The mock has no ЕСИР време on
+    // earlier АП, so the tail's date is its PFR date; the year is 2026.
+    const cSpine = selC ? selC.recs.filter(onSpine) : [];
+    const cTail = cSpine[cSpine.length - 1];
+    const chainMin = cTail ? '2026-' + cTail[2].slice(3, 5) + '-' + cTail[2].slice(0, 2) : '';
+    const tagT = cTail ? labelOf(selC)[cTail[1]] + ' …-' + cTail[1] : '';
+    const floor = chainMin > yearMin ? chainMin : yearMin;
+    const before = okDate && !future && !tooOld && chainMin > yearMin && pDate < chainMin;
+    const late = okDate && !tooOld && !before && pDate < minD;
+    const isToday = pDate === TODAY;
+    const dSpine = selC ? selC.recs.filter(onSpine) : [];
+    const dTail = dSpine[dSpine.length - 1];
+    const dMsg = !okDate ? ['Unesi datum uplate.', 'err']
+      : future ? ['Datum uplate ne može biti u budućnosti.', 'err']
+      : tooOld ? ['Datum uplate može biti najviše 30 dana unazad, od ' + dmyF(yearMin) + '.', 'err']
+      : before ? ['Datum uplate ne može biti pre ' + dmyF(chainMin) + ', ' + (cTail[0] === 'АП' ? 'dana uplate na ' : 'datuma ') + tagT + ' (prethodni račun ovog avansa).', 'err']
+      : late ? ['Uplata od ' + dmyF(pDate) + ' je trebalo da se evidentira najkasnije ' + dmyF(nextWork(pDate)) + ' (sledeći radni dan). Rok je prošao; pre izdavanja tražiće se potvrda.', 'warn']
+      : isToday ? ['', 'none'] : ['Uplata od ' + dmyF(pDate) + ' evidentira se danas, u roku.', 'info'];
+    const dTone = { err: ['#FEF3F2', '#F4A29B', '#912018'], warn: ['#FEF3E2', '#F5C27A', '#7C3D06'], info: ['#E6F4F1', '#5EC2B4', '#0F3D38'], none: ['#FFFFFF', '#FFFFFF', '#14171F'] }[dMsg[1]];
+    const canIssue = okDate && !future && !tooOld && !before && amtN > 0;
+    const conf = late && canIssue && !!(s.conf ?? start[7]);
+    const refused = before && !!(s.refused ?? start[9]);
+    // The chain's article list gives what is still owed. Paying more only warns and asks: the cashier decides
+    // (user's decision, 2026-12-06); the excess goes back at delivery (E-05) or covers an article added later.
+    const owed = selC && selC.goods ? selC.goods - selC.paid + selC.back : null;
+    const over = owed !== null && amtN > owed ? Math.round((amtN - Math.max(owed, 0)) * 100) / 100 : 0;
+    const overAsk = over > 0 && canIssue && !refused && !conf && !!(s.overAsk ?? start[10]);
+    const done = () => this.setState(late ? { conf: true, overAsk: false, overOk: true } : { dlg: false, overAsk: false, overOk: false });
+    // Nova uplata always adds to the selected advance, at a rate already on it (user's decision, 2026-12-07):
+    // articles at several rates → the cashier picks one, the largest by sum preselected; one rate → nothing to pick.
+    const RATE = { 'Ђ': '20%', 'Е': '10%', 'Г': '0%', 'А': '0%' };
+    const rateSum = {};
+    if (selC) selC.items.forEach((i, k) => { if (!isRm(selC, k)) rateSum[i[4]] = (rateSum[i[4]] || 0) + i[1] * i[3]; });
+    const rates = Object.keys(RATE).filter((r) => rateSum[r]).sort((a, b) => rateSum[b] - rateSum[a]);
+    if (!rates.length) rates.push('Ђ');
+    const rate = rates.includes(s.rate) ? s.rate : rates[0];
+    const d = {
+      on: dlgOn,
+      title: selC ? 'Nova uplata · Avans ' + selC.id : '',
+      who: selC ? selC.buyer : '',
+      rateOne: rates.length === 1, rateMany: rates.length > 1, rateLabel: rate + ' ' + RATE[rate],
+      rateOpen: rates.length > 1 && !!s.rateOpen, rateExp: s.rateOpen ? 'true' : 'false',
+      toggleRate: () => this.setState({ rateOpen: !s.rateOpen }),
+      rates: rates.map((r) => ({ label: r + ' ' + RATE[r], sum: 'artikli ' + money(rateSum[r] || 0), on: r === rate ? 'true' : 'false',
+        bg: r === rate ? '#E6F4F1' : '#FFFFFF', fg: r === rate ? '#0F5E57' : '#14171F', pick: () => this.setState({ rate: r, rateOpen: false }) })),
+      ref: dTail ? 'Poziva se na ' + labelOf(selC)[dTail[1]] + ' …-' + dTail[1] + ' · ' + dTail[2] : '',
+      amt: amtS,
+      setAmt: (e) => this.setState({ amt: e.target.value, overAsk: false, overOk: false }),
+      hasOwed: owed !== null,
+      owedLine: owed === null ? '' : 'Artikli ' + money(selC.goods) + ' · uplaćeno ' + money(selC.paid - selC.back) + ' · preostalo ' + money(Math.max(owed, 0)),
+      isOver: over > 0,
+      overMsg: owed !== null && owed <= 0 ? 'Artikli avansa su već plaćeni. Cela uplata ' + money(amtN) + ' je preko iznosa artikala.' : 'Uplata je veća od preostalog za ' + money(over) + '.',
+      canTrim: owed !== null && owed > 0, trimLabel: owed !== null && owed > 0 ? 'Uplati ' + money(owed) : 'Odustani',
+      trim: () => this.setState({ amt: money(owed), overAsk: false, overOk: false }),
+      overAsk,
+      overText: 'Kupac plaća ' + money(amtN) + ', a za artikle avansa ' + (selC ? selC.id : '') + ' ostalo je ' + money(Math.max(owed || 0, 0)) + '. Višak ' + money(over) + ' ostaje na avansu: vraća se kupcu pri preuzimanju robe ili pokriva artikal dodat kasnije.',
+      overYesLabel: 'Ipak uplati ' + money(amtN),
+      overNo: () => this.setState(owed > 0 ? { amt: money(owed), overAsk: false, overOk: false } : { overAsk: false }),
+      overYes: done,
+      // The four types used most for advances are buttons, the rest under Ostalo, as on Naplata. A wire comes first
+      // and is preselected: advances are paid by wire more often than anything else.
+      pays: [['Prenos na račun', 'Virman', '#0F766E'], ['Platna kartica', 'Kartica', '#713F12'], ['Ček', 'Ček', '#1E40AF'], ['Gotovina', 'Gotovina', '#166534']].map(([p, short, col]) => {
+        const on = p === payT;
+        return { label: short, on: on ? 'true' : 'false', bg: on ? col : '#FFFFFF', fg: on ? '#FFFFFF' : col, bd: col, pick: () => this.setState({ pay: p, payMore: false, conf: false }) };
+      }),
+      others: OTHER_PAYS.map((p) => {
+        const on = p === payT;
+        return { label: p, on: on ? 'true' : 'false', bg: on ? '#E6F4F1' : '#FFFFFF', fg: on ? '#0F5E57' : '#14171F', pick: () => this.setState({ pay: p, payMore: false, conf: false }) };
+      }),
+      moreOpen: !!s.payMore, moreExp: s.payMore ? 'true' : 'false',
+      moreLabel: (OTHER_PAYS.includes(payT) ? payT : 'Ostalo') + (s.payMore ? ' ▴' : ' ▾'),
+      moreBg: OTHER_PAYS.includes(payT) ? '#475569' : '#FFFFFF', moreFg: OTHER_PAYS.includes(payT) ? '#FFFFFF' : '#14171F', moreBd: OTHER_PAYS.includes(payT) ? '#475569' : '#6B7280',
+      toggleMore: () => this.setState({ payMore: !s.payMore }),
+      date: pDate, min: floor, max: TODAY,
+      setDate: (e) => this.setState({ pDate: e.target.value, conf: false, refused: false }),
+      day: okDate ? DAYS[D(pDate).getUTCDay()] + ', ' + dmyF(pDate) + (isToday ? ' · danas' : '') : '',
+      isWire, notWire: !isWire,
+      today: { on: isToday ? 'true' : 'false', sub: DAYS[D(TODAY).getUTCDay()].slice(0, 3) + ' ' + dmyF(TODAY).slice(0, 6), bg: isToday ? '#0F766E' : '#FFFFFF', fg: isToday ? '#FFFFFF' : '#14171F', bd: isToday ? '#0F766E' : '#C3C9D2', pick: () => this.setState({ pDate: TODAY, conf: false, refused: false }) },
+      otherBd: isToday ? '#C3C9D2' : '#0F766E',
+      range: chainMin > yearMin
+        ? 'U roku: od ' + dmyF(minD) + ' (prethodni radni dan) do danas. Najranije ' + dmyF(chainMin) + ' (' + tagT + '), ne pre prethodnog računa ovog avansa' + (chainMin < minD ? '; posle roka uz potvrdu kasira.' : '.')
+        : 'U roku: od ' + dmyF(minD) + ' (prethodni radni dan) do danas. Stariji, najviše 30 dana unazad (od ' + dmyF(yearMin) + '), uz potvrdu kasira.',
+      hasMsg: dMsg[1] !== 'none', msg: dMsg[0], msgBg: dTone[0], msgBd: dTone[1], msgFg: dTone[2],
+      print: !okDate || future || tooOld || before ? '—' : isToday ? 'Datum računa je današnji; ЕСИР време se ne šalje.'
+        : 'ЕСИР време ' + dmyF(pDate) + ' · na računu „Uplaćeno dana: ' + dmyF(pDate) + '“',
+      issue: 'Štampaj avans' + (amtN > 0 ? ' · ' + money(amtN) : ''),
+      off: !canIssue, op: canIssue ? 1 : 0.4,
+      conf, noConf: !conf && !refused && !overAsk, refused,
+      refTitle: 'Avans nije izdat: datum uplate je pre povezanog avansa',
+      refText: before ? 'Uplata od ' + dmyF(pDate) + ' ne može da se veže za Avans ' + (selC ? selC.id : '') + ': ' + (cTail[0] === 'АП' ? 'uplata na ' + tagT + ' je od ' : 'račun ' + tagT + ' je od ') + dmyF(chainMin) + ', a datumi u avansu moraju da idu redom. Ništa nije poslato PFR-u.' : '',
+      refHow: before ? 'Izaberi ' + dmyF(chainMin) + ' ili kasniji dan.' : '',
+      fix: () => this.setState({ refused: false }),
+      confText: 'Uplata od ' + (okDate ? dmyF(pDate) : '') + ' evidentira se posle roka (rok je bio ' + (okDate ? dmyF(nextWork(pDate)) : '') + '). Račun se izdaje sa stvarnim datumom uplate i beleži se u izveštaju „Avansi posle roka“.',
+      back: () => this.setState({ conf: false }),
+      close: () => this.setState({ dlg: false, conf: false, overAsk: false, overOk: false }),
+      go: () => { if (before) this.setState({ refused: true, conf: false }); else if (canIssue && over > 0 && !s.overOk) this.setState({ overAsk: true }); else if (canIssue) done(); },
+      confirm: () => this.setState(canIssue ? { dlg: false, conf: false } : { conf: false, refused: before })
+    };
+    const xRecId = s.xRec ?? (view === 'cancelOne' ? 20 : null);
+    const xRec = selC && xRecId ? selC.recs.find((r) => r[1] === xRecId && r[0] === 'АП') : null;
+    const xRecs = xRec ? [xRec] : selC ? selC.recs.filter((r) => r[0] === 'АП' && !xr.includes(r[1])) : [];
+    const xShown = xRec ? [xRec] : selC ? selC.recs.filter((r) => r[0] === 'АП') : [];
+    const xLab = selC ? labelOf(selC) : {};
+    const xSum = xRecs.reduce((sum, r) => sum + r[4], 0);
+    const xLeft = selC ? selC.paid - selC.back - xSum : 0;
+    const xCash = xRecs.some((r) => r[5] === 'Gotovina');
+    const xWire = xRecs.some((r) => r[5] === 'Prenos na račun');
+    const xAcc = s.xAcc ?? '';
+    // Cash back needs the buyer's document; a wire back needs the buyer's account, no document (Obaveze 2025-01, p. 27).
+    // Buyer ID: the chain's own, locked, when it has one (ADR-0029 "Buyer ID"); otherwise, for cash, a document from the
+    // codebook (guide v1.17 §9.6 and p. 52; ADR-0025 types and checks). A person is never identified by a JMBG.
+    // One picker for every cancel (user's decisions, 2026-12-06): a native dropdown for the type and a native text field;
+    // it starts with the chain's buyer ID, else both empty; the cashier may change it, a new type clears the number.
+    // Always required on this screen, whatever the payment type.
+    const chainId = selC && selC.bid ? selC.bid.replace(/\s/g, '') : '';
+    const [cType, cNo] = chainId ? chainId.split(/:(.*)/) : ['', ''];
+    const xType = s.xType ?? cType;
+    const xId = s.xId ?? cNo;
+    const idNo = xId.replace(/\s/g, '');
+    const idValid = !xType ? false : xType === '10' ? /^\d{9}$/.test(idNo) : xType === '11' ? /^\d{13}$/.test(idNo) : idNo.length > 0;
+    const fromChain = !!chainId && xType === cType && idNo === cNo;
+    const xOk = idValid && (!xWire || xAcc.replace(/\D/g, '').length >= 18);
+    const xHow = { Gotovina: 'iz fioke · kupac potpisuje kopiju povraćaja', Kartica: 'na terminalu, na karticu kojom je plaćeno', 'Prenos na račun': 'uplatom na račun kupca' };
+    const xN = xRecs.length;
+    const x = {
+      on: !!(s.xdlg ?? (view === 'cancel' || view === 'cancelOne')) && !!selC && (xRec ? canOne(selC, xRec) : canCancel(selC)),
+      title: !selC ? '' : xRec ? 'Otkaži uplatu ' + labelOf(selC)[xRec[1]] + ' od ' + xRec[2] : 'Otkaži ceo avans ' + selC.id,
+      who: selC ? selC.buyer + ' · Avans ' + selC.id : '',
+      lead: !xRec ? 'Kupcu se vraća ceo avans, ' + money(xSum) + ', i avans se zatvara. Roba se ne isporučuje.'
+        : xLeft > 0 ? 'Kupcu se vraća samo ova uplata, ' + money(xSum) + '. Avans ostaje otvoren sa ' + money(xLeft) + '.'
+        : 'Ovo je poslednja uplata na avansu: vraća se ' + money(xSum) + ' i avans se zatvara.',
+      // The whole cancel lists every payment, the trash only its own: never a free partial amount.
+      // The whole cancel shows every АП of the chain, the linked ones too, so the cashier sees that all of them go.
+      rows: xShown.map((r) => {
+        const gone = xr.includes(r[1]);
+        return { tag: xLab[r[1]], k: r[2] + ' · ' + r[5], v: money(r[4]), op: gone ? 0.5 : 1, deco: gone ? 'line-through' : 'none',
+          how: gone ? 'već vraćeno ranije, ne vraća se ponovo' : (r[6] ? 'vezan za ' + xLab[r[6]] + ' · ' : 'prvi u avansu · ') + (xHow[r[5]] || 'na isti način kao uplata') };
+      }),
+      hasAll: !xRec, allNote: xRec ? '' : 'Otkazuju se sve uplate ovog avansa, i one vezane jedna za drugu. Za samo jednu uplatu koristi kantu na njenoj kartici.',
+      count: xRec ? (xLeft > 0 ? 'Ostale uplate ostaju na avansu. ' : '') + 'Vraća se ceo iznos ove uplate, istim načinom kojim je plaćena; povraćaj se poziva na nju.'
+        : xN === 1 ? (xShown.length > 1 ? 'Vraća se preostala uplata.' : 'Vraća se jedina uplata.') : (xN === 2 ? 'Vraćaju se obe uplate' : xN < 5 ? 'Vraćaju se sve ' + xN + ' uplate' : 'Vraća se svih ' + xN + ' uplata') + ', jednim računom povraćaja.',
+      isCash: xCash, id: xId, type: xType, setId: (e) => this.setState({ xId: e.target.value }),
+      idTitle: 'Dokument kupca koji prima novac (obavezno)',
+      setType: (e) => this.setState({ xType: e.target.value, xId: '' }),
+      t0: !xType, t10: xType === '10', t11: xType === '11', t20: xType === '20', t23: xType === '23', t30: xType === '30', t36: xType === '36',
+      idPh: !xType ? 'najpre izaberi vrstu' : { '10': '9 cifara', '11': '13 cifara' }[xType] || 'broj dokumenta (slova i cifre)',
+      idHint: idValid ? 'Na računu povraćaja: ИД купца ' + xType + ':' + idNo + (fromChain ? ' · iz avansa' : chainId ? ' · promenjeno, u avansu je ' + chainId : '') : !xType ? 'Izaberi vrstu dokumenta i upiši broj.' : xType === '10' ? 'PIB ima 9 cifara.' : xType === '11' ? 'JMBG preduzetnika ima 13 cifara.' : 'Upiši broj dokumenta kupca koji prima novac.',
+      idFg: idValid ? '#0F5E57' : '#5B6372',
+      isWire: xWire, acc: xAcc, setAcc: (e) => this.setState({ xAcc: e.target.value }),
+      off: !xOk, op: xOk ? 1 : 0.4,
+      go: (xRec ? 'Otkaži uplatu i vrati ' : 'Otkaži ceo avans i vrati ') + money(xSum),
+      close: () => this.setState({ xdlg: false, xId: undefined, xAcc: '', xType: undefined, xRec: null }),
+      confirm: () => { if (xOk) this.setState(xRec ? { xdlg: false, xId: undefined, xRec: null, xr: xr.concat([xRec[1]]) } : { xdlg: false, xId: undefined, xRec: null, cx: (s.cx || []).concat([selC.id]) }); }
+    };
+    const isPfr = /-\d+$/.test(q.trim()) || /^\d{2,}$/.test(q.trim());
+    const plainHit = Object.keys(plain).find((no) => qn.endsWith('-' + no) || qn === no);
+    return {
+      accent: this.props.accent ?? '#0F766E',
+      z, q, hasQ: q.length > 0,
+      setQ: (e) => this.setState({ q: e.target.value }),
+      clearQ: () => this.setState({ q: '' }),
+      filters, rows, empty: rows.length === 0,
+      emptyTitle: plainHit ? 'Račun …-' + plainHit + ' nije deo avansa' : 'Nema avansa za „' + q + '“',
+      emptyText: plainHit ? plain[plainHit] + '. Skeniraj avansni račun koji kupac ima kod sebe, ili traži po imenu, telefonu ili PIB-u.'
+        : isPfr ? 'Nema računa sa tim brojem.' : 'Probaj ime, telefon, PIB ili broj avansa (K1-12). Zatvoreni avansi su pod „Svi“.',
+      hasSel: !!selC, noSel: !selC, c, d, x, rm: (() => {
+        const k = s.rmAsk ?? (view === 'remove' && s.rm === undefined ? 0 : null);
+        const it = selC && k !== null ? selC.items[k] : null;
+        if (!it) return { on: false };
+        const tot = it[1] * it[3];
+        const net = selC.paid - selC.back;
+        const after = selC.goods - tot;
+        const qf = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return {
+          on: true, who: selC.buyer + ' · Avans ' + selC.id,
+          item: it[0] + ' · ' + qf(it[1]) + ' ' + it[2] + ' · ' + money(tot),
+          rows: [['Artikli', money(selC.goods) + ' → ' + money(after)], ['Uplaćeno', money(net) + ', ne menja se'],
+            after - net >= 0 ? ['Preostalo za uplatu', money(after - net)] : ['Više uplaćeno', money(net - after)]].map(([k2, v]) => ({ k: k2, v })),
+          over: after < net,
+          overText: 'Višak ' + money(net - after) + ' ostaje na avansu i vraća se kupcu pri preuzimanju robe (Vrati višak).',
+          note: 'Račun se ne izdaje i novac ostaje na avansu: menja se samo lista artikala. PDV po stopama ispravlja se pri preuzimanju robe.',
+          go: 'Ukloni ' + it[0],
+          close: () => this.setState({ rmAsk: null, rm: rmd }),
+          confirm: () => this.setState({ rmAsk: null, rm: rmd.concat([selC.id + ':' + k]), rmLast: selC.id + ':' + k })
+        };
+      })(),
+      isList: screen === 'list' || !selC, isChain: screen === 'chain' && !!selC,
+      back: () => this.setState({ screen: 'list' })
+    };
+  }
+}
+</script>
+</body>
+</html>

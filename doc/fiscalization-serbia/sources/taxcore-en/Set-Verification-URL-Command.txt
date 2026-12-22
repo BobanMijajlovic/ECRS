@@ -1,0 +1,6 @@
+As a part of the invoice fiscalization, an E-SDC creates a unique URL for generating a QR code and validates an invoice. Verification URL is returned to the POS as a part of the Response. This command tells the E-SDC which URL will be used to Create Verification URL.
+Payload is a URL of the server used to verify invoices. Detailed instructions for Verification URL creation are explained in Create Verification URL.
+ℹ️ Note:  This command is an initialization command during E-SDC's first communication with the Tax Service system. After that, it is an update command for every next communication.
+
+Example
+https://sandbox.taxcore.online/v/?vl=

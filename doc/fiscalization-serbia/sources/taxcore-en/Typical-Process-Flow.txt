@@ -1,0 +1,37 @@
+This section describes a typical process flow for successful fiscalization scenarios via V-SDC and E-SDC.
+
+V-SDC process flow
+Click here to see the V-SDC process flow
+
+￼
+ 
+Provide a valid PIN/PAC
+The process begins when a cashier creates an invoice request on an accredited POS. The invoice request transmits the transaction data (POS date and time, list of items, transaction type, payment type, etc.) to an available V-SDC.
+When sending the request to a V-SDC, the cashier needs to provide a valid PIN (form smart cards) or PAC (for .pfx certificates) to confirm the authenticity of the certificate.
+Fiscalization via V-SDC
+In short, V-SDC receives the transaction data from the POS, fiscalizes it, returns the fiscalized invoice back to the POS, and submits the audit data to TaxCore.
+
+E-SDC process flow
+Click here to see the E-SDC process flow
+
+￼
+ 
+Provide a valid PIN
+The process begins when a cashier creates an invoice request on an accredited POS. The invoice request transmits the transaction data (POS date and time, list of items, transaction type, payment type, etc.) to the connected E-SDC.
+When sending the request to an E-SDC, the cashier needs to provide a valid PIN (form smart cards) to confirm the authenticity of the certificate.
+Fiscalization via E-SDC
+Just like a V-SDC, an E-SDC service also receives the transaction data from POS, fiscalizes it, returns the fiscalized invoice back to the POS, and submits the audit data to TaxCore - however, it offers an additional option to do all this with an internet connection.
+The process involves the following steps:
+	1	Cashier enters the required information via an accredited POS;
+	2	POS generates a request data and sends it as a request to the E-SDC using JSON via HTTP protocol;
+	3	E-SDC verifies the format of the invoice;
+	4	E-SDC calculates taxes based on the current tax rates;
+	5	E-SDC sends the invoice data to the Secure Element for fiscalization, providing the current date and time, and PIN code/password if required;
+	6	Secure Element signs the invoice and returns the data to the E-SDC;
+	7	E-SDC produces a journal file – a textual representation of an invoice;
+	8	E-SDC generates a verification URL;
+	9	[Optionally] E-SDC creates a QR Code – a graphical representation of a verification URL;
+	10	E-SDC creates an invoice with all mandatory elements (receipt data, previously generated signature, verification URL, and journal), generates a one-time key, and encrypts the invoice using a symmetric algorithm. The E-SDC encrypts a one-time symmetric key using the tax authority’s system public key and adds it to the package for the TaxCore system to decrypt the symmetric key and access the package content once it arrives to the its system;
+	11	If the internet connection is available, E-SDC sends the Audit Data to TaxCore;
+	12	E-SDC returns the Invoice Fiscalization Result (Journal + QR Code/Verification URL) back to the POS;
+	13	The POS prints the fiscal invoice and the cashier gives it to the customer (or sends an electronic invoice to the customer).

@@ -1,0 +1,5 @@
+Backup of the Claude design canvas "ECRS Sale Screen Concepts"
+Artifact slug: f2db5f66-37f6-4ae2-b265-800f4777de49
+Version: 1796763423-0a38
+Saved: 2026-12-08
+Contents: project/ files only (artboards *.dc.html + canvas.json); the artifact type's own files are not included.

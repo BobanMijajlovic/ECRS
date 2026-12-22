@@ -1,0 +1,81 @@
+There are two important components that enable the integration of online POS with V-SDC.
+	1	taxcore.min.js file
+	2	taxcore sign element
+⚠️ Warning:  Both components must exist at the integration point for successful integration. JavaScript will first try to find taxcore sign element with id="taxcore_sign_element".  If it cannot be found, the exception will be thrown with an appropriate message (e.g. “Could not find taxCoreElement. Check if you have valid HTML tag with expected id taxcore_sign_element”).
+
+TaxCore JavaScript file - taxcore.min.js
+The first step in enabling your online POS application page to work with V-SDC is to include a script reference to taxcore.min.js file, provided by TaxCore. This JavaScript will prepare your page to handle HTTP invoice requests to V-SDC API.
+Online POS must directly submit data to V-SDC API to transport the digital certificate over the network from the client side (in this case, from the taxpayer’s web browser). In order to achieve this requirement, taxcore.min.js script will create an iframe element within online POS, effectively embedding the V-SDC HTML page into the current POS page. The POS (Parent page) sends messages to the iframe (Child page), and then the iframe performs post to V-SDC. By doing so, we can overcome CORS issues with digital certificates, since the client certificate in CORS preflight OPTIONS requests is omitted (https://www.w3.org/TR/cors/#cross-origin-request-with-preflight-0).
+The other features provided by this js file are related to sending and receiving data to and from V-SDC. Your online POS needs to prepare data for input and to handle returned data. All other jobs are delegated to taxcore.min.js.
+￼
+ 
+After successfully creating the iframe element, we can send messages between the Online POS parent page and the TaxCore child page. The responsibility of initiating the message is part of the second component TaxCore Sign Element described in the next section.
+
+TaxCore Sign Element
+The TaxCore Sign element is nothing more than an HTML tag with predefined id, which you will place at your online POS page. Its task is to collect invoice data and forward it to V-SDC.
+⚠️ Warning:  The id of TaxCore Sign Element must be equal to the string "taxcore_sign_element", so that code in taxcore.min.js could be able to find it. Otherwise, the data collection would not be possible.
+
+The best practice for this element is to be a clickable HTML element, e.g. a button, but it is not restricted to it. The TaxCore Sign Element is also used to configure its behavior using HTML data attributes, as follows:
+<!--TaxCore html element-->
+<button id="taxcore_sign_element"
+    data-taxcore-vsdc-url=" https://vsdc.sandbox.taxcore.online/"
+    data-taxcore-input-id="invoiceRequest"
+    data-taxcore-output-id="invoiceResponse"
+    data-taxcore-invoice-request=""
+    data-taxcore-debug="true"
+    data-taxcore-signed-invoice-response="">
+Sign Invoice
+</button>
+Data attribute
+Restriction
+Description
+data-taxcore-vsdc-url
+Required
+V-SDC URL
+data-taxcore-input-id
+required if data-taxcore-invoice-request attribute is not used
+Id of the HTML element on POS page, which contains the prepared invoice request as required JSON scheme.
+data-taxcore-output-id
+It is optional since V-SDC will always store signed invoice response at data-taxcore-signed-invoice-response attribute
+Id of the HTML element on the POS page used to store signed invoice response JSON from V-SDC.
+data-taxcore-invoice-request
+required if data-taxcore-input-id attribute is not used
+If you do not want to use a separate HTML element for invoice request JSON, you can store it at this data attribute, and it will be collected when the TaxCore Sign Element is clicked.
+data-taxcore-signed-invoice-response
+
+This is the default storage location for the signed invoice response JSON from V-SDC. It will be always populated.
+data-taxcore-debug
+Optional
+Used to log relevant information during invoice fiscalization. The log is written to the browser console.
+￼
+ 
+
+Subscribe to TaxCore messages
+If you need to perform some tasks after the message from V-SDC is received, you can listen on the following event and do the necessary handling. For example, the following code will be executed after the signed invoice response JSON from V-SDC is written to the appropriate storage location.
+ // Listen to message from taxcore
+window.onmessage = function (e) {            
+    console.log(e.data);
+}
+The message received from V-SDC is a well-formatted JSON message in the following format:
+{
+ "status_code": 400,
+ "response": {
+   "Message": "The request is invalid.",
+   "ModelState": {
+     "invoice.PaymentType": [
+       "2805"
+     ],
+     "invoice.Items[0].Labels[0]": [
+       "2310"
+     ]
+   }
+ }
+}
+If the status code is 200, the request is successfully signed with VSDC and the response is a signed invoice in JSON format.
+If the status code is not 200, the response field will contain an error message and an error description received from VSDC. You can use the following code to determine the reason.
+window.onmessage = function (e) {            
+           var response = JSON.parse(e.data);
+           if (response.status_code != '200') {
+               var error_reason = response.response;
+           }
+       }

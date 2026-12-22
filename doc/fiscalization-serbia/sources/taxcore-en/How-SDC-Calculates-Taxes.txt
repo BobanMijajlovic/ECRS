@@ -1,0 +1,9 @@
+Introduction
+Taxes are calculated by an SDC after a POS has sent a valid request. The tax amount for particular items on an invoice is defined by the tax labels associated with an item.
+How does E-SDC Calculate Taxes?
+The process of a tax calculation depends on:
+	•	Invoice and Transaction Type
+	•	the tax rates for each label associated with an item on an invoice
+	•	the Type value of the tax category to which the label belongs
+A POS sends an invoice fiscalization request with the line items. Items are sent with the total amounts (taxes included) and zero or more tax labels associated with them, which participated in the total price calculation.
+For more information, see article Calculate Taxes in the section of documentation for E-SDC vendors.

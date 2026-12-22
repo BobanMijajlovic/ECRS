@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Telefon · Zaključak dana</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-select{appearance:none;-webkit-appearance:none;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23343A46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+a.ecrs-press,a.ecrs-press:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: {{z.w}}; height: {{z.h}}; overflow: hidden; display: flex; flex-direction: column; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+  <header style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+    <a href="M-Vise.dc.html" aria-label="Nazad na meni" style="flex-shrink: 0; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #AEB4BE; color: #14171F; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+      <h1 style="margin: 0; font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Zaključak dana</h1>
+      <span style="font-size: 12px; color: #5B6372; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Izveštaji · Kasa {{ till }}</span>
+    </div>
+  </header>
+  <nav aria-label="Vrste izveštaja" style="flex-shrink: 0; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; padding: 8px 12px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+    <a href="M-IzvFinansije.dc.html" style="flex-shrink: 0; height: 38px; padding: 0 14px; display: inline-flex; align-items: center; box-sizing: border-box; border-radius: 999px; border: 1.5px solid #C3C9D2; background: #FFFFFF; color: #343A46; text-decoration: none; font-size: 14px; font-weight: 600">Finansijski</a>
+    <a href="M-IzvArtikli.dc.html" style="flex-shrink: 0; height: 38px; padding: 0 14px; display: inline-flex; align-items: center; box-sizing: border-box; border-radius: 999px; border: 1.5px solid #C3C9D2; background: #FFFFFF; color: #343A46; text-decoration: none; font-size: 14px; font-weight: 600">Artikli</a>
+    <a href="M-Zakljucak.dc.html" aria-current="page" style="flex-shrink: 0; height: 38px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: #0F766E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700">Zaključak dana</a>
+    <a href="M-Izvestaj.dc.html" style="flex-shrink: 0; height: 38px; padding: 0 14px; display: inline-flex; align-items: center; box-sizing: border-box; border-radius: 999px; border: 1.5px solid #C3C9D2; background: #FFFFFF; color: #343A46; text-decoration: none; font-size: 14px; font-weight: 600">Rad kasira</a>
+  </nav>
+  <main style="flex-grow: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 16px; display: flex; flex-direction: column; gap: 10px">
+    <section aria-label="Stanje dana" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: #FFFFFF; border: 2px solid {{st.bd}}">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <span style="font-size: 16px; font-weight: 700">{{ today }}</span>
+        <span style="height: 28px; padding: 0 10px; border-radius: 999px; background: #E6F4F1; color: #0F766E; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center">Kasa {{ till }}</span>
+      </div>
+      <span style="font-size: 15px; font-weight: 700; color: {{st.fg}}">Dan je {{ st.label }}</span>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #343A46">{{ st.desc }}</p>
+      <sc-if value="{{ st.isOpen }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <button type="button" onClick="{{ printX }}" disabled="{{ st.empty }}" style="height: 52px; padding: 0 10px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; color: {{st.btnFg}}; cursor: {{st.cursor}}">Štampaj presek stanja</button>
+          <button type="button" class="ecrs-press" onClick="{{ askClose }}" disabled="{{ st.empty }}" style="height: 52px; padding: 0 10px; border-radius: 12px; border: 0; background: {{st.closeBg}}; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 800; cursor: {{st.cursor}}">Zaključi dan</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ st.isClosed }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ reprint }}" style="height: 52px; padding: 0 10px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; color: #14171F; cursor: pointer">Štampaj ponovo zaključak br. {{ nextNo }}</button>
+      </sc-if>
+      <sc-if value="{{ hasDay }}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ openSlip }}" style="align-self: flex-start; height: 40px; padding: 0 4px; border: 0; background: transparent; color: #0F5E57; font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer">{{ slipLink }}</button>
+      </sc-if>
+    </section>
+    <sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ false }}">
+      <p role="status" style="margin: 0; padding: 8px 10px; border-radius: 8px; background: #E7F6EC; color: #14532D; font-size: 13px; font-weight: 600">{{ msg }}</p>
+    </sc-if>
+    <sc-if value="{{ hasDay }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ cards }}" as="k" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #C3C9D2">
+          <span style="font-size: 12px; color: #5B6372">{{ k.label }}</span>
+          <span style="font-size: 17px; font-weight: 800">{{ k.value }}</span>
+        </div>
+      </sc-for>
+    </div>
+        <h2 style="margin: 4px 2px 0; font-size: 15px; font-weight: 700">Po poreskim stopama</h2>
+        <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 12px; overflow: hidden">
+          <sc-for list="{{ rates }}" as="r" hint-placeholder-count="2">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 12px; border-bottom: 1px solid #DDE1E6">
+              <span style="font-size: 15px; font-weight: 700">{{ r.label }}</span>
+              <span style="font-size: 16px; font-weight: 800; text-align: right">{{ r.total }}</span>
+              <span style="font-size: 12px; color: #5B6372">Prodaja {{ r.sale }} · refund. {{ r.ref }}</span>
+              <span style="font-size: 12px; color: #5B6372; text-align: right">PDV {{ r.vat }}</span>
+            </div>
+          </sc-for>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 12px; background: #F1F3F6">
+            <span style="font-size: 15px; font-weight: 800">Ukupno neto</span>
+            <span style="font-size: 16px; font-weight: 800; text-align: right">{{ tot.net }}</span>
+            <span style="font-size: 12px; color: #5B6372">Osnovica {{ tot.base }}</span>
+            <span style="font-size: 12px; color: #5B6372; text-align: right">PDV {{ tot.vat }}</span>
+          </div>
+        </div>
+        <h2 style="margin: 4px 2px 0; font-size: 15px; font-weight: 700">Plaćanja</h2>
+        <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 12px; overflow: hidden">
+          <sc-for list="{{ pays }}" as="p" hint-placeholder-count="3">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 12px; border-bottom: 1px solid #DDE1E6">
+              <span style="font-size: 15px; font-weight: 600">{{ p.label }}</span>
+              <span style="font-size: 16px; font-weight: 800; text-align: right">{{ p.net }}</span>
+              <span style="grid-column: 1 / -1; font-size: 12px; color: #5B6372">Prodaja {{ p.sale }} · refundacija {{ p.ref }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <h2 style="margin: 4px 2px 0; font-size: 15px; font-weight: 700">Prethodni zaključci · Kasa {{ till }}</h2>
+    <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 12px; overflow: hidden">
+      <sc-for list="{{ prev }}" as="c" hint-placeholder-count="6">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2px 8px; padding: 8px 6px 8px 12px; border-bottom: 1px solid #DDE1E6; background: {{c.bg}}">
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 14px; font-weight: 700">br. {{ c.no }} · {{ c.day }}</span>
+            <span style="font-size: 12px; color: #5B6372">{{ c.span }} · računa {{ c.n }} · gotovina {{ c.cash }}</span>
+          </span>
+          <span style="font-size: 15px; font-weight: 800">{{ c.net }}</span>
+          <button type="button" onClick="{{ c.print }}" aria-label="Štampaj ponovo zaključak br. {{ c.no }}" style="width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6 M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 14h12v7H6z"></path></svg></button>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+  <nav aria-label="Glavni meni" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E3E6EB; padding: 4px 4px 8px">
+    <a href="M-Prodaja.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5B6372; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"></path></svg>Prodaja</a>
+    <a href="#" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5B6372; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>Računi</a>
+    <a href="M-Artikli.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5B6372; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path></svg>Artikli</a>
+    <a href="M-Vise.dc.html" aria-current="page" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: {{accent}}; text-decoration: none; font-size: 12px; font-weight: 700">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>Više</a>
+  </nav>
+  <sc-if value="{{ confirm }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; background: rgba(15, 23, 42, 0.45)">
+      <button type="button" aria-label="Zatvori" onClick="{{ cancel }}" style="flex-grow: 1; border: 0; background: transparent; cursor: pointer"></button>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="zak-confirm-m" style="max-height: 88%; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 8px 14px 16px; border-radius: 18px 18px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.25)">
+        <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #C3C9D2"></span>
+        <h2 id="zak-confirm-m" style="margin: 0; font-size: 18px; font-weight: 800">Zaključiti dan?</h2>
+        <p style="margin: 0; font-size: 14px; color: #343A46; line-height: 1.45">Kasa {{ till }} · zaključak br. {{ nextNo }} · od {{ tot.open }} do {{ now }}</p>
+        <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 12px; overflow: hidden">
+          <div style="display: flex; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #DDE1E6; font-size: 15px"><span>Neto promet</span><strong>{{ tot.net }}</strong></div>
+          <div style="display: flex; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #DDE1E6; font-size: 15px"><span>Gotovina u kasi</span><strong>{{ tot.cash }}</strong></div>
+          <div style="display: flex; justify-content: space-between; padding: 10px 12px; font-size: 15px"><span>Računa</span><strong>{{ tot.n }}</strong></div>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #5B6372; line-height: 1.45">Zaključak se odmah štampa. Posle njega sledeći račun na ovoj kasi počinje novi dan, a ovaj dan se više ne menja.</p>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px">
+          <button type="button" onClick="{{ cancel }}" style="height: 52px; padding: 0 10px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; color: #14171F; cursor: pointer">Otkaži</button>
+          <button type="button" class="ecrs-press" onClick="{{ doClose }}" style="height: 52px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Zaključi dan</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ slipOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; background: rgba(15, 23, 42, 0.45)">
+      <button type="button" aria-label="Zatvori" onClick="{{ closeSlip }}" style="flex-grow: 1; border: 0; background: transparent; cursor: pointer"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="zak-slip-m" style="max-height: 88%; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 8px 14px 16px; border-radius: 18px 18px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.25)">
+        <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #C3C9D2"></span>
+        <h2 id="zak-slip-m" style="margin: 0; font-size: 18px; font-weight: 800">{{ slipTitle }}</h2>
+        <div style="align-self: center; width: 100%; max-width: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #C3C9D2; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.35; color: #14171F">
+          <sc-for list="{{ slip }}" as="l" hint-placeholder-count="20">
+            <div style="display: flex; justify-content: {{l.jc}}; gap: 8px; font-weight: {{l.fw}}; border-top: {{l.sep}}; padding-top: {{l.pt}}; margin-top: {{l.pt}}"><span>{{ l.l }}</span><span>{{ l.r }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <button type="button" onClick="{{ closeSlip }}" style="height: 52px; padding: 0 10px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; color: #14171F; cursor: pointer">Zatvori</button>
+          <button type="button" class="ecrs-press" onClick="{{ printSlip }}" style="height: 52px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Štampaj</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#2F5BEA","#0F766E","#B45309","#7C3AED"]},"size":{"editor":"enum","options":["md","sm"],"default":"md"},"view":{"editor":"enum","options":["open", "confirm", "closed", "slip", "empty"],"default":"open"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const z = { md: { w: '390px', h: '844px' }, sm: { w: '360px', h: '640px' } }[this.props.size ?? 'md'];
+    const view = this.props.view ?? 'open';
+    // Demo sales, generated from the catalog so every report adds up the same way. Amounts in para (1/100 RSD).
+    const TODAY = '2026-12-03', NOW = '10:09';
+    const ART = [
+      ['1001', 'Hleb beli 500 g', 'kom', 'Е', 7999, 60], ['1002', 'Kifla', 'kom', 'Ђ', 2500, 90],
+      ['2001', 'Banane', 'kg', 'Ђ', 15999, 18], ['2002', 'Jabuke', 'kg', 'Ђ', 11999, 12], ['2003', 'Paradajz', 'kg', 'Ђ', 18999, 9],
+      ['3001', 'Mleko 2,8% 1 l', 'kom', 'Е', 15999, 45], ['3002', 'Jogurt 1 kg', 'kom', 'Е', 18999, 20], ['3005', 'Jaja 10 kom', 'kom', 'Е', 24999, 14],
+      ['4001', 'Voda 1,5 l', 'kom', 'Ђ', 6999, 40], ['4002', 'Sok od jabuke 1 l', 'kom', 'Ђ', 14999, 12], ['4003', 'Jelen pivo 0,5 l', 'kom', 'Ђ', 12999, 35],
+      ['5001', 'Čokolada mlečna 100 g', 'kom', 'Ђ', 17999, 15], ['5002', 'Keks 300 g', 'kom', 'Ђ', 14999, 10],
+      ['6001', 'Kafa mlevena 200 g', 'kom', 'Ђ', 32999, 9], ['6002', 'Šećer 1 kg', 'kom', 'Ђ', 11999, 8], ['6003', 'Ulje suncokretovo 1 l', 'kom', 'Ђ', 21999, 7]
+    ].map((a) => ({ code: a[0], name: a[1], unit: a[2], tax: a[3], price: a[4], per: a[5] }));
+    const RATES = [['Ђ', 0.2, 'Ђ · 20%'], ['Е', 0.1, 'Е · 10%']];
+    const PAYS = [['cash', 'Gotovina'], ['card', 'Platna kartica'], ['ips', 'Instant plaćanje (IPS)'], ['wire', 'Prenos na račun'], ['voucher', 'Vaučer']];
+    const addDays = (iso, k) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
+    const dmy = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4) + '.';
+    const dm = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.';
+    const WD = ['ned', 'pon', 'uto', 'sre', 'čet', 'pet', 'sub'];
+    const dow = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay();
+    const rng = (seed) => {
+      let h = 2166136261;
+      for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+      return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+    };
+    const day = (iso, till) => {
+      const wd = dow(iso);
+      if (iso > TODAY || (till === 3 && wd !== 5 && wd !== 6)) return null;
+      const r = rng(iso + '#' + till);
+      const f = { 1: 1, 2: 0.8, 3: 0.55 }[till] * [0.7, 0.9, 0.9, 1, 1.05, 1.2, 1.35][wd] * (iso === TODAY ? { 1: 0.8, 2: 1.4, 3: 0 }[till] : 1);
+      const items = ART.map((a) => {
+        const q = a.unit === 'kg' ? Math.round(a.per * f * (0.7 + r() * 0.6) * 1000) / 1000 : Math.round(a.per * f * (0.7 + r() * 0.6));
+        return { q, v: Math.round(q * a.price) };
+      });
+      const total = items.reduce((t, i) => t + i.v, 0);
+      const n = Math.max(1, Math.round(total / (88000 + r() * 16000)));
+      let ref = null;
+      if (r() < 0.4) { const k = Math.floor(r() * ART.length); const q = ART[k].unit === 'kg' ? 0.5 : 1; ref = { k, q, v: Math.round(q * ART[k].price) }; }
+      const pay = { cash: Math.round(total * (0.38 + r() * 0.08)), card: 0, ips: r() < 0.5 ? Math.round(total * r() * 0.04) : 0, wire: r() < 0.2 ? 600000 : 0, voucher: r() < 0.15 ? 200000 : 0 };
+      if (pay.wire > total * 0.3) pay.wire = 0;
+      pay.card = total - pay.cash - pay.ips - pay.wire - pay.voucher;
+      return { items, n, ref, pay, open: '07:' + (50 + Math.floor(r() * 10)), close: '21:' + (50 + Math.floor(r() * 10)) };
+    };
+    const agg = (days, tills) => {
+      const a = { n: 0, nRef: 0, worked: 0, art: ART.map(() => ({ q: 0, v: 0, rq: 0, rv: 0 })), rate: {}, pay: {} };
+      RATES.forEach((x) => { a.rate[x[0]] = { sale: 0, ref: 0 }; });
+      PAYS.forEach((x) => { a.pay[x[0]] = { sale: 0, ref: 0 }; });
+      days.forEach((iso) => tills.forEach((t) => {
+        const d = day(iso, t);
+        if (!d) return;
+        a.worked += 1; a.n += d.n;
+        d.items.forEach((it, k) => { a.art[k].q += it.q; a.art[k].v += it.v; a.rate[ART[k].tax].sale += it.v; });
+        PAYS.forEach((p) => { a.pay[p[0]].sale += d.pay[p[0]]; });
+        if (d.ref) { a.nRef += 1; a.art[d.ref.k].rq += d.ref.q; a.art[d.ref.k].rv += d.ref.v; a.rate[ART[d.ref.k].tax].ref += d.ref.v; a.pay.cash.ref += d.ref.v; }
+      }));
+      a.sale = RATES.reduce((t, x) => t + a.rate[x[0]].sale, 0);
+      a.ref = RATES.reduce((t, x) => t + a.rate[x[0]].ref, 0);
+      a.net = a.sale - a.ref;
+      a.vat = RATES.reduce((t, x) => { const v = a.rate[x[0]].sale - a.rate[x[0]].ref; return t + v - Math.round(v / (1 + x[1])); }, 0);
+      return a;
+    };
+    const money = (p) => (p < 0 ? '−' : '') + (Math.abs(p) / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const int = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const qty = (q, unit) => (unit === 'kg' ? q.toFixed(3).replace('.', ',') : int(q));
+    const rateRows = (a) => RATES.filter((x) => a.rate[x[0]].sale || a.rate[x[0]].ref).map((x) => {
+      const v = a.rate[x[0]].sale - a.rate[x[0]].ref, base = Math.round(v / (1 + x[1]));
+      return { label: x[2], name: x[0] === 'Ђ' ? 'opšta stopa' : 'posebna stopa', sale: money(a.rate[x[0]].sale), ref: money(a.rate[x[0]].ref), base: money(base), vat: money(v - base), total: money(v) };
+    });
+    const payRows = (a) => PAYS.filter((p) => a.pay[p[0]].sale || a.pay[p[0]].ref).map((p) => ({
+      label: p[1], sale: money(a.pay[p[0]].sale), ref: a.pay[p[0]].ref ? money(-a.pay[p[0]].ref) : '—', net: money(a.pay[p[0]].sale - a.pay[p[0]].ref)
+    }));
+    // Closing is for the till this runs on. The 'empty' board is Kasa 3, which sells only on Fridays and Saturdays.
+    const till = view === 'empty' ? 3 : 1;
+    const closedAt = (s.closed || (view === 'closed' ? { 1: NOW } : {}))[till];
+    const d = day(TODAY, till);
+    const a = agg([TODAY], [till]);
+    const LAST = { 1: 214, 2: 198, 3: 87 };
+    const nextNo = LAST[till] + 1;
+    const prevDays = [];
+    for (let k = 1; k < 40 && prevDays.length < 6; k += 1) { const iso = addDays(TODAY, -k); const x = day(iso, till); if (x) prevDays.push([iso, x]); }
+    const closedRow = (iso, x, no, span) => {
+      const b = agg([iso], [till]);
+      return { no, day: WD[dow(iso)] + ' ' + dmy(iso), span, n: int(b.n), cash: money(b.pay.cash.sale - b.pay.cash.ref), net: money(b.net) };
+    };
+    const prev = (closedAt ? [closedRow(TODAY, d, nextNo, d.open + ' – ' + closedAt)] : [])
+      .concat(prevDays.map((p, i) => closedRow(p[0], p[1], LAST[till] - i, p[1].open + ' – ' + p[1].close)))
+      .map((c, i) => ({ ...c, bg: i % 2 ? '#F1F3F6' : '#FFFFFF', print: () => this.setState({ msg: 'Zaključak br. ' + c.no + ' poslat na štampu' }) }));
+    const rates = rateRows(a).map((r) => ({ ...r, ref: r.ref === '0,00' ? '—' : '−' + r.ref }));
+    const L = (l, r, o) => ({ l, r: r ?? '', jc: o && o.c ? 'center' : 'space-between', fw: o && o.b ? 800 : 400, sep: o && o.sep ? '1px dashed #14171F' : '0', pt: o && o.sep ? '6px' : '0' });
+    const slip = !d ? [] : [
+      L('Market Centar', '', { c: 1, b: 1 }), L('Kasa ' + till, '', { c: 1 }),
+      L(closedAt ? 'ZAKLJUČAK DANA br. ' + nextNo : 'PRESEK STANJA', '', { c: 1, b: 1, sep: 1 }),
+      L('Od', dmy(TODAY) + ' ' + d.open), L('Do', dmy(TODAY) + ' ' + (closedAt || NOW)),
+      L('PROMET PO STOPAMA', '', { b: 1, sep: 1 })
+    ].concat(...rateRows(a).map((r) => [L(r.label + ' osnovica', r.base), L(r.label + ' PDV', r.vat), L(r.label + ' ukupno', r.total, { b: 1 })]))
+      .concat(a.ref ? [L('Refundacije', money(-a.ref))] : [])
+      .concat([L('PLAĆANJA', '', { b: 1, sep: 1 })], payRows(a).map((p) => L(p.label, p.net)))
+      .concat([L('UKUPNO NETO', money(a.net), { b: 1, sep: 1 }), L('Računa', int(a.n)), L('Refundacija', int(a.nRef)),
+        L('Štampano ' + dmy(TODAY) + ' ' + NOW, '', { c: 1, sep: 1 }), L('OVO NIJE FISKALNI RAČUN', '', { c: 1, b: 1 })]);
+    return {
+      accent: this.props.accent ?? '#0F766E', z, till, nextNo, now: NOW, today: 'Danas, ' + dmy(TODAY),
+      hasDay: !!d,
+      st: {
+        isOpen: !closedAt, isClosed: !!closedAt, empty: !d,
+        label: closedAt ? 'zaključen u ' + closedAt + ' · br. ' + nextNo : d ? 'otvoren od ' + d.open : 'nema prometa',
+        fg: closedAt ? '#343A46' : d ? '#14532D' : '#5B6372', bd: closedAt ? '#C3C9D2' : '#0F766E',
+        desc: closedAt ? 'Sledeći račun na ovoj kasi počinje novi dan.' : d ? 'Presek stanja: promet ovog dana do sada, dan ostaje otvoren. Zaključak dana: na kraju dana, posle njega počinje novi dan.' : 'Na ovoj kasi danas nije izdat nijedan račun, pa nema šta da se zaključi.',
+        closeBg: d ? '#0F766E' : '#C3C9D2', btnFg: d ? '#14171F' : '#9AA1AD', cursor: d ? 'pointer' : 'not-allowed'
+      },
+      rates, pays: payRows(a),
+      tot: { sale: money(a.sale), ref: a.ref ? money(-a.ref) : '—', base: money(a.net - a.vat), vat: money(a.vat), net: money(a.net), n: int(a.n), nRef: a.nRef, open: d ? d.open : '', cash: money(a.pay.cash.sale - a.pay.cash.ref) },
+      cards: [
+        { label: 'Neto promet', value: money(a.net) },
+        { label: 'PDV', value: money(a.vat) },
+        { label: 'Računa', value: int(a.n) + (a.nRef ? ' · ' + a.nRef + ' refund.' : '') },
+        { label: 'Gotovina u kasi', value: money(a.pay.cash.sale - a.pay.cash.ref) }
+      ],
+      slipOpen: !!d && (s.slip ?? view === 'slip'),
+      slipTitle: closedAt ? 'Zaključak dana br. ' + nextNo : 'Presek stanja',
+      slipLink: closedAt ? 'Pregled zaključka' : 'Pregled preseka stanja',
+      openSlip: () => this.setState({ slip: true }),
+      closeSlip: () => this.setState({ slip: false }),
+      printSlip: () => this.setState({ slip: false, msg: (closedAt ? 'Zaključak br. ' + nextNo : 'Presek stanja') + ' poslat na štampu' }),
+      slip, prev,
+      confirm: !!d && !closedAt && (s.confirm ?? view === 'confirm'),
+      askClose: () => d && this.setState({ confirm: true, msg: '' }),
+      cancel: () => this.setState({ confirm: false }),
+      doClose: () => this.setState({ confirm: false, closed: { ...(s.closed || {}), [till]: NOW }, msg: 'Dan zaključen · zaključak br. ' + nextNo + ' poslat na štampu' }),
+      printX: () => d && this.setState({ msg: 'Presek stanja poslat na štampu' }),
+      reprint: () => this.setState({ msg: 'Zaključak br. ' + nextNo + ' poslat na štampu' }),
+      msg: s.msg || '', hasMsg: !!s.msg
+    };
+  }
+}
+</script>
+</body>
+</html>

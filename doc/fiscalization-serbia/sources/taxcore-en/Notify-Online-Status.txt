@@ -1,0 +1,48 @@
+Introduction
+If an E-SDC is online, it will periodically (once every 1 – 5 minutes) invoke the “Notify Online Status” operation on TaxCore.API.
+Compose an HTTPS PUT request as follows:
+	1	Add headers "Accept: application/json", "Content-Type: application/json" and a header that contains the authentication token;
+	2	Add a string “true” or "false" to the body of the request (depending on whether the E-SDC is online or going offline);
+	3	Submit a PUT request to the endpoint below.
+After the request is sent, TaxCore.API will return a response with a JSON-formatted string containing a list of commands, as described in the section Commands, which an E-SDC will execute (new tax rates, verification URL, NTP URL, or public key used for encryption). The Command list can be empty.
+
+v3 SDC-TaxCore.API protocol
+Click here to see the details of the v3 protocol
+
+Endpoints
+Endpoint
+Example
+https://api.sandbox.suf.purs.gov.rsapi/v3/sdc/status
+https://api.sandbox.taxcore.online/api/v3/sdc/status
+
+Method
+PUT
+
+Header
+Add the following HTTP headers to each request:
+	•	TaxCoreAuthenticationToken: <token-value-returned-from-Request-Authentication-Token-method>
+	•	Accept: application/json
+	•	Content-Type: application/json
+
+Authentication
+For authentication details, please refer to Authentication.
+
+Request
+true
+The list of commands will be obtained only if the string "true" is submitted in the request.
+
+Response
+The response contains a list of commands that must be executed by the E-SDC, as described in the section Commands.
+
+
+v4 SDC-TaxCore.API protocol
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Click here to see the details of the v4 protocol
+
+ℹ️ Note:  The v4 endpoints are the only difference compared to the v3 protocol. Everything else (including HTTP Method, Header, Authentication, Request, and Response details) remains the same as in v3.
+
+Endpoint
+Example
+https://api.sandbox.suf.purs.gov.rsapi/v4/sdc/status
+https://api.sandbox.taxcore.online/api/v4/sdc/status

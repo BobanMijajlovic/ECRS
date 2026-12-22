@@ -1,0 +1,21 @@
+{
+  "cashier": "Marko",
+  "buyerId": "10:108765432",
+  "invoiceType": 0,
+  "transactionType": 0,
+  "invoiceNumber": "123/1.0",
+  "referentDocumentNumber": "Y9ANWU3Y-Y9ANWU3Y-152",
+  "referentDocumentDT": "2027-01-15T12:40:01.000+01:00",
+  "payment": [
+    { "amount": 8000.00, "paymentType": 2 }
+  ],
+  "items": [
+    {
+      "name": "Pločice /m²",
+      "quantity": 40,
+      "unitPrice": 500.00,
+      "labels": ["Ђ"],
+      "totalAmount": 20000.00
+    }
+  ]
+}

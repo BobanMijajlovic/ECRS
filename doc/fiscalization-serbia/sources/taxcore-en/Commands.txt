@@ -1,0 +1,53 @@
+Commands are a means of communication between the Tax Authority’s system and E-SDCs. Commands are stacked in the queue list on the server for a specific E-SDC and submitted to the E-SDC during the audit process.
+Developers can receive commands in two ways:
+	•	automatically, through Remote Audit
+ℹ️ Note:  Commands can also be downloaded through Notify Online Status operation.
+
+	•	manually onto the E-SDC, through Local Audit.
+Commands are always delivered as an array structure. Commands are executed in consecutive order, starting from the first one in the array.
+Below is the data structure of a single command:
+Command {
+      "commandId": (GUID),
+      "type": (enum CommandsType),
+      "payload": (Json string),
+       "uid": (string)
+    }
+
+   enum CommandsType
+    {
+        SetTaxRates = 0,
+        SetTimeServerUrl = 1,
+        SetVerificationUrl = 2,
+        TaxCorePublicKey = 4 // deprecated,
+        ForwardProofOfAudit = 5,
+        SetTaxCoreConfiguration = 7
+        ForwardSecureElementDirective = 8
+    }
+commandId is a unique identifier assigned by Tax Authority’s system. Once a command is successfully executed, TaxCore.API shall be notified as described in the section Notify Command Processed.
+type defines the type of command and a format of a Payload as described in the following sections. Valid values are defined by CommandsType enum.
+Payload transfers the information form TaxCore.API to an E-SDC in JSON format. The format of each type is described in the following sections.
+Commands Execution Results
+Commands Execution Results are returned to TaxCore.API after each command is executed. It is a confirmation to TaxCore.API that a certain command is executed. This structure is used only for file-based communication, when E-SDC indirectly (e.g. via TAP) reports commands execution status for multiple commands.
+Model
+[
+    {
+        "commandId": (GUID),
+        "success": (boolean),
+        "dateAndTime": (string)
+    }
+]
+Example
+[
+    {
+        "commandId": "945bb863-5c7f-4826-9ae3-26debcac331a",
+        "success": true,
+        "dateAndTime": "2017-06-17T04:33:47+00:00"
+    }
+]
+Command Types
+0 - Set Tax Rates Command
+1 - Set Time Server URL Command
+2 - Set Verification URL Command
+5 - Forward Proof of Audit Command
+7 - Set TaxCore Configuration Command
+8 - Forward Secure Element Directive

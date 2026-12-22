@@ -1,0 +1,8 @@
+Smart card PIN is a verification code that a smart card user has to provide in order to confirm their authorization for using the card.
+In the TaxCore system, a smart card PIN is always a 4-digit code, selected by taxpayers when requesting each smart card.
+Smart card users will be requested to provide the valid PIN when:
+	•	establishing communication between E-SDC and a smart card secure element at the beginning of operation (if a valid PIN is entered, the user does not need to re-enter it until a smart card is removed from the reader)
+	•	authenticating to a SUF public service; for example, logging into the Taxpayer Administration Portal or the Developer Portal
+	•	sometimes when issuing a fiscal invoice (depending on the POS setup)
+Related Articles
+	•	Smart Card

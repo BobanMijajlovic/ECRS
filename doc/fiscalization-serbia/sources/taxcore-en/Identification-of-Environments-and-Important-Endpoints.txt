@@ -1,0 +1,138 @@
+Development environment
+After the process of registration, all EFD vendors have access to the development and testing environment - Sandbox - via the Developer Portal.
+Use this environment to perform all your testing, apply for accreditation, and track the status of your application review.
+ℹ️ Note:  For more information about the development environment and obtaining certificates/smart cards for testing, see Development Environment.
+
+Production environment
+After successful accreditation, your product will be used in the Production environment(s) of the countries for which it is accredited.
+Be mindful that different countries have different system names, and every environment has its own URL. In addition, Production environments might use different tax rates than the development environment. However, the logic behind applying tax rates is the same in all environments, regardless of their values.
+System name by country/state:
+	•	Republic of Srpska - SUF
+	•	Serbia - SUF
+	•	Fiji - VMS
+	•	Samoa – TIMS
+	•	Vanuatu - VSMS
+	•	Papua New Guinea - GMS
+	•	Eswatini - EEIS
+For this reason, URLs, tax rates, and names in your documentation, as well as code and UI, should not be hardcoded but configurable or extracted from a digital certificate (in case of а connected scenario).
+
+Useful endpoints per EFD component and environment
+Please refer to the below list of useful links for different EFD vendors and environments:
+⚠️ Warning:  Client certificate authentication to web services, such as V-SDC or PKI, requires bypassing the proxy.
+For POS products
+The sections below offer two useful lists of endpoints, depending on whether your POS works only with V-SDC or with both V-SDC and E-SDC.
+POS that works only with V-SDC
+	•	Development environment
+	◦	Sandbox.taxcore.online (Samoa, Vanuatu, Papua New Guinea, Eswatini)
+	▪	V-SDC API - https://vsdc.sandbox.taxcore.online
+	◦	Sandbox.SUF (Republic of Srpska)
+	▪	V-SDC API - https://vsdc.sandbox.suf.poreskaupravars.org
+	◦	Sandbox.SUF (Serbia)
+	▪	V-SDC API - https://vsdc.sandbox.suf.purs.gov.rs
+	◦	Sandbox.VMS (Fiji)
+	▪	V-SDC API - https://vsdc.sandbox.vms.frcs.org.fj
+	•	Production environment
+	◦	SUF (Serbia)
+	▪	V-SDC API - https://vsdc.suf.purs.gov.rs/
+	▪	PKI - http://pki.suf.purs.gov.rs/
+	◦	SUF (Republic of Srpska)
+	▪	V-SDC API - https://vsdc.suf.poreskaupravars.org/
+	▪	PKI - http://pki.suf.poreskaupravars.org/
+	◦	VMS (Fiji)
+	▪	VSDC API - https://vsdc.vms.frcs.org.fj
+	▪	PKI - https://pki.vms.frcs.org.fj/pki
+	◦	TIMS (Samoa)
+	▪	VSDC API - https://vsdc.tims.revenue.gov.ws
+	▪	PKI - https://pki.tims.revenue.gov.rs
+	◦	VSMS (Vanuatu)
+	▪	VSDC API - https://vsdc.vsms.gov.vu/
+	▪	PKI - https://pki.vsms.gov.vu/
+	◦	GMS (Papua New Guinea)
+	▪	VSDC API - https://vsdc.gms.irc.gov.pg/
+	▪	PKI - https://pki.gms.irc.gov.pg/
+	◦	EEIS (Eswatini)
+	▪	VSDC API - https://vsdc.eeis.ers.org.sz/
+	▪	PKI - https://pki.eeis.ers.org.sz/
+ℹ️ Note:  URLs for the V-SDC API service can be obtained from certificates - for both the Development and the Production environments.
+POS that works with both V-SDC and E-SDC
+	•	Development environment
+	◦	Sandbox.SUF (Serbia)
+	▪	V-SDC API - https://vsdc.sandbox.suf.purs.gov.rs/Swagger
+	▪	Secure access URL for DevSDC - (example: http://devesdc.sandbox.suf.purs.gov.rs:8888/59a718bb-00fa-44e8-b4f3-6e2987a1e53b/api) - must be obtained via the Developer Portal
+	◦	Sandbox.SUF (Republic of Srpska)
+	▪	V-SDC API - https://vsdc.sandbox.suf.poreskaupravars.org/Swagger
+	▪	Secure access URL for DevSDC - (example: http://devesdc.sandbox.suf.poreskaupravars.org:8888/59a718bb-00fa-44e8-b4f3-6e2987a1e53b/api) - must be obtained via the Developer Portal
+	◦	Sandbox.taxcore.online (Samoa, Vanuatu, Papua New Guinea, Eswatini)
+	▪	V-SDC API - https://vsdc.sandbox.taxcore.online/Swagger -
+	▪	Secure access URL for DevSDC - (example: http://devesdc.sandbox.taxcore.online:8888/59a718bb-00fa-44e8-b4f3-6e2987a1e53b/api) - must be obtained via the Developer Portal
+	◦	Sandbox.VMS (Fiji)
+	▪	V-SDC API - https://vsdc.sandbox.vms.frcs.org.fj/Swagger -
+	▪	Secure access URL for DevSDC - (example: http://devesdc.sandbox.vms.frcs.org.fj:8888/59a718bb-00fa-44e8-b4f3-6e2987a1e53b/api) - must be obtained via the Developer Portal
+	•	Production environment
+	◦	SUF (Serbia)
+	▪	V-SDC API - https://vsdc.suf.purs.gov.rs/
+	▪	PKI - http://pki.suf.purs.gov.rs/
+	◦	SUF (Republic of Srpska)
+	▪	V-SDC API - https://vsdc.suf.poreskaupravars.org/
+	▪	PKI - http://pki.suf.poreskaupravars.org/
+	◦	VMS (Fiji)
+	▪	V-SDC API - https://vsdc.vms.frcs.org.fj
+	▪	PKI - https://pki.vms.frcs.org.fj/pki
+	◦	TIMS (Samoa)
+	▪	V-SDC API - https://vsdc.tims.revenue.gov.ws
+	▪	PKI - https://pki.tims.revenue.gov.rs
+	◦	VSMS (Vanuatu)
+	▪	V-SDC API - https://vsdc.vsms.gov.vu/
+	▪	PKI - https://pki.vsms.gov.vu/
+	◦	GMS (Papua New Guinea)
+	▪	VSDC API - https://vsdc.gms.irc.gov.pg/
+	▪	PKI - https://pki.gms.irc.gov.pg/
+	◦	EEIS (Eswatini)
+	▪	VSDC API - https://vsdc.eeis.ers.org.sz/
+	▪	PKI - https://pki.eeis.ers.org.sz/
+ℹ️ Note:  In the Production environment, connection to an E-SDC is established by providing the E-SDC's IP address, according to the E-SDC manufacturer's instructions.
+
+For E-SDC products
+	•	Development environment
+	◦	Sandbox.taxcore.online (Samoa, Vanuatu, Papua New Guinea, Eswatini)
+	▪	TaxCore API - https://api.sandbox.taxcore.online
+	▪	Get environment configuration - https://api.sandbox.taxcore.online/api/Configuration/GetConfiguration - does not require presenting your authorization certificate
+	◦	Sandbox.SUF (Serbia)
+	▪	TaxCore API - https://api.sandbox.suf.purs.gov.rs
+	▪	Get environment configuration - https://api.sandbox.suf.purs.gov.rs/api/v3/configuration - does not require presenting your authorization certificate
+	◦	Sandbox.SUF (Republic of Srpska)
+	▪	TaxCore API - https://api.sandbox.suf.poreskaupravars.org
+	▪	Get environment configuration - https://api.sandbox.suf.poreskaupravars.org/api/v3/configuration - does not require presenting your authorization certificate
+	◦	Sandbox.VMS (Fiji)
+	▪	TaxCore API - https://api.sandbox.vms.frcs.org.fj
+	▪	Get environment configuration - https://api.sandbox.vms.frcs.org.fj/api/v3/configuration - does not require presenting your authorization certificate
+	•	Production
+	◦	SUF (Serbia)
+	▪	TaxCore API - https://api.suf.purs.gov.rs/
+	▪	Get environment configuration - https://api.suf.purs.gov.rs/api/v3/configuration
+	▪	PKI - http://pki.suf.purs.gov.rs/
+	◦	SUF (Republic of Srpska)
+	▪	TaxCore API - https://api.suf.poreskaupravars.org/
+	▪	Get environment configuration - https://api.suf.poreskaupravars.org/api/v3/configuration
+	▪	PKI - http://pki.suf.poreskaupravars.org/
+	◦	VMS (Fiji)
+	▪	TaxCore API - https://api.vms.frcs.org.fj/
+	▪	Get environment configuration - https://api.vms.frcs.org.fj/api/Configuration/GetConfiguration
+	▪	PKI - https://pki.vms.frcs.org.fj/pki
+	◦	TIMS (Samoa)
+	▪	TaxCore API - https://api.tims.revenue.gov.ws/
+	▪	Get environment configuration - https://api.tims.revenue.gov.ws/api/Configuration/GetConfiguration
+	▪	PKI - https://pki.tims.revenue.gov.rs
+	◦	VSMS (Vanuatu)
+	▪	TaxCore API - https://api.vsms.gov.vu
+	▪	Get environment configuration - https://api.vsms.gov.vu/api/v3/configuration
+	▪	PKI - https://pki.vsms.gov.vu
+	◦	GMS (Papua New Guinea)
+	▪	TaxCore API - https://api.gms.irc.gov.pg/
+	▪	Get environment configuration - https://api.gms.irc.gov.pg/api/v3/configuration
+	▪	PKI - https://pki.gms.irc.gov.pg/
+	◦	EEIS (Eswatini)
+	▪	TaxCore API - https://api.eeis.ers.org.sz/
+	▪	Get environment configuration - https://api.eeis.ers.org.sz/api/v3/configuration
+	▪	PKI - https://pki.eeis.ers.org.sz/
+ℹ️ Note:  URLs for the TaxCore API service can be obtained from certificates in runtime, using Export Certificate APDU command to get TaxCore certificate in DER format for the Development and the Production environments.

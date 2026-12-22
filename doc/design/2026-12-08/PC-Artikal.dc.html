@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>PC · Novi artikal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+a.ecrs-press,a.ecrs-press:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="height: {{z.h}}; overflow: hidden; display: flex; flex-wrap: wrap; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+
+  <nav aria-label="Glavni meni" style="flex: 1 1 84px; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 6px; padding: 14px 8px; background: #134E4A">
+    <div style="width: 68px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 15px; letter-spacing: 0.04em">ECRS</div>
+    <a href="Main.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"></path></svg>
+      Prodaja
+    </a>
+    <a href="#" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>
+      Računi
+    </a>
+    <a href="PC-Artikli.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path></svg>
+      Artikli
+    </a>
+    <a href="PC-Kasiri.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+      Kasiri
+    </a>
+    <a href="PC-IzvFinansije.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      Izveštaji
+    </a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; height: {{z.h}}; overflow-y: auto; display: flex; flex-direction: column">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #5B6372"><a href="PC-Artikli.dc.html" style="color: #5B6372">Artikli</a> / Novi artikal</span>
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Novi artikal</h1>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <a href="PC-Artikli.dc.html" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; text-decoration: none; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center">Otkaži</a>
+        <a href="PC-Artikli.dc.html" class="ecrs-press" style="height: 44px; padding: 0 18px; border-radius: 10px; background: #0F766E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">Sačuvaj artikal</a>
+      </div>
+    </header>
+
+    <div style="flex-grow: 1; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; align-items: flex-start">
+
+      <form style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <fieldset style="margin: 0; padding: 20px; border: 1px solid #E3E6EB; border-radius: 16px; background: #FFFFFF; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <legend style="padding: 0 6px; font-size: 15px; font-weight: 700">Osnovno</legend>
+          <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">Naziv artikla *
+            <input type="text" value="Čokolada mlečna 100 g" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 2px solid {{accent}}; font: inherit; font-size: 16px; font-weight: 500; color: #14171F">
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">Šifra (PLU)
+            <input type="text" value="5001" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #AEB4BE; font: inherit; font-size: 16px; color: #14171F">
+          </label>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="gtin" style="font-size: 13px; font-weight: 600; color: #343A46">Barkod (GTIN)</label>
+            <div style="display: flex; gap: 6px">
+              <input id="gtin" type="text" value="8600000102411" style="flex-grow: 1; min-width: 0; height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #AEB4BE; font: inherit; font-size: 16px; color: #14171F">
+              <button type="button" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #14171F; cursor: pointer">Skeniraj</button>
+            </div>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">Kategorija
+            <select style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 15px; color: #14171F">
+              <option>Slatkiši</option><option>Pekara</option><option>Voće i povrće</option><option>Mlečni</option><option>Piće</option>
+            </select>
+          </label>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 13px; font-weight: 600; color: #343A46">Jedinica mere</span>
+            <div role="radiogroup" aria-label="Jedinica mere" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+              <button type="button" role="radio" aria-checked="true" style="height: 48px; border-radius: 10px; border: 1.5px solid {{accent}}; background: #E6F4F1; color: #0F5E57; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">kom</button>
+              <button type="button" role="radio" aria-checked="false" style="height: 48px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">kg</button>
+              <button type="button" role="radio" aria-checked="false" style="height: 48px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">l</button>
+              <button type="button" role="radio" aria-checked="false" style="height: 48px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">m</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset style="margin: 0; padding: 20px; border: 1px solid #E3E6EB; border-radius: 16px; background: #FFFFFF; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <legend style="padding: 0 6px; font-size: 15px; font-weight: 700">Cena i porez</legend>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="cena" style="font-size: 13px; font-weight: 600; color: #343A46">Prodajna cena sa PDV-om *</label>
+            <div style="display: flex; align-items: center; height: 48px; border-radius: 10px; border: 1.5px solid #AEB4BE; padding: 0 14px; gap: 8px">
+              <input id="cena" type="text" value="179,99" style="flex-grow: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 18px; font-weight: 700; color: #14171F; text-align: right; background: transparent">
+              <span style="font-size: 14px; font-weight: 600; color: #5B6372">RSD</span>
+            </div>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">Poreska oznaka *
+            <select style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 15px; color: #14171F">
+              <option>Ђ — opšta stopa 20%</option><option>Е — posebna stopa 10%</option><option>Г — 0%</option><option>А — nije u sistemu PDV-a</option>
+            </select>
+          </label>
+          <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: #343A46">
+            <span>Osnovica: <strong>149,99</strong></span>
+            <span>PDV 20%: <strong>30,00</strong></span>
+            <span>Nabavna cena: <strong style="color: #5B6372">nije uneta</strong></span>
+          </div>
+        </fieldset>
+
+        <fieldset style="margin: 0; padding: 20px; border: 1px solid #E3E6EB; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+          <legend style="padding: 0 6px; font-size: 15px; font-weight: 700">Prikaz i zalihe</legend>
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: {{accent}}">Prikaži na ekranu prodaje (brzi izbor)</label>
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: {{accent}}">Dozvoli promenu cene pri prodaji</label>
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: {{accent}}">Vodi zalihe za ovaj artikal</label>
+        </fieldset>
+      </form>
+
+      <aside aria-label="Pregled" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="padding: 20px; border: 1px solid #E3E6EB; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">Na ekranu prodaje</h2>
+          <div style="width: 170px; min-height: 96px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px; border-radius: 12px; border: 1.5px solid #C3C9D2; background: #FFFFFF">
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #343A46"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #9D174D"></span>Slatkiši</span>
+            <span style="font-size: 15px; font-weight: 600">Čokolada mlečna 100 g</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700">179,99<span style="font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: #EEF0F3; color: #343A46">Ђ</span></span>
+          </div>
+        </section>
+        <section style="padding: 20px; border: 1px solid #E3E6EB; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">Na fiskalnom računu</h2>
+          <div style="padding: 14px; border-radius: 10px; background: #F9FAFB; border: 1px dashed #D5D9E0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.6; color: #14171F">
+            <div>Čokolada mlečna 100 g (Ђ)</div>
+            <div style="display: flex; justify-content: space-between"><span>1 kom × 179,99</span><span>179,99</span></div>
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #5B6372; line-height: 1.5">Posle čuvanja artikal se sinhronizuje na sve kase ove lokacije.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#2F5BEA","#0F766E","#B45309","#7C3AED"]},"size":{"editor":"enum","options":["xl","md","sm"],"default":"md"},"$preview":{"width":1366,"height":768}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const z = { h: { xl: '1080px', md: '768px', sm: '768px' }[this.props.size ?? 'md'] };
+    return { accent: this.props.accent ?? '#0F766E', z };
+  }
+}
+</script>
+</body>
+</html>

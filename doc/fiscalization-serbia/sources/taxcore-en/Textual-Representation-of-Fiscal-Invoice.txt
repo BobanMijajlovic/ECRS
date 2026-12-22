@@ -1,0 +1,3 @@
+Questions in this chapter refer to the structure of your fiscal invoices issued by your POS product.
+All the questions in this chapter refer to mandatory functions, as described in the Anatomy of a Fiscal Receipt.
+Therefore, you must select YES for each question.

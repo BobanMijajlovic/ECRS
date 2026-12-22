@@ -1,0 +1,21 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 4,
+  "transThis is not just readThis is not just read the documentation it should read our documentation what we have plus to go on theThis is not just read the documentation it should read our documentation what we have plus to go on the server of soactionType": 1,
+  "invoiceNumber": "123/1.0",
+  "buyerId": "20:012345678",
+  "referentDocumentNumber": "Y9ANWU3Y-Y9ANWU3Y-20",
+  "referentDocumentDT": "2026-12-05T10:00:03.000+01:00",
+  "payment": [
+    { "amount": 200.00, "paymentType": 1 }
+  ],
+  "items": [
+    {
+      "name": "10: Аванс (Ђ)",
+      "quantity": 1,
+      "unitPrice": 200.00,
+      "labels": ["Ђ"],
+      "totalAmount": 200.00
+    }
+  ]
+}

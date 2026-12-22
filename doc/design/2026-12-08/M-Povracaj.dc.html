@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Telefon · Povraćaj</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-select{appearance:none;-webkit-appearance:none;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23343A46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+.ecrs-press:disabled{box-shadow:none;filter:none;cursor:not-allowed}
+a.ecrs-press,a.ecrs-press:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: {{z.w}}; height: {{z.h}}; overflow: hidden; display: flex; flex-direction: column; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+  <header style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+    <a href="M-Prodaja.dc.html" aria-label="Nazad na prodaju" style="flex-shrink: 0; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #AEB4BE; color: #14171F; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+      <h1 style="margin: 0; font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ title }}</h1>
+      <span style="font-size: 12px; color: #5B6372; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ subText }}</span>
+    </div>
+    <span style="flex-shrink: 0; padding: 3px 8px; border-radius: 999px; background: #FFF7ED; color: #9A3412; font-size: 12px; font-weight: 800">ПР</span>
+  </header>
+
+  <sc-if value="{{ isFind }}" hint-placeholder-val="{{ false }}">
+    <main style="flex-grow: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 12px; border-radius: 14px; background: #E6F4F1; color: #0F5E57">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"></path><path d="M7 7h4v4H7zM13 13h4v4h-4zM13 7h4M7 13v4M17 10v1"></path></svg>
+        <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Skeniraj QR kod sa računa</strong><span style="font-size: 12px; color: #343A46">kamerom ili skenerom; račun se otvara sam</span></span>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px; padding: 12px; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 14px; font-size: 13px; font-weight: 600; color: #343A46">ili ПФР broj računa
+        <input type="text" value="{{ pfrInput }}" onChange="{{ setPfrInput }}" placeholder="Y9ANWU3Y-Y9ANWU3Y-1037" autocomplete="off" style="height: 48px; padding: 0 12px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; font: inherit; font-size: 16px; color: #14171F">
+        <button type="button" class="ecrs-press" onClick="{{ open }}" style="height: 48px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Pronađi</button>
+      </label>
+      <h2 style="margin: 4px 2px 0; font-size: 15px; font-weight: 700">Poslednji računi</h2>
+      <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 12px; overflow: hidden">
+        <sc-for list="{{ recent }}" as="r" hint-placeholder-count="5">
+          <button type="button" onClick="{{ open }}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; min-height: 58px; padding: 8px 12px; border: 0; border-bottom: 1px solid #E3E6EB; background: #FFFFFF; text-align: left; font: inherit; color: #14171F; cursor: pointer">
+            <strong style="font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.short }}</strong>
+            <strong style="font-size: 14px; text-align: right">{{ r.total }}</strong>
+            <span style="font-size: 12px; color: #5B6372">{{ r.when }} · {{ r.items }}</span>
+            <span style="font-size: 12px; color: #5B6372; text-align: right">{{ r.pay }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin: 0 2px; font-size: 12px; color: #5B6372; line-height: 1.45">Račun iz druge kase ili stariji od dnevnika: unosi ga menadžer.</p>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+    <main style="flex-grow: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px">
+      <div role="search" aria-label="Pronađi račun" style="display: flex; gap: 6px">
+        <label style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #0F5E57">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"></path><path d="M7 7h4v4H7zM13 13h4v4h-4zM13 7h4M7 13v4M17 10v1"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">ПФР broj računa</span>
+          <input type="text" value="{{ pfrInput }}" onChange="{{ setPfrInput }}" placeholder="QR ili ПФР broj" autocomplete="off" style="flex: 1 1 auto; min-width: 0; height: 100%; border: 0; background: transparent; font: inherit; font-size: 15px; color: #14171F">
+        </label>
+      </div>
+      <select class="ecrs-select" onChange="{{ setReason }}" aria-label="Razlog povraćaja" style="min-width: 0; height: 48px; padding: 0 30px 0 10px; border-radius: 10px; border: 1.5px solid #AEB4BE; background-position: right 8px center; font: inherit; font-size: 14px; font-weight: 700; color: #14171F; cursor: pointer">
+        <sc-for list="{{ reasonOpts }}" as="o" hint-placeholder-count="3">
+          <option value="{{ o.code }}" selected="{{ o.sel }}">{{ o.label }}</option>
+        </sc-for>
+      </select>
+      <div role="group" aria-labelledby="mpay-h" style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 14px">
+        <span id="mpay-h" style="font-size: 12px; font-weight: 600; color: #343A46">{{ payLegend }}</span>
+        <sc-if value="{{ payOne }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; min-height: 48px; padding: 6px 12px; box-sizing: border-box; border-radius: 10px; background: #F0FDF4; border: 1.5px solid #86EFAC">
+            <strong style="font-size: 15px">Vraća se: {{ payLine }}</strong>
+            <span style="font-size: 12px; font-weight: 700; color: #14532D">kako je plaćeno</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ payMany }}" hint-placeholder-val="{{ false }}">
+          <div role="radiogroup" aria-label="Koji način plaćanja se vraća prvi" style="display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{ payRows }}" as="p" hint-placeholder-count="2">
+              <button type="button" role="radio" aria-checked="{{ p.on }}" onClick="{{ p.pick }}" style="display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 10px; min-height: 52px; padding: 6px 10px; border-radius: 10px; border: 2px solid {{p.bd}}; background: {{p.bg}}; color: #14171F; font: inherit; text-align: left; cursor: pointer">
+                <span aria-hidden="true" style="grid-row: span 2; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{p.bd}}; display: inline-flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{p.dot}}"></span></span>
+                <strong style="font-size: 14px">{{ p.label }}</strong>
+                <span style="font-size: 12px; color: #343A46">{{ p.text }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ excOn }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 10px; background: #FFF7ED; border: 1.5px solid #FDBA74; color: #7C2D12">
+            <strong style="font-size: 14px">Izuzetak · vraća se: {{ payLine }}</strong>
+            <span style="font-size: 12px">{{ reasonText }} · {{ approver }}</span>
+            <button type="button" onClick="{{ excUndo }}" style="align-self: flex-start; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #FDBA74; background: #FFFFFF; color: #7C2D12; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Vrati kako je plaćeno</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ excAllowed }}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{ excStart }}" style="align-self: flex-start; min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: #5B6372; font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer">Drugi način plaćanja…</button>
+        </sc-if>
+        <sc-if value="{{ excOff }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 12px; color: #5B6372">Drugi način nije dozvoljen (Podešavanja).</span>
+        </sc-if>
+      </div>
+
+      <section aria-label="Stavke originalnog računa" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 14px; overflow: hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #E3E6EB">
+          <span style="font-size: 12px; color: #5B6372">juče 17:42 · {{ paidText }}</span>
+          <button type="button" onClick="{{ all }}" disabled="{{ locked }}" style="height: 36px; padding: 0 10px; border-radius: 8px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; opacity: {{lockOpacity}}">Ceo račun</button>
+        </div>
+        <sc-for list="{{ lines }}" as="l" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1px solid #EEF0F3; background: {{l.rowBg}}">
+            <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><strong style="font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ l.name }}</strong><span style="font-size: 12px; color: #5B6372">{{ l.price }} · prodato {{ l.sold }}{{ l.retNote }}</span></span>
+            <button type="button" onClick="{{ l.pick }}" disabled="{{ l.disabled }}" aria-label="Količina za povraćaj, {{ l.name }}: {{ l.qty }}" style="min-width: 56px; height: 44px; padding: 0 10px; border-radius: 10px; border: 2px solid {{l.bd}}; background: #FFFFFF; color: #14171F; font: inherit; font-size: 18px; font-weight: 800; text-align: right; cursor: pointer">{{ l.qty }}</button>
+          </div>
+        </sc-for>
+      </section>
+
+      <section aria-label="Kupac" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 14px">
+        <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+          <span style="display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: #F9FAFB; border: 1px dashed #C3C9D2"><strong style="font-size: 15px">10:101234567</strong><span style="font-size: 12px; color: #5B6372">PIB prodavca: poništava se naš pogrešan račun</span></span>
+        </sc-if>
+        <sc-if value="{{ unlocked }}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 6px">
+            <label style="display: flex">
+              <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Dokument</span>
+              <select class="ecrs-select" onChange="{{ setType }}" style="width: 100%; height: 48px; padding: 0 32px 0 10px; border-radius: 10px; border: 1.5px solid #AEB4BE; font: inherit; font-size: 14px; color: #14171F">
+                <sc-for list="{{ types }}" as="t" hint-placeholder-count="6">
+                  <option value="{{ t.code }}" selected="{{ t.sel }}">{{ t.label }}</option>
+                </sc-for>
+              </select>
+            </label>
+            <sc-if value="{{ idOnKeypad }}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{ pickId }}" aria-label="Broj dokumenta: {{ idShown }}" style="height: 48px; padding: 0 10px; border-radius: 10px; border: 2px solid {{idBd}}; background: #FFFFFF; color: #14171F; font: inherit; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer">{{ idShown }}</button>
+            </sc-if>
+            <sc-if value="{{ idOnText }}" hint-placeholder-val="{{ false }}">
+              <input type="text" value="{{ idNum }}" onChange="{{ setIdText }}" aria-label="Broj pasoša" autocomplete="off" style="height: 48px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 2px solid {{idBd}}; font: inherit; font-size: 17px; font-weight: 700; color: #14171F">
+            </sc-if>
+          </div>
+        </sc-if>
+      </section>
+    </main>
+    <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 12px; background: #FFFFFF; border-top: 1px solid #E3E6EB">
+      <sc-if value="{{ unlocked }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px">
+          <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+            <button type="button" class="ecrs-press" onClick="{{ k.press }}" aria-label="{{ k.aria }}" style="height: {{z.keyH}}; border-radius: 10px; border: 1.5px solid #1F2937; background: {{k.bg}}; color: #FFFFFF; font: inherit; font-size: 19px; font-weight: 700; cursor: pointer">{{ k.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+        <span style="font-size: 14px; font-weight: 600">Za povraćaj · {{ countText }}</span>
+        <strong style="font-size: 22px; font-weight: 800">{{ totalText }}</strong>
+      </div>
+      <button type="button" class="ecrs-press" onClick="{{ issue }}" disabled="{{ notReady }}" style="min-height: 52px; border-radius: 12px; border: 0; background: {{goBg}}; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{ goLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <main style="flex-grow: 1; min-height: 0; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 12px; background: #FFFFFF; border: 1.5px solid #C3C9D2; border-radius: 14px; text-align: center">
+        <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: #DCFCE7; color: #14532D; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+        <h2 style="margin: 0; font-size: 20px; font-weight: 800">{{ doneTitle }}</h2>
+        <span style="font-size: 13px; color: #343A46">{{ doneSub }}</span>
+        <strong style="font-size: 26px; font-weight: 800">{{ totalText }} RSD</strong>
+        <span style="font-size: 13px; color: #5B6372">{{ payLine }}</span>
+      </div>
+      <dl style="margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 12px; background: #F9FAFB; border: 1px dashed #C3C9D2; font-size: 13px">
+        <div style="display: flex; justify-content: space-between; gap: 8px"><dt style="color: #5B6372">ПФР број (ПР)</dt><dd style="margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere">Y9ANWU3Y-Y9ANWU3Y-1052</dd></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><dt style="color: #5B6372">Бројач</dt><dd style="margin: 0; font-weight: 700">14/1052ПР</dd></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><dt style="color: #5B6372">Реф. број</dt><dd style="margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere">Y9ANWU3Y-Y9ANWU3Y-1037</dd></div>
+      </dl>
+      <sc-if value="{{ isCash }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: #FFF7ED; border: 1.5px solid #FDBA74; color: #7C2D12; font-size: 13px; line-height: 1.45">
+          <strong style="font-size: 14px">КР je odštampana: kupac je potpisuje.</strong>
+          <span>Potpisana kopija refundacije ostaje u kasi kao dokaz da je novac vraćen.</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hasCard }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: #E6F4F1; border: 1.5px solid #5EC2B4; color: #0F5E57; font-size: 13px; line-height: 1.45">
+          <strong style="font-size: 14px">Vrati na terminalu: {{ cardText }}</strong>
+          <span>Kasa ne upravlja terminalom. Povraćaj na POS terminalu, na karticu kojom je plaćeno.</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ excOn }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FFF7ED; color: #7C2D12; font-size: 12px">Izuzetak zabeležen u dnevniku i na preseku: plaćeno {{ paidText }} · {{ reasonText }} · {{ approver }}</p>
+      </sc-if>
+    </main>
+    <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 12px; background: #FFFFFF; border-top: 1px solid #E3E6EB">
+      <a href="M-Prodaja.dc.html" class="ecrs-press" style="min-height: 52px; border-radius: 12px; background: #15803D; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">{{ nextLabel }}</a>
+      <button type="button" onClick="{{ again }}" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Novi povraćaj</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ dlgOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 10; display: flex; align-items: flex-end; background: rgba(15, 23, 42, 0.55)">
+      <section role="dialog" aria-modal="true" aria-labelledby="mexc-h" style="width: 100%; max-height: 92%; overflow-y: auto; box-sizing: border-box; padding: 18px 14px 16px; border-radius: 18px 18px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+        <sc-if value="{{ stepWarn }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; align-items: flex-start; gap: 12px">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #FEF3C7; color: #92400E; display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v0.01"></path></svg></span>
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <h2 id="mexc-h" style="margin: 0; font-size: 18px; font-weight: 800">Novac se vraća kako je naplaćen</h2>
+                <p style="margin: 0; font-size: 15px; font-weight: 800">{{ paidText }}</p>
+                <p style="margin: 0; font-size: 13px; color: #343A46; line-height: 1.45">Povraćaj drugim načinom je izuzetak. Beleži se u dnevnik i na presek, sa razlogom{{ pinNote }}.</p>
+              </div>
+            </div>
+            <button type="button" class="ecrs-press" autofocus="" onClick="{{ excCancel }}" style="min-height: 52px; border-radius: 12px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Odustani</button>
+            <button type="button" onClick="{{ excWarnOk }}" style="min-height: 48px; border-radius: 12px; border: 2px solid #B45309; background: #FFFFFF; color: #92400E; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Ipak vrati drugim načinom</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ stepReason }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <h2 id="mexc-h" style="margin: 0; font-size: 18px; font-weight: 800">Zašto drugim načinom?</h2>
+            <div role="radiogroup" aria-label="Razlog izuzetka" style="display: flex; flex-direction: column; gap: 6px">
+              <sc-for list="{{ excReasons }}" as="r" hint-placeholder-count="4">
+                <button type="button" role="radio" aria-checked="{{ r.on }}" onClick="{{ r.pick }}" style="min-height: 48px; padding: 0 12px; border-radius: 10px; border: 2px solid {{r.bd}}; background: {{r.bg}}; color: #14171F; font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer">{{ r.label }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ reasonOther }}" hint-placeholder-val="{{ false }}">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">Opis razloga
+                <input type="text" value="{{ excNote }}" onChange="{{ setExcNote }}" autocomplete="off" style="height: 48px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1.5px solid #AEB4BE; font: inherit; font-size: 16px; color: #14171F">
+              </label>
+            </sc-if>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px">
+              <button type="button" onClick="{{ excCancel }}" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Odustani</button>
+              <button type="button" class="ecrs-press" onClick="{{ excReasonOk }}" disabled="{{ reasonNotReady }}" style="min-height: 48px; border-radius: 12px; border: 0; background: {{reasonNextBg}}; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{ reasonNextLabel }}</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ stepPin }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <h2 id="mexc-h" style="margin: 0; font-size: 18px; font-weight: 800">PIN za izuzetke</h2>
+            <p style="margin: 0; font-size: 13px; color: #343A46; line-height: 1.45">Menadžer upisuje svoj PIN za izuzetke (6 cifara). PIN za prijavu ovde ne važi.</p>
+            <div role="status" aria-label="Uneto {{ pinLen }} od 6 cifara" style="display: flex; justify-content: center; gap: 12px; padding: 4px 0">
+              <sc-for list="{{ pinDots }}" as="d" hint-placeholder-count="6">
+                <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 2px solid #0F766E; background: {{d.bg}}"></span>
+              </sc-for>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{ pinKeys }}" as="k" hint-placeholder-count="12">
+                <button type="button" class="ecrs-press" onClick="{{ k.press }}" aria-label="{{ k.aria }}" style="height: 50px; border-radius: 10px; border: 1.5px solid #1F2937; background: {{k.bg}}; color: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">{{ k.label }}</button>
+              </sc-for>
+            </div>
+            <button type="button" onClick="{{ excCancel }}" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Odustani</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ stepPick }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <h2 id="mexc-h" style="margin: 0; font-size: 18px; font-weight: 800">Vrati drugim načinom · {{ totalText }}</h2>
+            <p style="margin: 0; font-size: 12px; color: #343A46">{{ reasonText }} · {{ approver }}</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{ excPays }}" as="p" hint-placeholder-count="6">
+                <button type="button" class="ecrs-press" onClick="{{ p.pick }}" style="min-height: 50px; padding: 0 8px; border-radius: 10px; border: 1.5px solid #1F2937; background: #374151; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ p.label }}</button>
+              </sc-for>
+            </div>
+            <p style="margin: 0; font-size: 12px; color: #5B6372">Gotovina: traži se ID kupca i štampa se КР za potpis.</p>
+            <button type="button" onClick="{{ excCancel }}" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Odustani</button>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#2F5BEA","#0F766E","#B45309","#7C3AED"]},"size":{"editor":"enum","options":["md","sm"],"default":"md"},"view":{"editor":"enum","options":["items","find","cancel","done"],"default":"items"},"paid":{"editor":"enum","options":["card","cash","split"],"default":"card"},"exc":{"editor":"enum","options":["none","warn","pin","done"],"default":"none"},"excSetting":{"editor":"enum","options":["pin","nopin","off"],"default":"pin"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const accent = this.props.accent ?? '#0F766E';
+    const z = { md: { w: '390px', h: '844px', keyH: '44px' }, sm: { w: '360px', h: '640px', keyH: '40px' } }[this.props.size ?? 'md'];
+    const startView = this.props.view ?? 'items';
+    const view = s.view ?? (startView === 'cancel' ? 'items' : startView);
+    const reason = s.reason ?? (startView === 'cancel' ? 'cancel' : 'return');
+    const locked = reason === 'cancel';
+    const fmt = (n) => {
+      const parts = Math.abs(n).toFixed(2).split('.');
+      return (n < 0 ? '-' : '') + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + parts[1];
+    };
+
+    // Demo: the original receipt from the journal (same as PC-Povracaj).
+    const base = [
+      { id: 1, name: 'Jogurt 2,8% 1 kg', label: 'Е', price: 189.99, sold: 2, ret: 0 },
+      { id: 2, name: 'Mleko 2,8% 1 L', label: 'Е', price: 139.99, sold: 3, ret: 0 },
+      { id: 3, name: 'Deterdžent za veš 3 kg', label: 'Ђ', price: 1149.00, sold: 1, ret: 0 },
+      { id: 4, name: 'Kafa mlevena 200 g', label: 'Ђ', price: 449.99, sold: 2, ret: startView === 'cancel' ? 0 : 1 },
+      { id: 5, name: 'Baterije AA 4/1', label: 'Ђ', price: 399.00, sold: 1, ret: 0 }
+    ];
+    const q = s.q ?? { 3: 1 };
+    const qtyOf = (l) => (locked ? l.sold : Math.min(q[l.id] ?? 0, l.sold - l.ret));
+    const sel = s.sel ?? 3;
+    const target = locked ? 'none' : (s.target ?? 'qty');
+    const lines = base.map((l) => {
+      const left = l.sold - l.ret;
+      const qty = qtyOf(l);
+      const active = target === 'qty' && sel === l.id && !locked;
+      return {
+        name: l.name, price: fmt(l.price) + ' ' + l.label, sold: String(l.sold),
+        retNote: l.ret ? ' · već vraćeno ' + l.ret : '',
+        qty: String(qty), disabled: locked || left === 0,
+        bd: active ? accent : qty > 0 ? '#15803D' : '#AEB4BE',
+        rowBg: active ? '#E6F4F1' : '#FFFFFF',
+        pick: () => this.setState({ sel: l.id, target: 'qty', buf: '', q: Object.assign({}, q, { [l.id]: qty > 0 ? 0 : left }) })
+      };
+    });
+    const total = base.reduce((sum, l) => sum + qtyOf(l) * l.price, 0);
+    const count = base.reduce((sum, l) => sum + qtyOf(l), 0);
+
+    const types = [
+      ['20', '20 · Lična karta', 'pad'], ['23', '23 · Pasoš', 'text'], ['30', '30 · Strani pasoš', 'text'],
+      ['36', '36 · LK EU/CH/NO/IS', 'text'], ['10', '10 · PIB firme', 'pad'], ['11', '11 · JMBG preduz.', 'pad']
+    ];
+    const type = s.type ?? '20';
+    const typeInfo = types.find((t) => t[0] === type);
+    const idNum = s.idNum ?? '009876543';
+    const idValid = type === '10' ? /^\d{9}$/.test(idNum) : type === '11' ? /^\d{13}$/.test(idNum) : idNum.trim().length > 0;
+    const idCheck = !idNum ? '' : !idValid ? (type === '10' ? 'PIB ima 9 cifara' : 'JMBG ima 13 cifara') : 'Na ПР ide: ' + type + ':' + idNum;
+
+    // Money goes back only the way it came (ADR-0030); another way only through the exception.
+    const payDefs = [['cash', 'Gotovina'], ['card', 'Kartica'], ['mobile', 'Instant plaćanje'], ['wire', 'Prenos na račun'], ['check', 'Ček'], ['voucher', 'Vaučer'], ['other', 'Drugo bezgotovinsko']];
+    const payName = {};
+    payDefs.forEach((p) => { payName[p[0]] = p[1]; });
+    const paidMode = this.props.paid ?? 'card';
+    const paidDefs = paidMode === 'split' ? [['card', 2500.00], ['cash', 747.93]] : paidMode === 'cash' ? [['cash', 3247.93]] : [['card', 3247.93]];
+    const paidText = paidDefs.map((p) => payName[p[0]] + ' ' + fmt(p[1])).join(' · ');
+    const cents = Math.round(total * 100);
+    const alloc = (firstCode) => {
+      let rest = cents;
+      const out = [];
+      paidDefs.filter((p) => p[0] === firstCode).concat(paidDefs.filter((p) => p[0] !== firstCode)).forEach((p) => {
+        const take = Math.min(rest, Math.round(p[1] * 100));
+        if (take > 0) { out.push([p[0], take / 100]); rest -= take; }
+      });
+      return out;
+    };
+    const allocText = (a) => (a.length ? a.map((x) => payName[x[0]] + ' ' + fmt(x[1])).join(' + ') : '0,00');
+    const firstDefault = paidDefs.some((p) => p[0] === 'cash') ? 'cash' : paidDefs[0][0];
+    const first = s.first ?? firstDefault;
+    const opts = paidDefs.map((p) => ({ code: p[0], a: alloc(p[0]) }));
+    const distinct = opts.map((o) => allocText(o.a)).filter((t, i, arr) => arr.indexOf(t) === i).length;
+    const excSetting = this.props.excSetting ?? 'pin';
+    const excInit = this.props.exc ?? 'none';
+    const excStep = s.excStep !== undefined ? s.excStep : (excInit === 'warn' || excInit === 'pin' ? excInit : null);
+    const excPay = s.excPay !== undefined ? s.excPay : (excInit === 'done' ? 'cash' : null);
+    const excReason = s.excReason !== undefined ? s.excReason : (excInit === 'pin' || excInit === 'done' ? 'nocard' : null);
+    const excNote = s.excNote ?? '';
+    const excOn = !!excPay;
+    const payMany = !excOn && distinct > 1;
+    const chosen = excOn ? (cents > 0 ? [[excPay, total]] : []) : alloc(payMany ? first : firstDefault);
+    const payLine = allocText(chosen);
+    const cardPart = chosen.find((x) => x[0] === 'card');
+    const payRows = opts.map((o) => {
+      const on = first === o.code;
+      return {
+        label: o.code === 'cash' ? 'Prvo gotovina' : o.code === 'card' ? 'Prvo kartica' : 'Prvo ' + payName[o.code].toLowerCase(),
+        text: allocText(o.a), on: on ? 'true' : 'false',
+        bd: on ? accent : '#AEB4BE', bg: on ? '#E6F4F1' : '#FFFFFF', dot: on ? accent : 'transparent',
+        pick: () => this.setState({ first: o.code })
+      };
+    });
+    const excReasonDefs = [['nocard', 'Kupac nema karticu'], ['closed', 'Kartica ugašena'], ['terminal', 'Terminal odbija povraćaj'], ['other', 'Drugo']];
+    const reasonText = !excReason ? '' : excReason === 'other' ? 'Drugo' + (excNote ? ': ' + excNote : '') : excReasonDefs.find((r) => r[0] === excReason)[1];
+    const approver = excSetting === 'nopin' ? 'bez PIN-a' : 'odobrila Marija P.';
+    const pin = s.pin ?? (excInit === 'pin' ? '123' : '');
+    const pinPress = (d) => () => {
+      const next = d === 'C' ? '' : d === 'back' ? pin.slice(0, -1) : (pin + d).slice(0, 6);
+      this.setState(next.length === 6 ? { pin: '', excStep: 'pick' } : { pin: next });
+    };
+    const reasonNotReady = !excReason || (excReason === 'other' && !excNote.trim());
+    const reasonDefs = [
+      ['return', 'Vraćanje robe', 'Kupac vraća robu i dobija novac; može i deo računa.'],
+      ['exchange', 'Zamena robe', 'ПР za vraćenu robu, pa prodaja nove robe; plaća se razlika.'],
+      ['cancel', 'Greška na računu', 'Poništava se ceo račun sa PIB-om prodavca; zatim ispravan račun.']
+    ];
+    const seg = (on) => ({ bd: on ? accent : '#AEB4BE', bg: on ? accent : '#FFFFFF', fg: on ? '#FFFFFF' : '#14171F', on: on ? 'true' : 'false' });
+    const reasons = reasonDefs.map((r) => Object.assign({ label: r[1], pick: () => this.setState({ reason: r[0], target: r[0] === 'cancel' ? 'none' : 'qty', buf: '' }) }, seg(reason === r[0])));
+
+    const press = (d) => () => {
+      if (target === 'qty') {
+        const line = base.find((l) => l.id === sel);
+        const buf = d === 'C' ? '' : d === 'back' ? (s.buf ?? '').slice(0, -1) : ((s.buf ?? '') + d).replace(/^0+(?=\d)/, '');
+        const n = Math.min(parseInt(buf || '0', 10), line.sold - line.ret);
+        this.setState({ buf: n ? String(n) : '', q: Object.assign({}, q, { [sel]: n }) });
+      } else if (target === 'id') {
+        this.setState({ idNum: d === 'C' ? '' : d === 'back' ? idNum.slice(0, -1) : (idNum + d).slice(0, 13) });
+      }
+    };
+    const keys = ['1', '2', '3', '4', '5', 'C', '6', '7', '8', '9', '0', 'back'].map((k) => ({
+      label: k === 'back' ? '⌫' : k,
+      aria: k === 'back' ? 'Obriši cifru' : k === 'C' ? 'Obriši sve' : k,
+      bg: k === 'C' || k === 'back' ? '#4B5563' : '#374151',
+      press: press(k)
+    }));
+    const selLine = base.find((l) => l.id === sel);
+    const block = count === 0 ? 'Izaberi bar jednu stavku' : !locked && !idValid ? 'Upiši ispravan broj dokumenta' : '';
+    const recent = [
+      ['…-1051', 'danas 09:14', '3 stavke', 'Gotovina', '612,97'],
+      ['…-1050', 'danas 09:02', '1 stavka', 'Kartica', '1.149,00'],
+      ['…-1049', 'danas 08:47', '7 stavki', 'Kartica', '2.904,40'],
+      ['…-1048', 'danas 08:31', '2 stavke', 'Gotovina', '329,98'],
+      ['…-1037', 'juče 17:42', '5 stavki', 'Kartica', '3.247,93']
+    ].map((r) => ({ short: 'Y9ANWU3Y ' + r[0], when: r[1], items: r[2], pay: r[3], total: r[4] }));
+    const doneReason = s.doneReason ?? reason;
+    return {
+      accent, z,
+      isFind: view === 'find', isForm: view === 'items', isDone: view === 'done',
+      title: view === 'find' ? 'Povraćaj' : view === 'done' ? 'Povraćaj izdat' : 'Povraćaj · račun 1037',
+      subText: view === 'find' ? 'Pronađi originalni račun' : 'Реф. Y9ANWU3Y-Y9ANWU3Y-1037',
+      pfrInput: s.pfrInput ?? '',
+      setPfrInput: (e) => this.setState({ pfrInput: e.target.value }),
+      open: () => this.setState({ view: 'items' }),
+      recent,
+      locked, unlocked: !locked, lockOpacity: locked ? '0.45' : '1',
+      lines, all: () => this.setState({ q: { 1: 2, 2: 3, 3: 1, 4: 1, 5: 1 } }),
+      totalText: fmt(total), countText: count + ' kom.',
+      reasons, reasonHelp: reasonDefs.find((r) => r[0] === reason)[2],
+      types: types.map((t) => ({ code: t[0], label: t[1], sel: t[0] === type })),
+      setType: (e) => this.setState({ type: e.target.value, idNum: '', target: 'id' }),
+      idOnKeypad: typeInfo[2] === 'pad', idOnText: typeInfo[2] === 'text',
+      idNum, idShown: idNum || '—',
+      pickId: () => this.setState({ target: 'id' }),
+      setIdText: (e) => this.setState({ idNum: e.target.value.trim().toUpperCase() }),
+      idBd: target === 'id' ? accent : idValid ? '#15803D' : '#AEB4BE',
+      idFg: idValid ? '#14532D' : idNum ? '#B91C1C' : '#5B6372',
+      idCheck,
+      payLegend: reason === 'exchange' ? 'Povraćaj na ПР (pre zamene)' : 'Kako se vraća novac',
+      paidText, payLine, payOne: !payMany, payMany, payRows,
+      excOn, excAllowed: excSetting !== 'off' && !excOn && !locked, excOff: excSetting === 'off' && !excOn && !locked,
+      excStart: () => this.setState({ excStep: 'warn' }),
+      dlgOpen: !!excStep, stepWarn: excStep === 'warn', stepReason: excStep === 'reason', stepPin: excStep === 'pin', stepPick: excStep === 'pick',
+      excCancel: () => this.setState({ excStep: null, pin: '' }),
+      excWarnOk: () => this.setState({ excStep: 'reason' }),
+      excReasons: excReasonDefs.map((r) => {
+        const on = excReason === r[0];
+        return { label: r[1], on: on ? 'true' : 'false', bd: on ? accent : '#AEB4BE', bg: on ? '#E6F4F1' : '#FFFFFF', pick: () => this.setState({ excReason: r[0] }) };
+      }),
+      reasonOther: excReason === 'other', excNote,
+      setExcNote: (e) => this.setState({ excNote: e.target.value }),
+      reasonNotReady, reasonNextBg: reasonNotReady ? '#9CA3AF' : '#0F766E',
+      reasonNextLabel: excSetting === 'nopin' ? 'Dalje' : 'Dalje: PIN',
+      excReasonOk: () => this.setState({ excStep: excSetting === 'nopin' ? 'pick' : 'pin', pin: '' }),
+      pinNote: excSetting === 'nopin' ? '' : ' i PIN-om menadžera',
+      pinLen: String(pin.length),
+      pinDots: [0, 1, 2, 3, 4, 5].map((i) => ({ bg: i < pin.length ? '#0F766E' : 'transparent' })),
+      pinKeys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'back'].map((k) => ({
+        label: k === 'back' ? '⌫' : k, aria: k === 'back' ? 'Obriši cifru' : k === 'C' ? 'Obriši sve' : k,
+        bg: k === 'C' || k === 'back' ? '#4B5563' : '#374151', press: pinPress(k)
+      })),
+      excPays: payDefs.filter((p) => !paidDefs.some((q) => q[0] === p[0])).map((p) => ({ label: p[1], pick: () => this.setState({ excPay: p[0], excStep: null }) })),
+      approver, reasonText,
+      excUndo: () => this.setState({ excPay: null, excReason: null, excNote: '' }),
+      hasCard: !!cardPart, cardText: cardPart ? payName.card + ' ' + fmt(cardPart[1]) : '',
+      reasonOpts: reasonDefs.map((r) => ({ code: r[0], label: r[1], sel: r[0] === reason })),
+      setReason: (e) => this.setState({ reason: e.target.value, target: e.target.value === 'cancel' ? 'none' : 'qty', buf: '' }),
+      keys,
+      targetText: target === 'id' ? 'broj dokumenta' : 'količina · ' + selLine.name + ' (max ' + (selLine.sold - selLine.ret) + ')',
+      hasBlock: !!block, blockText: block, notReady: !!block,
+      goBg: block ? '#9CA3AF' : '#0F766E',
+      goLabel: reason === 'exchange' ? 'Izdaj ПР i nastavi na zamenu' : reason === 'cancel' ? 'Poništi račun (ПР)' : 'Izdaj refundaciju (ПР)',
+      issue: () => this.setState({ view: 'done', doneReason: reason }),
+      isCash: chosen.some((x) => x[0] === 'cash'),
+      doneTitle: doneReason === 'cancel' ? 'Račun 1037 je poništen' : 'Refundacija je izdata',
+      doneSub: doneReason === 'exchange' ? 'Sledi prodaja nove robe.' : doneReason === 'cancel' ? 'Sada izdaj ispravan račun.' : 'Roba je vraćena na stanje.',
+      nextLabel: doneReason === 'exchange' ? 'Nastavi: prodaja zamene' : doneReason === 'cancel' ? 'Izdaj ispravan račun' : 'Nova prodaja',
+      again: () => this.setState({ view: 'find', q: {}, idNum: '', reason: 'return', first: firstDefault, excPay: null, excReason: null, excStep: null, excNote: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Our pre-built TaxCore element is used to collect data from the online POS page. Online POS prepares Invoice Request data for this page thus TaxCore element can collect and send this data to V-SDC. Quick integration can be achieved as follows:
+	1	Online POS needs to provide a page for collecting and sending Invoices. This is the integration point on the POS side.
+	2	Add the following script tag to integration point, with src attribute referring to taxcore.min.js file*:
+In case your jurisdiction has been upgraded to V3 of the system, add the following script:
+<script src="[vsdcurl]/onlinepos/v3/taxcore.min.js"></script>
+	3	Add TaxCore Sign Element to your integration point with required id and data-* attributes.
+<!--TaxCore html element-->
+<button id="taxcore_sign_element"
+        data-taxcore-vsdc-url="[vsdcurl]"
+        data-taxcore-input-id="[inputDataContainerId]"
+        data-taxcore-output-id="[outputDataContainerId]">Sign Invoice</button>
+
+	•	Id attribute is required and it must be equal to string "taxcore_sign_element".
+	•	vsdcurl – provide V-SDC API url
+	•	inputDataContainerId – provide id of HTML tag element which contains invoice request json, usually input tag
+	•	outputDataContainerId – provide id of HTML tag element which will be populated by response from V-SDC API

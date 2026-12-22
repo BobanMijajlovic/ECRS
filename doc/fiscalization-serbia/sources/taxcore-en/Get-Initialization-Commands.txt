@@ -1,0 +1,58 @@
+Introduction
+For each new smart card issued by a tax authority, a set of commands is generated, which contain information necessary for invoice signing (Tax Rates, Verification URL, NTP server, etc.).
+Commands can be downloaded using one of the following channels:
+	•	By invoking TaxCore.API service Notify Online Status (typically by E-SDC);
+	•	By invoking TaxCore.API service Submit Audit Package (typically by E-SDC);
+	•	By invoking TaxCore.API service Get Initialization Commands (typically by E-SDC); or
+	•	By using the Taxpayer Administration Portal.
+Once the commands are processed, the E-SDC reports the execution status to TaxCore.API as explained in the section Notify Command Processed.
+The E-SDC can explicitly require initialization commands by invoking the TaxCore.API service Get Initialization Commands.
+Initialization commands include:
+	•	Configure Time Server URL Command;
+	•	Set Tax Rates Command;
+	•	Update Verification URL Command;
+	•	Update TaxCore Configuration.
+To get initialization commands, compose an HTTPS GET request as follows:
+	1	Add headers "Accept: application/json", "Content-Type: application/json", and a header that contains an authentication token
+	2	Submit a GET request to the endpoint below.
+
+v3 SDC-TaxCore.API protocol
+Click here to see the details of the v3 protocol
+
+Endpoints
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v3/sdc/commands
+https://api.sandbox.suf.purs.gov.rsapi/v3/sdc/commands
+
+ℹ️ Note:  Development and production environments, as well the environments in different countries, have different URLs. For this reason, URLs and names in your documentation, code, and UI should not be hardcoded but configurable or extracted from a digital certificate.
+
+Method
+GET
+
+Header
+Add the following HTTP headers to each request:
+	•	TaxCoreAuthenticationToken: <token-value-returned-from-Request-Authentication-Token-method>
+	•	Accept: application/json
+
+Authentication
+For authentication details please refer to Authentication
+
+Request
+N/A
+
+Response
+The response contains a list of commands that must be executed by E-SDC, as described in section Commands.
+
+
+v4 SDC-TaxCore.API protocol
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Click here to see the details of the v4 protocol
+
+ℹ️ Note:  The v4 endpoints are the only difference compared to the v3 protocol. Everything else (including HTTP Method, Header, Authentication, Request, and Response details) remains the same as in v3.
+
+Endpoint
+Example
+<TaxCore_API_URL_obtained_from_certificate_as_explained_here>/api/v4/sdc/commands
+https://api.sandbox.suf.purs.gov.rsapi/v4/sdc/commands

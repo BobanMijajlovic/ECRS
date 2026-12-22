@@ -1,0 +1,108 @@
+Payload contains a cumulative array of all tax rates ever defined by the Tax Authority, along with their effective date and time.
+ℹ️ Note:  This command is an initialization command during E-SDC's first communication with the Tax Service system. After that, the same command is used to update the existing tax rates.  However, note that the tax rates can also be updated manually by doing a local audit.
+
+The structure of a group is defined in section Tax Rates. The effective date can be in the past or in the future.
+Tax rates with the future date should be stored in non-volatile memory and applied to start from their effective date. If more than one group has the same date, the one with higher revision (groupId) should be applied. This means that the next revision with the same effective date replaces the previous.
+The payload of the command is structured as follows:
+[
+	{
+		"validFrom": "2022-01-15T06:27:58Z",
+		"groupId": 20,
+		"taxCategories": [
+			{
+				"name": "ECAL",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 10.0,
+						"label": "F"
+					}
+				],
+				"orderId": 5
+			},
+			{
+				"name": "PB",
+				"categoryType": 2,
+				"taxRates": [
+					{
+						"rate": 0.1,
+						"label": "P"
+					}
+				],
+				"orderId": 6
+			},
+			{
+				"name": "STT",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 1.0,
+						"label": "E"
+					}
+				],
+				"orderId": 2
+			},
+			{
+				"name": "VAT",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 9.0,
+						"label": "A"
+					}
+				],
+				"orderId": 1
+			}
+		]
+	},
+	{
+		"validFrom": "2021-09-30T22:00:00Z",
+		"groupId": 21,
+		"taxCategories": [
+			{
+				"name": "ECAL",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 10.0,
+						"label": "F"
+					}
+				],
+				"orderId": 5
+			},
+			{
+				"name": "PB",
+				"categoryType": 2,
+				"taxRates": [
+					{
+						"rate": 0.1,
+						"label": "P"
+					}
+				],
+				"orderId": 6
+			},
+			{
+				"name": "STT",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 1.0,
+						"label": "E"
+					}
+				],
+				"orderId": 2
+			},
+			{
+				"name": "VAT",
+				"categoryType": 0,
+				"taxRates": [
+					{
+						"rate": 9.0,
+						"label": "A"
+					}
+				],
+				"orderId": 1
+			}
+		]
+	}
+]

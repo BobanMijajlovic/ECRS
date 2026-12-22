@@ -1,0 +1,5 @@
+E-SDC updates the URL of the time server used to keep a local clock in sync. Payload is the URL of the target NTP server.
+ℹ️ Note:  This command is an initialization command during E-SDC's first communication with the Tax Service system. After that, it is an update command for every next communication.
+
+Example
+0.europe.pool.ntp.org

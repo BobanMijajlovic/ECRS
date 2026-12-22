@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>PC · Kartica</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+.ecrs-press:disabled{background:#C3C9D2;box-shadow:none;cursor:not-allowed;filter:none;transform:none}
+</style>
+</helmet>
+<div style="height: {{z.h}}; overflow: hidden; display: flex; flex-wrap: wrap; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+
+  <nav aria-label="Glavni meni" style="flex: 1 1 84px; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 6px; padding: 14px 8px; background: #134E4A">
+    <div style="width: 68px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 15px; letter-spacing: 0.04em">ECRS</div>
+    <a href="Main.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"></path></svg>
+      Prodaja
+    </a>
+    <a href="#" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>
+      Računi
+    </a>
+    <a href="PC-Artikli.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path></svg>
+      Artikli
+    </a>
+    <a href="PC-Kasiri.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+      Kasiri
+    </a>
+    <a href="PC-IzvFinansije.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      Izveštaji
+    </a>
+    <a href="PC-Kartica.dc.html" aria-current="page" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><rect x="5" y="9" width="5" height="4" rx="0.8"></rect><path d="M14 10h5M14 14h3"></path></svg>
+      Kartica
+    </a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; height: {{z.h}}; overflow-y: auto; display: flex; flex-direction: column">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Kartica (bezbednosni element)</h1>
+        <span style="font-size: 13px; color: #5B6372">L-PFR na ovoj kasi · podaci sa kartice, šta je poslato i šta čeka</span>
+      </div>
+      <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 14px; font-weight: 700">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg>
+        Kartica ističe za 40 dana
+      </span>
+    </header>
+
+    <div style="flex-grow: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; padding: 16px; align-content: start">
+
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <section aria-labelledby="card-h" style="padding: 16px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 10px">
+          <h2 id="card-h" style="margin: 0; font-size: 16px; font-weight: 700">Kartica u čitaču</h2>
+          <dl style="margin: 0; display: grid; grid-template-columns: 170px 1fr; gap: 6px 12px; font-size: 14px">
+            <sc-for list="{{ cardRows }}" as="r" hint-placeholder-count="8">
+              <dt style="color: #5B6372">{{ r.k }}</dt>
+              <dd style="margin: 0; font-weight: 600; color: {{r.fg}}">{{ r.v }}</dd>
+            </sc-for>
+          </dl>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; font-size: 13px; color: #5B6372"><span>Iskorišćen limit kartice do ishčitavanja</span><strong style="color: #14171F">{{ limitPct }}</strong></div>
+            <div aria-hidden="true" style="height: 8px; border-radius: 999px; background: #E3E6EB; overflow: hidden"><div style="width: {{limitPct}}; height: 8px; background: #0F766E"></div></div>
+          </div>
+        </section>
+
+        <section aria-labelledby="suf-h" style="padding: 16px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+            <h2 id="suf-h" style="margin: 0; font-size: 16px; font-weight: 700">Poslato Poreskoj upravi (SUF)</h2>
+            <button type="button" class="ecrs-press" onClick="{{ sendSuf }}" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Pošalji sada</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+            <sc-for list="{{ sufTiles }}" as="t" hint-placeholder-count="3">
+              <div style="padding: 10px 12px; border-radius: 12px; background: {{t.bg}}; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 12px; color: #5B6372">{{ t.k }}</span>
+                <strong style="font-size: 20px; color: {{t.fg}}">{{ t.v }}</strong>
+              </div>
+            </sc-for>
+          </div>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #343A46">
+            <sc-for list="{{ sufLines }}" as="l" hint-placeholder-count="3">
+              <li><span style="display: inline-block; min-width: 210px; color: #5B6372">{{ l.k }}</span><strong>{{ l.v }}</strong></li>
+            </sc-for>
+          </ul>
+        </section>
+
+        <section aria-labelledby="srv-h" style="padding: 16px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+            <h2 id="srv-h" style="margin: 0; font-size: 16px; font-weight: 700">Poslato na naš server</h2>
+            <button type="button" class="ecrs-press" onClick="{{ sendSrv }}" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Sinhronizuj sada</button>
+          </div>
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+            <thead>
+              <tr style="color: #5B6372; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em">
+                <th scope="col" style="text-align: left; padding: 6px 0; font-weight: 600">Šta</th>
+                <th scope="col" style="text-align: right; padding: 6px 0; font-weight: 600">Poslato danas</th>
+                <th scope="col" style="text-align: right; padding: 6px 0; font-weight: 600">Čeka</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ srvRows }}" as="r" hint-placeholder-count="4">
+                <tr style="border-top: 1px solid #E3E6EB">
+                  <td style="padding: 7px 0">{{ r.k }}</td>
+                  <td style="padding: 7px 0; text-align: right">{{ r.sent }}</td>
+                  <td style="padding: 7px 0; text-align: right; font-weight: 700; color: {{r.fg}}">{{ r.wait }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <span style="font-size: 13px; color: #5B6372">{{ srvLast }}</span>
+        </section>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <section aria-labelledby="chg-h" style="padding: 16px 20px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #0F766E; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h2 id="chg-h" style="margin: 0; font-size: 16px; font-weight: 700">Pre zamene kartice</h2>
+            <span style="font-size: 13px; color: #5B6372; line-height: 1.5">Kad kartica istekne, ne može više da potpisuje. Dokaz o ishčitavanju može da se upiše samo na staru karticu, zato prvo pošalji sve sa nje.</span>
+          </div>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
+              <li style="display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: {{st.bg}}">
+                <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: {{st.dotBg}}; color: {{st.dotFg}}">{{ st.mark }}</span>
+                <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+                  <strong style="font-size: 14px">{{ st.title }}</strong>
+                  <span style="font-size: 13px; color: #5B6372; line-height: 1.45">{{ st.desc }}</span>
+                </span>
+                <span style="flex-shrink: 0; font-size: 12px; font-weight: 700; color: {{st.stFg}}; white-space: nowrap">{{ st.state }}</span>
+              </li>
+            </sc-for>
+          </ol>
+          <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="padding: 12px 14px; border-radius: 12px; background: #E7F6EC; color: #14532D; font-size: 14px; font-weight: 700">Sve je poslato. Možete izvaditi staru karticu i ubaciti novu.</div>
+          </sc-if>
+          <button type="button" class="ecrs-press" onClick="{{ prepare }}" aria-disabled="{{ prepDisabled }}" style="height: 52px; border-radius: 12px; border: 0; background: {{prepBg}}; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{ prepLabel }}</button>
+        </section>
+
+        <section aria-labelledby="old-h" style="padding: 16px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 10px">
+          <h2 id="old-h" style="margin: 0; font-size: 16px; font-weight: 700">Kartice na ovoj kasi</h2>
+          <div style="overflow-x: auto">
+            <table style="width: 100%; min-width: 460px; border-collapse: collapse; font-size: 14px">
+              <thead>
+                <tr style="color: #5B6372; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em">
+                  <th scope="col" style="text-align: left; padding: 6px 8px 6px 0; font-weight: 600">JID</th>
+                  <th scope="col" style="text-align: left; padding: 6px 8px; font-weight: 600">Korišćena</th>
+                  <th scope="col" style="text-align: right; padding: 6px 8px; font-weight: 600">Računa</th>
+                  <th scope="col" style="text-align: left; padding: 6px 0 6px 8px; font-weight: 600">Poreskoj upravi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ history }}" as="h" hint-placeholder-count="2">
+                  <tr style="border-top: 1px solid #E3E6EB">
+                    <td style="padding: 7px 8px 7px 0; font-weight: 700">{{ h.uid }}</td>
+                    <td style="padding: 7px 8px; color: #343A46">{{ h.period }}</td>
+                    <td style="padding: 7px 8px; text-align: right">{{ h.count }}</td>
+                    <td style="padding: 7px 0 7px 8px; font-weight: 600; color: {{h.fg}}">{{ h.audit }}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <span style="font-size: 13px; color: #5B6372; line-height: 1.5">Računi stare kartice ostaju u žurnalu. Povraćaj i kopija rade i za njih, jer se pozivaju na stari ПФР broj.</span>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#2F5BEA","#0F766E","#B45309","#7C3AED"]},"size":{"editor":"enum","options":["xl","md","sm"],"default":"xl"},"$preview":{"width":1366,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const z = { h: { xl: '1080px', md: '768px', sm: '768px' }[this.props.size ?? 'xl'] };
+    const sufWait = s.sufSent ? 0 : 12;
+    const srvWait = s.srvSent ? 0 : 3;
+    const audited = !!s.prepared;
+    const done = [true, sufWait === 0, audited, srvWait === 0];
+    const ready = done[1] && done[2] && done[3];
+    const green = { bg: '#F0FAF3', dotBg: '#15803D', dotFg: '#FFFFFF', stFg: '#14532D', mark: '✓' };
+    const step = (n, title, desc, ok, state, waitState) => Object.assign(
+      { title, desc },
+      ok ? Object.assign({}, green, { state }) : { bg: '#F7F8FA', dotBg: '#E3E6EB', dotFg: '#343A46', stFg: '#92400E', mark: String(n), state: waitState }
+    );
+    const steps = [
+      step(1, 'Zatraži novu karticu', 'Na portalu ePorezi (ESF), najranije 30 dana pre isteka. Stiže za oko 7 dana.', false, '', 'od 15.12.2026.'),
+      step(2, 'Pošalji sve račune Poreskoj upravi', 'L-PFR šalje sve pakete stare kartice i čeka potvrdu. Bez interneta: ishčitavanje na USB.', done[1], 'poslato', sufWait + ' čeka'),
+      step(3, 'Završi ishčitavanje na staroj kartici', 'Dokaz o ishčitavanju se upisuje na staru karticu. Posle zamene to više nije moguće.', done[2], 'upisano 10:45', 'nije'),
+      step(4, 'Pošalji sve na naš server', 'Računi, prijave kasira i zaključci iz reda za slanje.', done[3], 'poslato', srvWait + ' čeka'),
+      step(5, 'Zaključi dan (preporuka)', 'Da zaključak jednog dana ne bude na dve kartice. Nije obavezno.', false, '', 'preporuka'),
+      step(6, 'Zameni karticu i unesi PIN nove', 'Proverava se da je PIB isti. Ako je kartica za drugi prostor, kasa pita za potvrdu.', false, '', ready ? 'sada' : 'posle 2–4'),
+      step(7, 'Ostavi kasu na internetu', 'Nova kartica dobija poreske stope od Poreske uprave. Do tada ne izdaje račune.', false, '', 'posle 6'),
+      step(8, 'Vrati staru karticu Poreskoj upravi', 'Posle opoziva preko ESF, u bilo kojoj filijali.', false, '', 'podsetnik')
+    ];
+    return {
+      accent: this.props.accent ?? '#0F766E',
+      z, steps, ready,
+      cardRows: [
+        { k: 'PIB', v: '101234567', fg: '#14171F' },
+        { k: 'Obveznik', v: 'Primer trgovina d.o.o.', fg: '#14171F' },
+        { k: 'Poslovni prostor', v: 'Prodavnica Centar', fg: '#14171F' },
+        { k: 'Adresa', v: 'Glavna 12, Novi Sad', fg: '#14171F' },
+        { k: 'JID kartice', v: 'E3B30A31', fg: '#14171F' },
+        { k: 'Važi do', v: '14.01.2027. · još 40 dana', fg: '#92400E' },
+        { k: 'PIN', v: 'Unet · čuva se samo dok L-PFR radi', fg: '#14532D' },
+        { k: 'Poslednji račun', v: 'E3B30A31-E3B30A31-18432', fg: '#14171F' }
+      ],
+      limitPct: audited ? '0%' : '42%',
+      sufTiles: [
+        { k: 'Potvrđeno', v: String(18420 + (12 - sufWait)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'), bg: '#F0FAF3', fg: '#14532D' },
+        { k: 'Čeka slanje', v: String(sufWait), bg: sufWait ? '#FEF3C7' : '#F0FAF3', fg: sufWait ? '#92400E' : '#14532D' },
+        { k: 'Rok za slanje', v: '5 dana', bg: '#F7F8FA', fg: '#14171F' }
+      ],
+      sufLines: [
+        { k: 'Najstariji neposlat račun', v: sufWait ? 'danas 10:17' : '—' },
+        { k: 'Poslednja veza sa SUF', v: 'danas 10:42' },
+        { k: 'Poslednji dokaz o ishčitavanju', v: audited ? 'danas 10:45' : '01.12.2026. 22:10' }
+      ],
+      srvRows: [
+        { k: 'Računi', sent: '64', wait: s.srvSent ? '0' : '2', fg: s.srvSent ? '#14532D' : '#92400E' },
+        { k: 'Prijave i odjave kasira', sent: '5', wait: s.srvSent ? '0' : '1', fg: s.srvSent ? '#14532D' : '#92400E' },
+        { k: 'Zaključci dana', sent: '0', wait: '0', fg: '#14532D' },
+        { k: 'Artikli uneti na kasi', sent: '1', wait: '0', fg: '#14532D' }
+      ],
+      srvLast: s.srvSent ? 'Poslednje slanje: upravo sada.' : 'Poslednje slanje: danas 10:42. Proverava nove podatke svakih 2 min.',
+      sendSuf: () => this.setState({ sufSent: true }),
+      sendSrv: () => this.setState({ srvSent: true }),
+      prepare: () => this.setState({ sufSent: true, srvSent: true, prepared: true }),
+      prepDisabled: ready ? 'true' : 'false',
+      prepBg: ready ? '#15803D' : '#0F766E',
+      prepLabel: ready ? 'Spremno za zamenu' : 'Pripremi zamenu kartice (koraci 2–4)',
+      history: [
+        { uid: 'E3B30A31', period: 'od 14.01.2023. · u čitaču', count: '18.432', audit: sufWait ? sufWait + ' čeka' : 'sve poslato', fg: sufWait ? '#92400E' : '#14532D' },
+        { uid: 'A91C04D2', period: '01.05.2022. – 13.01.2023.', count: '9.877', audit: 'sve poslato · vraćena', fg: '#14532D' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

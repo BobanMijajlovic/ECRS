@@ -1,0 +1,19 @@
+Introduction
+TaxCore.API service provides the configuration information of the current environment. In order to access it, one must obtain the URL of the TaxCore.API service from the Secure Element digital certificate. This procedure applies to any type of Secure Element.
+
+How to obtain TaxCore.API URL
+TaxCore.API URL is stored in a digital certificate of the Secure Element as the value of OID. OID is dynamically created when a Secure Element is issued and depends on the target environment. For example, Test and Production environments will have different OIDs, so that the digital certificate issued for one environment cannot be used for any purpose in another environment. Follow the steps to read the OID value from the digital certificate installed on your computer:
+	1	Open the certificate installed on your computer;
+	2	In the General tab, your certificate should have the OID in this format 1.3.6.1.4.1.49952.X.Y.3.7;
+	3	X and Y parameters identify the environment and their values change according to each environment.
+￼
+ 
+	4	Click on the Details tab and find the line with an OID in this format - 1.3.6.1.4.1.49952.X.Y.5
+￼
+ 
+	5	Again, X and Y parameters identify the environment, and the values will vary according to different environments, but they will be the same as on the General tab.
+	6	Number 5 at the end identifies the TaxCore.API URL.
+	7	Read the value of this OID containing the root URL of TaxCore.API Service.
+￼
+ 
+If the Secure Element is in the smart card format, the URL of TaxCore.API services can be obtained at runtime using Export Certificate APDU command, which returns the digital certificate in the DER format.

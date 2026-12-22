@@ -1,0 +1,10 @@
+In this chapter, you need to select which types of the SDC service your product can work with.
+There are four options:
+	•	ESDC - your product can work with accredited, third-party E-SDC services
+	•	V-SDC using smart card - your product can work with V-SDC service accessed by using a smart card for authentication
+	•	V-SDC using a digital certificate in file format - your product can work with a V-SDC service accessed by using a file-format digital certificate for authentication
+	•	Integrated POS and ESDC into one product (one manufacturer) - your product integrates POS and E-SDC service as an all-in-one solution (the manufacturer of both components must be the same).
+ℹ️ Note:  You can select more than one option.
+
+Initially, all options are marked as mandatory (red color).
+However, when you select at least one option and save the answer, the other ones become optional (gray color).

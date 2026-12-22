@@ -1,0 +1,36 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 0,
+  "transactionType": 1,
+  "invoiceNumber": "123/1.0",
+  "buyerId": "20:012345678",
+  "referentDocumentNumber": "Y9ANWU3Y-Y9ANWU3Y-30",
+  "referentDocumentDT": "2026-12-01T11:00:05.000+01:00",
+  "payment": [
+    { "amount": 7995.00, "paymentType": 1 },
+    { "amount": 33801.00, "paymentType": 2 }
+  ],
+  "items": [
+    {
+      "name": "Stolica Oslo",
+      "quantity": 3,
+      "unitPrice": 4999.00,
+      "labels": ["Ђ"],
+      "totalAmount": 14997.00
+    },
+    {
+      "name": "Sto Oslo",
+      "quantity": 1,
+      "unitPrice": 24999.00,
+      "labels": ["Ђ"],
+      "totalAmount": 24999.00
+    },
+    {
+      "name": "Štof Lana /m",
+      "quantity": 1.5,
+      "unitPrice": 1200.00,
+      "labels": ["Ђ"],
+      "totalAmount": 1800.00
+    }
+  ]
+}

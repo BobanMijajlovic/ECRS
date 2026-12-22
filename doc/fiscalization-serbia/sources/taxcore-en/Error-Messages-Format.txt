@@ -1,0 +1,47 @@
+This section describes the structure and format of error messages that SDC returns to POS. The format is the same in all protocol versions.
+Data fields
+
+
+message
+Human-readable error information. If unsure which error message to return to a POS, use the “The request is invalid” phrase.
+modelState
+Array of objects containing key-value pairs of property-errorCodes.
+property
+Path to the property error codes are associated with. If some of the fields in the path are an array, the index number shall be included in square brackets. If errorCode is not related to a specific JSON property in the request, leave an empty string.
+errors
+Error codes associated with a particular property. Codes are from the section Status and Error Codes.
+Model
+ModelErrors {
+message (string),
+modelState (Array[ModelError])
+}
+
+ModelError {
+property(string),
+errors(Array[string])
+}
+Example
+{
+    "message": "The request is invalid.",
+    "modelState": [
+        {
+            "property": "invoiceType",
+            "errors": [
+                "1234"
+            ]
+        },
+        {
+            "property": "items[0].labels[0]",
+            "errors": [
+                "1234"
+            ]
+        },
+        {
+            "property": "items[0].gtin",
+            "errors": [
+                "1234",
+                "5678"
+            ]
+        }
+    ]
+}

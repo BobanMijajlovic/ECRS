@@ -1,0 +1,46 @@
+Invoice types
+The invoice type defines the context in which the document has been created.
+	•	NORMAL invoice is issued when a service or product is provided
+	•	ADVANCE invoice is issued when a customer pays (partially or completely) for the service/product before it is provided/delivered.
+	•	TRAINING invoice is a document created during an operator's regular training program.
+	•	COPY is created when an invoicing system issues a copy of the already created document.
+	•	PROFORMA invoices are used to issue quotations to customers.
+Transaction Types
+The transaction type defines if a fiscal invoice increases or decreases the due taxes.
+	•	SALE
+	◦	Normal Sale and Advance Sale Increases tax liability
+	•	REFUND
+	◦	Normal Refund and Advance Refund Decreases tax liability
+	◦	Requires a reference to the original document
+All possible combinations
+
+Sale
+Refund
+Notes
+
+Normal
+NS
+NR
+Normal Sale and Normal Refund invoices affect taxpayers' tax liability
+
+Advance
+AS
+AR
+Advance Sale and Advance Refund invoices also affect taxpayers' tax liability
+
+Training
+TS
+TR
+Training Sale and Training Refund invoices do not affect taxpayers' tax liability
+
+Copy
+CS
+CR
+Copy Sale and Copy Refund invoices require reference to the original document and get a new SDC Invoice Number. They do not affect taxpayers' tax liability.
+
+Proforma
+PS
+PR
+Proforma Sale and Proforma Refund invoices are completely optional and they do not affect taxpayers' tax liability
+
+￼

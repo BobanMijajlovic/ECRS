@@ -1,0 +1,19 @@
+Introduction
+This section describes TaxCore.API endpoints used by any SDCs to perform the following activities:
+	•	Get initialization and configuration information required for normal operation;
+	•	Submit prepared audit packages;
+	•	Notify backend of online/offline status;
+	•	Pull pending commands from backend;
+	•	Notify backend of command execution results.
+Currently, two protocol versions are supported: v3 and v4. The implementation of either protocol version depends on the invoice content requirements from different Tax Authorities.
+⚠️ Important:  For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Each jurisdiction publishes official Technical Guideline for the Accreditation of EFD Solutions outlining these requirements - you can find the links to these documents here.
+
+Content
+	1	Request Authentication Token When requesting the authentication token, a Client authenticates themselves with a valid Digital Certificate (stored in the PKI applet). If the token is successfully created, it is returned to the Client as a string. In order to receive an authentication token, each Client must establish a secure connection to the endpoint below on TaxCore.API and authenticate using the client digital certificate.
+	2	Get Initialization Commands For each new smart card issued by a tax authority, a set of commands is generated, which contain information necessary for invoice signing (Tax Rates, Verification URL, NTP server, etc.).
+	3	Notify Online Status If an E-SDC is online, it will periodically (once every 1 – 5 minutes) invoke the “Notify Online Status” operation on TaxCore.API.
+	4	Notify Command Processed After an E-SDC processes commands received from TaxCore.API, it will report the results of execution to TaxCore.API.
+	5	Submit Audit Package After the invoice audit package is created (explained in the section Creating an Audit Package), it will be transferred to TaxCore.API the next time an Internet connection is available.
+	6	Submit Audit Request Payload ARP The E-SDC invokes the Start Audit APDU command and receives 260 bytes of data that represent the Audit Request Payload (ARP). ARP has to be converted to a string using Base64 encoding.

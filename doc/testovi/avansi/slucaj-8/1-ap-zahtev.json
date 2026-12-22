@@ -1,0 +1,20 @@
+{
+  "dateAndTimeOfIssue": "2026-12-31T10:15:00",
+  "cashier": "Marko",
+  "buyerId": "10:108765432",
+  "invoiceType": 4,
+  "transactionType": 0,
+  "invoiceNumber": "123/1.0",
+  "payment": [
+    { "amount": 12000.00, "paymentType": 4 }
+  ],
+  "items": [
+    {
+      "name": "10: Аванс (Ђ)",
+      "quantity": 1,
+      "unitPrice": 12000.00,
+      "labels": ["Ђ"],
+      "totalAmount": 12000.00
+    }
+  ]
+}

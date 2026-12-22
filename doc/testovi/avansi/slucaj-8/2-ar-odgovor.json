@@ -1,0 +1,12 @@
+{
+  "requestedBy": "Y9ANWU3Y",
+  "signedBy": "Y9ANWU3Y",
+  "sdcDateTime": "2027-01-15T12:40:01.000+01:00",
+  "invoiceCounter": "2/152АР",
+  "invoiceCounterExtension": "АР",
+  "invoiceNumber": "Y9ANWU3Y-Y9ANWU3Y-152",
+  "totalAmount": 12000.00,
+  "taxItems": [
+    { "label": "Ђ", "rate": 20.00, "amount": 2000.00 }
+  ]
+}

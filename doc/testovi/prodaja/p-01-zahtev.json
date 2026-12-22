@@ -1,0 +1,32 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 0,
+  "transactionType": 0,
+  "invoiceNumber": "123/1.0",
+  "payment": [
+    { "amount": 1250.00, "paymentType": 1 }
+  ],
+  "items": [
+    {
+      "name": "Hleb beli 500 g",
+      "quantity": 1,
+      "unitPrice": 79.99,
+      "labels": ["Е"],
+      "totalAmount": 79.99
+    },
+    {
+      "name": "Mleko 2,8% 1 l",
+      "quantity": 2,
+      "unitPrice": 159.99,
+      "labels": ["Е"],
+      "totalAmount": 319.98
+    },
+    {
+      "name": "Banane",
+      "quantity": 5.313,
+      "unitPrice": 159.99,
+      "labels": ["Ђ"],
+      "totalAmount": 850.03
+    }
+  ]
+}

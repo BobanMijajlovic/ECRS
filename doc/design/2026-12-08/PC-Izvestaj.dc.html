@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>PC · Rad kasira</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#0F766E}a:hover{color:#0F5E57}
+.ecrs-select{appearance:none;-webkit-appearance:none;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23343A46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.ecrs-press{box-shadow:0 3px 0 rgba(15,23,42,0.35);transition:transform 60ms ease,box-shadow 60ms ease,filter 60ms ease}
+.ecrs-press:hover{filter:brightness(1.15)}
+.ecrs-press:active{transform:translateY(3px);box-shadow:0 0 0 rgba(15,23,42,0.35);filter:brightness(0.9)}
+a.ecrs-press,a.ecrs-press:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="height: {{z.h}}; overflow: hidden; display: flex; flex-wrap: wrap; background: #F4F5F7; color: #14171F; font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums">
+
+  <nav aria-label="Glavni meni" style="flex: 1 1 84px; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 6px; padding: 14px 8px; background: #134E4A">
+    <div style="width: 68px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 15px; letter-spacing: 0.04em">ECRS</div>
+    <a href="Main.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"></path></svg>
+      Prodaja
+    </a>
+    <a href="#" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>
+      Računi
+    </a>
+    <a href="PC-Artikli.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path></svg>
+      Artikli
+    </a>
+    <a href="PC-Kasiri.dc.html" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; color: #CCFBF1; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+      Kasiri
+    </a>
+    <a href="PC-IzvFinansije.dc.html" aria-current="page" style="width: 68px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 600">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      Izveštaji
+    </a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; height: {{z.h}}; overflow-y: auto; display: flex; flex-direction: column">
+    <header style="padding: 12px 20px 0; background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+     <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #5B6372">Izveštaji</span>
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Rad kasira</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <span role="status" style="font-size: 14px; font-weight: 600; color: #14532D">{{ msg }}</span>
+        <button type="button" onClick="{{ exportCsv }}" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid #AEB4BE; background: #FFFFFF; color: #14171F; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Izvezi CSV</button>
+        <button type="button" class="ecrs-press" onClick="{{ print }}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Štampaj</button>
+      </div>
+     </div>
+     <nav aria-label="Vrste izveštaja" style="max-width: 1200px; margin: 8px auto 0; display: flex; gap: 4px; overflow-x: auto">
+      <a href="PC-IzvFinansije.dc.html" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-bottom: 3px solid transparent; color: #5B6372; text-decoration: none; font-size: 15px; font-weight: 600">Finansijski</a>
+      <a href="PC-IzvArtikli.dc.html" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-bottom: 3px solid transparent; color: #5B6372; text-decoration: none; font-size: 15px; font-weight: 600">Artikli</a>
+      <a href="PC-Zakljucak.dc.html" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-bottom: 3px solid transparent; color: #5B6372; text-decoration: none; font-size: 15px; font-weight: 600">Zaključak dana</a>
+      <a href="PC-IzvFinansije.dc.html" aria-current="page" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-bottom: 3px solid #0F766E; color: #0F5E57; text-decoration: none; font-size: 15px; font-weight: 700">Rad kasira</a>
+     </nav>
+    </header>
+
+    <div style="width: 100%; max-width: 1232px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 16px">
+      <section aria-label="Filteri" style="padding: 14px 20px; border: 1px solid #E3E6EB; border-radius: 16px; background: #FFFFFF">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+          <span style="width: 72px; font-size: 13px; font-weight: 700; color: #343A46">Period</span>
+          <sc-for list="{{ periods }}" as="p" hint-placeholder-count="5">
+            <button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ p.label }}</button>
+          </sc-for>
+          <sc-if value="{{ isRange }}" hint-placeholder-val="{{ false }}">
+            <span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px">
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">Od
+                <input type="date" value="{{ from }}" onChange="{{ setFrom }}" style="height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #AEB4BE; font: inherit; font-size: 14px; color: #14171F; box-sizing: border-box">
+              </label>
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #343A46">do
+                <input type="date" value="{{ to }}" onChange="{{ setTo }}" style="height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #AEB4BE; font: inherit; font-size: 14px; color: #14171F; box-sizing: border-box">
+              </label>
+            </span>
+          </sc-if>
+          <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 8px">
+          <span id="who-l" style="font-size: 13px; font-weight: 700; color: #343A46">Kasiri</span>
+          <div style="position: relative">
+            <button type="button" class="ecrs-select" aria-haspopup="listbox" aria-expanded="{{ dd.expanded }}" aria-labelledby="who-l who-v" onClick="{{ dd.toggle }}" style="height: 44px; min-width: 220px; padding: 0 40px 0 14px; border-radius: 10px; border: 1.5px solid {{dd.bd}}; font: inherit; font-size: 14px; font-weight: 600; color: #14171F; text-align: left; cursor: pointer"><span id="who-v">{{ dd.label }}</span></button>
+            <sc-if value="{{ dd.open }}" hint-placeholder-val="{{ false }}">
+              <div role="listbox" aria-multiselectable="true" aria-labelledby="who-l" style="position: absolute; z-index: 5; top: 50px; right: 0; width: 300px; padding: 6px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1px solid #D5D9E0; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18); display: flex; flex-direction: column">
+                <button type="button" role="option" aria-selected="{{ all.pressed }}" onClick="{{ all.pick }}" style="height: 44px; padding: 0 10px; border: 0; border-bottom: 1px solid #EEF0F3; border-radius: 8px 8px 0 0; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #14171F; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px">
+                  <span aria-hidden="true" style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 5px; border: 2px solid {{all.box}}; background: {{all.boxBg}}; color: #FFFFFF; font-size: 14px; line-height: 16px; text-align: center">{{ all.mark }}</span>Svi kasiri
+                </button>
+                <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+                  <button type="button" role="option" aria-selected="{{ c.pressed }}" onClick="{{ c.toggle }}" style="height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: {{c.bg}}; font: inherit; font-size: 14px; font-weight: 500; color: #14171F; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px">
+                    <span aria-hidden="true" style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 5px; border: 2px solid {{c.box}}; background: {{c.boxBg}}; color: #FFFFFF; font-size: 14px; line-height: 16px; text-align: center">{{ c.mark }}</span>{{ c.label }}
+                  </button>
+                </sc-for>
+                <button type="button" onClick="{{ dd.close }}" style="margin-top: 6px; height: 44px; border-radius: 10px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Gotovo</button>
+              </div>
+            </sc-if>
+          </div>
+          </span>
+        </div>
+      </section>
+
+      <p style="margin: 0; font-size: 14px; color: #343A46"><strong>{{ periodText }}</strong> · {{ whoText }}</p>
+
+      <sc-if value="{{ offNote.show }}" hint-placeholder-val="{{ false }}">
+        <p role="note" style="margin: 0; padding: 10px 14px; border-radius: 10px; background: #FFF7E6; border: 1px solid #F5C26B; font-size: 14px; color: #7C4A03">Prijava kasira je u ovom periodu bila isključena: {{ offNote.text }}. Računi iz tog vremena su u redu „Bez kasira”.</p>
+      </sc-if>
+
+      <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+        <p role="alert" style="margin: 0; padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E6EB; text-align: center; font-size: 15px; color: #5B6372">Izaberi bar jednog kasira.</p>
+      </sc-if>
+
+      <sc-if value="{{ some }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+          <sc-for list="{{ cards }}" as="k" hint-placeholder-count="4">
+            <div style="padding: 14px 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 600; color: #5B6372; text-transform: uppercase; letter-spacing: 0.04em">{{ k.label }}</span>
+              <span style="font-size: 20px; font-weight: 800">{{ k.value }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px">
+          <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px">
+            <thead>
+              <tr style="background: #F9FAFB; color: #5B6372; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em">
+                <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 600">Kasir</th>
+                <th scope="col" style="text-align: right; padding: 12px 16px; font-weight: 600">Smena</th>
+                <th scope="col" style="text-align: right; padding: 12px 16px; font-weight: 600">Radno vreme</th>
+                <th scope="col" style="text-align: right; padding: 12px 16px; font-weight: 600">Računa</th>
+                <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 600; min-width: 220px">Promet (RSD)</th>
+                <th scope="col" style="text-align: right; padding: 12px 16px; font-weight: 600">Prosečan račun</th>
+                <th scope="col" style="text-align: right; padding: 12px 16px; font-weight: 600">Računa / sat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+                <tr style="border-top: 1px solid #DDE1E6; background: {{r.bg}}; color: {{r.fg}}">
+                  <th scope="row" style="text-align: left; padding: 10px 16px; font-weight: 600"><span style="color: #5B6372; font-weight: 600; margin-right: 8px">{{ r.id }}</span>{{ r.name }}</th>
+                  <td style="padding: 10px 16px; text-align: right">{{ r.shifts }}</td>
+                  <td style="padding: 10px 16px; text-align: right; white-space: nowrap">{{ r.time }}</td>
+                  <td style="padding: 10px 16px; text-align: right; font-weight: 600">{{ r.receipts }}</td>
+                  <td style="padding: 10px 16px">
+                    <span style="display: flex; align-items: center; gap: 10px">
+                      <span aria-hidden="true" style="flex: 1 1 80px; height: 10px; border-radius: 999px; background: #EEF0F3; overflow: hidden"><span style="display: block; height: 100%; width: {{r.bar}}; border-radius: 999px; background: {{r.barBg}}"></span></span>
+                      <span style="width: 112px; text-align: right; font-weight: 700; white-space: nowrap">{{ r.turnover }}</span>
+                    </span>
+                  </td>
+                  <td style="padding: 10px 16px; text-align: right">{{ r.avg }}</td>
+                  <td style="padding: 10px 16px; text-align: right">{{ r.perHour }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+            <tfoot>
+              <tr style="border-top: 2px solid #343A46; font-weight: 800">
+                <th scope="row" style="text-align: left; padding: 12px 16px">Ukupno</th>
+                <td style="padding: 12px 16px; text-align: right">{{ tot.shifts }}</td>
+                <td style="padding: 12px 16px; text-align: right; white-space: nowrap">{{ tot.time }}</td>
+                <td style="padding: 12px 16px; text-align: right">{{ tot.receipts }}</td>
+                <td style="padding: 12px 16px; text-align: right">{{ tot.turnover }}</td>
+                <td style="padding: 12px 16px; text-align: right">{{ tot.avg }}</td>
+                <td style="padding: 12px 16px; text-align: right">{{ tot.perHour }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ one.show }}" hint-placeholder-val="{{ false }}">
+        <section aria-labelledby="sh-h" style="padding: 16px 20px; border: 1px solid #E3E6EB; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+          <h2 id="sh-h" style="margin: 0; font-size: 15px; font-weight: 700">Smene · {{ one.name }}</h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+            <thead>
+              <tr style="color: #5B6372; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em">
+                <th scope="col" style="text-align: left; padding: 6px 8px 6px 0; font-weight: 600">Dan</th>
+                <th scope="col" style="text-align: left; padding: 6px 8px; font-weight: 600">Kasa</th>
+                <th scope="col" style="text-align: left; padding: 6px 8px; font-weight: 600">Prijava – odjava</th>
+                <th scope="col" style="text-align: right; padding: 6px 8px; font-weight: 600">Trajanje</th>
+                <th scope="col" style="text-align: right; padding: 6px 8px; font-weight: 600">Računa</th>
+                <th scope="col" style="text-align: right; padding: 6px 8px; font-weight: 600">Promet</th>
+                <th scope="col" style="text-align: left; padding: 6px 0 6px 8px; font-weight: 600">Kraj</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ one.shifts }}" as="h" hint-placeholder-count="4">
+                <tr style="border-top: 1px solid #EEF0F3">
+                  <td style="padding: 8px 8px 8px 0">{{ h.day }}</td>
+                  <td style="padding: 8px">{{ h.till }}</td>
+                  <td style="padding: 8px; white-space: nowrap">{{ h.span }}</td>
+                  <td style="padding: 8px; text-align: right; white-space: nowrap">{{ h.dur }}</td>
+                  <td style="padding: 8px; text-align: right">{{ h.receipts }}</td>
+                  <td style="padding: 8px; text-align: right; white-space: nowrap">{{ h.turnover }}</td>
+                  <td style="padding: 8px 0 8px 8px; font-weight: 600; color: {{h.fg}}">{{ h.end }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <sc-if value="{{ one.more }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #5B6372">{{ one.moreText }}</p></sc-if>
+        </section>
+      </sc-if>
+
+      <p style="margin: 0; font-size: 13px; color: #5B6372; line-height: 1.5">Radno vreme je zbir vremena od prijave do odjave (ili preuzimanja kase). Promet i računi se računaju po ID-u kasira koji je upisan na svakom računu.</p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#2F5BEA","#0F766E","#B45309","#7C3AED"]},"size":{"editor":"enum","options":["xl","md","sm"],"default":"md"},"$preview":{"width":1366,"height":768}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const z = { h: { xl: '1080px', md: '768px', sm: '768px' }[this.props.size ?? 'md'] };
+    const people = [['1', 'Marija Petrović', true], ['2', 'Jovan Nikolić', true], ['3', 'Ana Jovanović', true], ['4', 'Milan Stojanović', true], ['5', 'Ivana Đorđević', false], ['6', 'Nikola Marković', true]];
+    // Demo data per period: cashier id -> [minutes, shifts, receipts, turnover]; '0' = receipts issued while login was off.
+    const P = {
+      today: { label: 'Danas', text: 'Danas, 03.12.2026. (do 10:09)', days: ['03.12.'], d: { 2: [127, 1, 39, 38792.70], 4: [194, 1, 63, 60263.72] } },
+      yesterday: { label: 'Juče', text: 'Juče, 02.12.2026.', days: ['02.12.'], d: { 1: [485, 1, 131, 126300], 2: [841, 2, 152, 141260], 3: [434, 1, 96, 88410], 4: [420, 1, 118, 109870] } },
+      week: { label: 'Ova nedelja', text: 'Ova nedelja, 30.11. – 03.12.2026.', days: ['30.11.', '01.12.', '02.12.', '03.12.'], d: { 1: [1890, 4, 512, 498220], 2: [1484, 5, 310, 298412.70], 3: [1310, 3, 344, 321900], 4: [1720, 4, 471, 454103.72] } },
+      month: { label: 'Prošli mesec', text: 'Novembar 2026. (01.11. – 30.11.)', days: ['03.11.', '07.11.', '10.11.', '14.11.', '18.11.', '21.11.', '25.11.', '28.11.'], d: { 1: [9320, 20, 2510, 2401300], 2: [8840, 21, 2380, 2255940], 3: [7210, 17, 1890, 1770510], 4: [9010, 20, 2440, 2360050], 5: [2380, 6, 610, 566200], 0: [0, 0, 214, 198300] }, off: '07.11. 18:40 – 08.11. 07:30' },
+      range: { label: 'Od – do', text: '', days: ['16.11.', '19.11.', '23.11.', '26.11.', '30.11.'], d: { 1: [4580, 10, 1240, 1188400], 2: [4410, 11, 1170, 1104300], 3: [3600, 9, 930, 872100], 4: [4490, 10, 1210, 1169800] } }
+    };
+    const key = s.period || 'today';
+    const per = P[key];
+    const from = s.from || '2026-11-16', to = s.to || '2026-11-30';
+    const dmy = (iso) => iso.split('-').reverse().join('.') + '.';
+    const sel = s.sel || people.map((p) => p[0]);
+    const allOn = sel.length === people.length;
+    const money = (n) => n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const int = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const hm = (m) => (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + String(m % 60).padStart(m >= 60 ? 2 : 1, '0') + ' min';
+    const zero = [0, 0, 0, 0];
+    const chosen = people.filter((p) => sel.includes(p[0])).map((p) => ({ id: p[0], name: p[1] + (p[2] ? '' : ' (neaktivna)'), v: per.d[p[0]] || zero }));
+    const noCashier = per.d[0] && allOn ? [{ id: '—', name: 'Bez kasira (prijava isključena)', v: per.d[0], off: true }] : [];
+    const list = chosen.concat(noCashier);
+    const max = Math.max(1, ...list.map((r) => r.v[3]));
+    const sum = list.reduce((a, r) => a.map((x, i) => x + r.v[i]), [0, 0, 0, 0]);
+    const avg = (v) => (v[2] ? money(v[3] / v[2]) : '—');
+    const perHour = (v) => (v[0] ? (v[2] / (v[0] / 60)).toFixed(1).replace('.', ',') : '—');
+    const rows = list.map((r, i) => ({
+      id: r.id, name: r.name,
+      shifts: r.off ? '—' : r.v[1] || '—', time: r.v[0] ? hm(r.v[0]) : '—', receipts: r.v[2] ? int(r.v[2]) : '—',
+      turnover: r.v[3] ? money(r.v[3]) : '—', avg: avg(r.v), perHour: perHour(r.v),
+      bar: Math.round((r.v[3] / max) * 100) + '%', barBg: r.off ? '#D69E2E' : '#0F766E',
+      bg: i % 2 ? '#F1F3F6' : '#FFFFFF', fg: r.v[2] || r.v[0] ? '#14171F' : '#5B6372'
+    }));
+    // Shift detail when a single cashier is chosen. Jovan's week matches his page (PC-Kasir).
+    const jovan = {
+      today: [['03.12.', 'Kasa 1', '08:02 –', 127, 39, 38792.70, 'Prijavljen']],
+      yesterday: [['02.12.', 'Kasa 2', '07:55 – 13:58', 363, 64, 59870, 'Preuzela Ana J.'], ['02.12.', 'Kasa 1', '14:00 – 21:58', 478, 88, 81390, 'Odjava']],
+      week: [['30.11.', 'Kasa 3', '13:10 – 13:42', 32, 9, 7620, 'Preuzeo Milan S.'], ['01.12.', 'Kasa 1', '08:01 – 16:05', 484, 110, 110660, 'Odjava'], ['02.12.', 'Kasa 2', '07:55 – 13:58', 363, 64, 59870, 'Preuzela Ana J.'], ['02.12.', 'Kasa 1', '14:00 – 21:58', 478, 88, 81390, 'Odjava'], ['03.12.', 'Kasa 1', '08:02 –', 127, 39, 38792.70, 'Prijavljen']]
+    };
+    const single = chosen.length === 1 ? chosen[0] : null;
+    const clock = (m) => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const gen = (v) => Array.from({ length: Math.min(v[1], 8) }, (_, i) => {
+      const dur = Math.round(v[0] / v[1]);
+      const start = i % 2 ? 14 * 60 : 7 * 60 + 55;
+      return [per.days[i % per.days.length], 'Kasa ' + ((i % 3) + 1), clock(start) + ' – ' + clock(start + dur), dur, Math.round(v[2] / v[1]), Math.round(v[3] / v[1]), 'Odjava'];
+    });
+    const shiftData = single ? (single.id === '2' && jovan[key]) || gen(single.v) : [];
+    const endFg = (e) => (e === 'Prijavljen' ? '#14532D' : e === 'Odjava' ? '#343A46' : '#0F766E');
+    const pill = (on) => ({ bd: on ? '#0F766E' : '#AEB4BE', bg: on ? '#0F766E' : '#FFFFFF', fg: on ? '#FFFFFF' : '#14171F', pressed: on ? 'true' : 'false' });
+    const setSel = (next) => this.setState({ sel: next, msg: '' });
+    return {
+      accent: this.props.accent ?? '#0F766E', z,
+      periods: Object.keys(P).map((k) => ({ label: P[k].label, ...pill(k === key), pick: () => this.setState({ period: k, msg: '' }) })),
+      isRange: key === 'range', from, to,
+      setFrom: (e) => this.setState({ from: e.target.value }),
+      setTo: (e) => this.setState({ to: e.target.value }),
+      all: { pressed: allOn ? 'true' : 'false', mark: allOn ? '✓' : '', box: allOn ? '#0F766E' : '#AEB4BE', boxBg: allOn ? '#0F766E' : '#FFFFFF', pick: () => setSel(allOn ? [] : people.map((p) => p[0])) },
+      dd: {
+        open: !!s.open, expanded: s.open ? 'true' : 'false', bd: s.open ? '#0F766E' : '#AEB4BE',
+        label: allOn ? 'Svi kasiri' : !chosen.length ? 'Izaberi kasira' : chosen.length === 1 ? chosen[0].name : chosen.length + ' kasira: ' + chosen.map((r) => r.name.split(' ')[0]).join(', '),
+        toggle: () => this.setState({ open: !s.open }), close: () => this.setState({ open: false })
+      },
+      chips: people.map((p) => {
+        const on = sel.includes(p[0]);
+        return {
+          label: p[1] + (p[2] ? '' : ' (neaktivna)'), pressed: on ? 'true' : 'false', mark: on ? '✓' : '',
+          bg: on ? '#E6F4F1' : '#FFFFFF',
+          box: on ? '#0F766E' : '#AEB4BE', boxBg: on ? '#0F766E' : '#FFFFFF',
+          toggle: () => setSel(on ? sel.filter((x) => x !== p[0]) : sel.concat(p[0]))
+        };
+      }),
+      periodText: key === 'range' ? 'Od ' + dmy(from) + ' do ' + dmy(to) : per.text,
+      whoText: allOn ? 'svi kasiri' : chosen.length === 1 ? chosen[0].name : chosen.length + ' kasira',
+      offNote: { show: !!per.off, text: per.off || '' },
+      none: !chosen.length, some: !!chosen.length,
+      cards: [
+        { label: 'Promet', value: money(sum[3]) + ' RSD' },
+        { label: 'Računa', value: int(sum[2]) },
+        { label: 'Radno vreme', value: sum[0] ? hm(sum[0]) : '—' },
+        { label: 'Prosečan račun', value: avg(sum) }
+      ],
+      rows,
+      tot: { shifts: sum[1] || '—', time: sum[0] ? hm(sum[0]) : '—', receipts: int(sum[2]), turnover: money(sum[3]), avg: avg(sum), perHour: perHour(chosen.reduce((a, r) => a.map((x, i) => x + r.v[i]), [0, 0, 0, 0])) },
+      one: {
+        show: !!single, name: single ? single.name : '',
+        shifts: shiftData.map((h) => ({ day: h[0], till: h[1], span: h[2], dur: hm(h[3]), receipts: h[4], turnover: money(h[5]), end: h[6], fg: endFg(h[6]) })),
+        more: !!single && single.v[1] > shiftData.length,
+        moreText: single ? '… i još ' + (single.v[1] - shiftData.length) + ' smena u izvozu (CSV).' : ''
+      },
+      msg: s.msg || '',
+      exportCsv: () => this.setState({ msg: 'Izvezeno: rad-kasira.csv' }),
+      print: () => this.setState({ msg: 'Poslato na štampu' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 0,
+  "transactionType": 0,
+  "invoiceNumber": "123/1.0",
+  "referentDocumentNumber": "Y9ANWU3Y-Y9ANWU3Y-40",
+  "referentDocumentDT": "2026-12-20T15:30:01.000+01:00",
+  "payment": [
+    { "amount": 300.00, "paymentType": 1 }
+  ],
+  "items": [
+    {
+      "name": "Sto",
+      "quantity": 1,
+      "unitPrice": 1000.00,
+      "labels": ["Ђ"],
+      "totalAmount": 1000.00
+    }
+  ]
+}

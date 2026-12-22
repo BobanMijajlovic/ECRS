@@ -1,0 +1,23 @@
+Questions in this chapter require you to upload invoice samples issued by your POS product for the specific invoice and transaction types requested by your Tax Authority.
+ℹ️ Note:  This chapter is not part of every questionnaire. Whether it appears, and which invoice types it asks for, depends on the requirements of the jurisdiction you are applying for.
+
+The following invoice types are covered in this chapter, and all related questions are mandatory:
+	1	Normal Sale B2B (Tax Invoice)
+	2	Normal Sale in slip format
+	3	Normal Refund in slip format
+	4	Normal Sale B2B (Debit Note)
+	5	Normal Refund B2B (Credit Note)
+⚠️ Warning:  Each invoice type must be prepared as defined in the Technical Guidelines for the Accreditation of EFD Solutions published by your Tax Authority.
+
+⚠️ Warning:  The uploaded invoice samples should include at least two payment types and two tax labels in the journal so that split payment functionality and other supported options can be tested during the review.
+
+Uploading the samples
+This chapter uses the same upload control as the POS Samples chapter in the Technical Part of your application.
+	•	Samples are uploaded as images in the .jpg, .jpeg, .gif, or .png formats.
+	•	You can upload more than one image for each invoice type.
+	•	Each sample is submitted together with its SDC invoice number (in format xxxxxxxx-xxxxxxxx-123).
+	•	Provided samples must have a QR code the reviewer can scan.
+ℹ️ Note:  Accreditation is performed individually for each sample provided.
+
+After you save your answers, you can review or replace the uploaded images.
+ℹ️ Note:  For a step-by-step walkthrough of reviewing and replacing images, and for the validation messages you may receive for an invoice number, see POS Samples.

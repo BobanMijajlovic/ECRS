@@ -1,0 +1,9 @@
+Invoice counter is actually the invoice number according to the invoice and transaction type. It shows the following information:
+	•	the number of invoices of a particular invoice and transaction type issued with that combination of secure element UIDs
+	•	the total number of invoices issued that combination of secure element UIDs.
+For example, invoice counter 65/73 NS means that:
+	•	this invoice is a Normal Sale (NS) invoice
+	•	a total of 65 Normal Sale invoices were issued with that secure element
+	•	a total of 73 invoices of all types of invoices were issued with that secure element.
+￼
+ 

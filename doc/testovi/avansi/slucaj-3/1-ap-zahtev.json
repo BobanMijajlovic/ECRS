@@ -1,0 +1,25 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 4,
+  "transactionType": 0,
+  "invoiceNumber": "123/1.0",
+  "payment": [
+    { "amount": 700.00, "paymentType": 1 }
+  ],
+  "items": [
+    {
+      "name": "10: Аванс (Ђ)",
+      "quantity": 1,
+      "unitPrice": 420.00,
+      "labels": ["Ђ"],
+      "totalAmount": 420.00
+    },
+    {
+      "name": "11: Аванс (Е)",
+      "quantity": 1,
+      "unitPrice": 280.00,
+      "labels": ["Е"],
+      "totalAmount": 280.00
+    }
+  ]
+}

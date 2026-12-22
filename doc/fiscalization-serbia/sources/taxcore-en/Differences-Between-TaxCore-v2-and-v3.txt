@@ -1,0 +1,83 @@
+This article describes the main differences between TaxCore v2 and TaxCore v3. Its goal is to help the vendors/developers of EFD components adapt their solutions that currently operate on the v2 system or create new ones, specifically for v3.
+Specific jurisdiction requirements are described in the Technical Guideline document, published and updated by each jurisdiction independently.
+
+Updates affecting both Invoicing Systems (POS) and E-SDCs
+	•	New invoice types - Advance Sale and Advance Refund  
+	•	E-SDC should support new culture parameters (en-US) for localization of the invoice journal returned to the POS - affects the date format in the invoice journal  
+	•	Two endpoints added:
+	◦	api/v3/tax-rates - returns information about defined tax rates for the environment
+	◦	api/v3/encryption-certificate - returns the public key of the TaxCore.API that can be used for encryption  
+	•	POS to SDC protocol updates
+	◦	api/Status/GetTaxAuthorityParams replaced with api/v3/environment-parameters
+	▪	returns information about the configuration of the environment
+	▪	can be used with both E-SDC and V-SDC
+	◦	api/Sign/SignInvoice replaced with api/v3/invoices
+	▪	new optional invoice field in the request - Reference Time (referentDocumentDT)
+	▪	multiple payment types on one invoice
+	▪	additional HTTP headers
+	▪	updated response model from SDC
+	◦	api/Status/GetStatus replaced with api/v3/status
+	◦	api/Status/VerifyPin replaced with api/v3/pin
+	◦	api/Status/Attention replaced with api/v3/attention
+	◦	api/Sign/GetSignedInvoice replaced with api/v3/invoices/{requestId}
+	◦	updated model for Error message format
+
+Updates specific to Invoicing Systems (POS)
+	•	New functional requirements such as Transaction report (daily report) and support for Invoice cancelation - specific content and requirements are more closely described in each jurisdiction's Technical Guideline document  
+	•	POS to V-SDC client authentication
+	◦	Updated authentication to V-SDC service - secure element PAC is submitted in the HTTP request header
+
+Updates specific to E-SDC
+	•	New testing app - SE SignInvoice
+	◦	Used for testing sending APDU commands to smart card secure elements
+	◦	Available via the Developer Portal  
+	•	E-SDC to TaxCore.API protocol updates
+	◦	api/SDC/RequestAuthenticationToken replaced with api/v3/sdc/token
+	◦	api/SDC/GetInitializationCommands replaced with api/v3/sdc/commands
+	◦	api/SDC/NotifyOnlineStatus replaced with api/v3/sdc/status
+	▪	the request must contain the string “true”
+	◦	api/SDC/NotifyCommandProcessed replaced with api/v3/sdc/commands/{commandId}
+	▪	the request must contain the string “true”
+	◦	api/SDC/SubmitAuditData replaced with api/v3/sdc/audit
+	▪	values for sdcDateTime and all other fields must match the values submitted to the Secure Element for digital signing and the values in the verification URL
+	▪	extended the list of invoice statuses returned as part of the response from TaxCore.API
+	▪	if status 4 (Invoice is verified) is received from TaxCore.API, that audit package should immediately be deleted from the E-SDC's local storage. Otherwise, the audit package must not be deleted.
+	▪	the E-SDC should try to resubmit an audit package to TaxCore.API. only if it receives status 1 (Invoice cannot be stored) from the TaxCore.API. Otherwise, the audit package should not be resubmitted.
+	◦	api/SDC/StartProofOfAudit replaced with api/v3/sdc/audit
+	▪	updated model for request – added “sum” and “limit”  
+	•	E-SDC to Secure Element protocol updates
+	◦	a cyclic redundancy check (CRC) can optionally be used to eliminate accidental communication errors
+	◦	updated General commands
+	▪	added new commands: Forward Secure Element Directive, Get Last Signed Invoice and Get PIN tries left from SE Applet
+	◦	updated Fiscalization commands
+	▪	PIN is sent in ASCII hex format for the PIN Verify command
+	◦	updated Audit commands
+	◦	updated Secure Element Specific APDU Error Codes
+	▪	added new error codes  
+	•	File-based Communication (offline)
+	◦	updated instructions for storing files on the removable memory unit
+	▪	E-SDC stores audit packages on a removable unit
+	◦	￼ 
+	▪	E-SDC receives commands from a removable unit
+	◦	￼ 
+	▪	E-SDC stores command execution results on a removable unit
+	◦	￼ 
+
+	•	Data structure updates
+	◦	Audit
+	▪	updated Format of Audit Package – added field invoiceNumber (SDC invoice number)
+	▪	added documentation pages for Format of Audit Data and Format of Audit Proof Request
+	◦	Commands (TaxCore.API to E-SDC)
+	▪	Set tax rates – updated content (added historical tax rate groups) and format
+	▪	added documentation for the Set TaxCore Configuration command and Forward Secure Element Directive command  
+	•	Standard E-SDC operation updates
+	◦	updated instructions for Create Verification Url
+	◦	updated min QR code size in Create QR code
+	◦	updated Create a textual representation of an invoice
+	▪	added - invoice journal must be in the audit package
+	◦	added documentation pages for:
+	▪	extracting Taxpayer Identification Number (TIN) from Digital Certificate
+	▪	extracting secure element UID from Digital Certificate
+	▪	extracting taxpayer information from a digital certificate
+	▪	E-SDC execution of commands from VMS
+	▪	syncing Date and Time on E-SDC

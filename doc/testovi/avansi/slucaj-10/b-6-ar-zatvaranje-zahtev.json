@@ -1,0 +1,29 @@
+{
+  "cashier": "Marko",
+  "invoiceType": 4,
+  "transactionType": 1,
+  "invoiceNumber": "123/1.0",
+  "buyerId": "20:012345678",
+  "referentDocumentNumber": "Y9ANWU3Y-Y9ANWU3Y-45",
+  "referentDocumentDT": "2026-12-12T09:30:05.000+01:00",
+  "payment": [
+    { "amount": 500.00, "paymentType": 2 },
+    { "amount": 200.00, "paymentType": 4 }
+  ],
+  "items": [
+    {
+      "name": "10: Аванс (Ђ)",
+      "quantity": 1,
+      "unitPrice": 420.00,
+      "labels": ["Ђ"],
+      "totalAmount": 420.00
+    },
+    {
+      "name": "11: Аванс (Е)",
+      "quantity": 1,
+      "unitPrice": 280.00,
+      "labels": ["Е"],
+      "totalAmount": 280.00
+    }
+  ]
+}
