@@ -1,6 +1,6 @@
 # feat(customers): client model and rules in the core
 
-- Status: approved by the user, 2026-12-12; 2026-12-22: `customers` gains `email` (optional, checked format) and `send_receipts_by_email` (false by default, only with an e-mail), ADR-0021 "Client form by type"; changes approved 2026-12-13; not yet on GitHub (no repository yet)
+- Status: approved by the user, 2026-12-12; 2026-12-22: `customers` gains `email` (optional, checked format) and `receipt_delivery` (`paper` by default, `electronic`, `both`; the last two only with an e-mail), ADR-0021 "Client form by type"; changes approved 2026-12-13; not yet on GitHub (no repository yet)
 - Area: Klijenti
 - Depends on: none
 

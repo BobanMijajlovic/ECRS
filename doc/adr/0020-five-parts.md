@@ -1,7 +1,9 @@
 # ADR-0020: Five parts: L-PFR, L-PFR Monitor, ESIR core, UI, ESIR Plus
 
-- Status: Proposed. Amended 2026-12-21 (the ESIR is sold alone too, decision 31; activation
-  with a key, ADR-0018), 2026-12-22 (price change for every cashier, A5)
+- Status: Accepted 2026-12-24. Amended 2026-12-21 (the ESIR is sold alone too, decision 31; activation
+  with a key, ADR-0018), 2026-12-22 (price change for every cashier, A5;
+  the printer is checked before signing, and a receipt that can't be printed isn't issued),
+  2026-12-23 (after paper-out the same print may be continued)
 - Date: 2026-11-30
 - Refines: ADR-0015 (ESIR and L-PFR as separate products), ADR-0019 (ESIR Plus)
 - Partly supersedes: ADR-0002 (how the UI reaches the core), ADR-0003 (UIs as separate apps)
@@ -624,9 +626,9 @@ offers general capabilities, not features:
     - **One printer found:** the ESIR core takes it, and the UI asks for a test print.
     - **More than one:** the UI shows the list, and the manager chooses one per role
       (`receipt`, `kitchen`, …) with `devices.printer.set { role, key }`.
-    - **None:** the UI explains how to connect one and searches again. The ESIR works, and
-      receipts stay in the journal with `PRINTER_MISSING` in the problems list until a
-      printer is set.
+    - **None:** the UI explains how to connect one and searches again. The ESIR starts, with
+      `PRINTER_MISSING` in the problems list, but a receipt that must be printed isn't
+      issued until a printer is set ("Check before signing" below).
     - Every choice ends with the test page (`devices.printer.test`, ADR-0008) and a status
       check, and the manager picks the paper width on it.
     - The ESIR core saves the choice, so it is made once, not on every start.
@@ -638,15 +640,50 @@ offers general capabilities, not features:
        - The UI gets the list like every other error (`problems.changed`) and shows it.
          What the UI offers with it ("Search again", "Choose another printer") is the UI's
          choice, and can change in any UI release.
-    4. The ESIR keeps working: receipts are issued and stay in the journal, and they can be
-       printed once the printer is back (below).
+    4. The ESIR keeps working, but a receipt that must be printed isn't issued until the
+       printer is ready ("Check before signing" below).
   - **It keeps checking while it runs:**
-    - before each receipt is printed
+    - before each receipt that must be printed is sent to the PFR ("Check before signing")
     - every minute while a printer has a problem, and the problem clears by itself when the
       printer is back (`problems.changed` again)
     - a printer that fails in the middle of a receipt: the job is `failed` with the reason,
       and the receipt is never printed again as the original.
-  - **When a receipt didn't print (no paper, jam, printer removed, power cut):**
+  - **Check before signing** (user, 2026-12-22): when the receipt must be printed, the ESIR
+    core asks the receipt printer for its status before it sends anything to the PFR.
+    - **Not ready** (`PRINTER_MISSING`, `PRINTER_NOT_FOUND`, `PRINTER_NOT_READY`): the
+      request is refused with that code. Nothing is signed and the cart stays. The UI shows
+      the error, the cashier fixes the printer and tries again.
+    - There is no "continue without printing".
+    - A receipt that is only electronic (by e-mail, ADR-0021, or the `electronic` mode) skips
+      the check.
+    - A printer with no status (`none`) is checked only for its connection.
+    - **Why:** a signed receipt can't be taken back, so a known printer problem is fixed
+      first. The check can't catch a printer that fails later, during printing; that is the
+      next point.
+  - **When a signed receipt didn't print (no paper, jam, printer turned off or removed, power
+    cut):** the sale is never entered again. What the UI offers depends on the fault (user,
+    2026-12-23):
+
+    | Fault | Offered at once |
+    |---|---|
+    | No paper | `NASTAVI ŠTAMPU` and `ŠTAMPAJ KOPIJU` |
+    | Printer turned off, disconnected, power cut (its buffer is lost) | `ŠTAMPAJ KOPIJU` |
+
+    - **NASTAVI ŠTAMPU** lets the printer finish the same job from its own buffer on the new
+      roll. The ESIR core never sends lines, or the whole original, again: that would repeat
+      lines or make a second original (Pravilnik 31/21 čl. 13 st. 3: one example). Some
+      printers (Epson TM-T20) continue by themselves as soon as paper is loaded, before
+      anyone taps.
+    - Some printers lose lines at paper end. The cashier looks at the paper, and if lines are
+      missing takes ŠTAMPAJ KOPIJU, at once or later in Dokumenti (ADR-0033).
+    - **ŠTAMPAJ KOPIJU** first checks the printer, as in "Check before signing": not ready,
+      the error stays and no copy is issued. Then the core cancels the old job and clears the
+      printer's buffer, so the rest of the original isn't printed before the copy.
+    - No rule found forbids or allows continuing a print
+      (`answers/paper-out-during-print.md`, PURS question 48).
+    - To test on real printers, cheap ones too: how many lines are lost at paper end, and
+      whether clearing the buffer works, also through the Windows spooler and CUPS.
+    - A predračun is not a receipt: ŠTAMPAJ PONOVO prints the same РП again (ADR-0032).
     - TaxCore's page *Issuing Copy Invoice in Case of Power Outage or Printer Spooler
       Failure* says giving the customer a copy is obligatory. It asks for a reprint option,
       manual or automatic, and says the copy must be processed by the E-SDC or V-SDC.
@@ -661,7 +698,8 @@ offers general capabilities, not features:
     - **Until then, the customer gets it electronically,** as the same page suggests: the QR
       code on the customer display (the verification URL with the exact receipt), e-mail, or
       a messaging app.
-    - The journal marks the receipt `not printed` until its copy is printed.
+    - The journal marks the receipt `not printed` until the continued print finishes or its
+      copy is printed.
   - **Printer errors in the problems list** (the same format as every error, ADR-0015):
 
     | Code | When | Details | Clears |
@@ -673,14 +711,12 @@ offers general capabilities, not features:
     | `PRINTER_PAPER_LOW` | The paper-near-end sensor reports little paper left | `role`, `key` | by itself, when new paper is in |
     | `PRINTER_NO_STATUS` (info) | The printer can't report no paper, a jam or an open cover | `role`, `key` | when another printer is chosen |
 
-    - Every printer error is a `warning`, never `blocking`. **A missing printer never stops
-      the ESIR:** the receipt is still issued through the PFR, kept in the journal, and
-      available as an electronic receipt (e-mail, SMS, a link, the QR code on the screen).
-      It is printed once a printer works again.
-    - **Only a print request is refused.** When the cashier asks for a paper receipt
-      (`receipt.print`, or "Print" on a receipt in the journal) and no printer works, that
-      request answers `PRINTER_MISSING`, `PRINTER_NOT_FOUND` or `PRINTER_NOT_READY`, and
-      nothing is queued. The sale, the receipt and the electronic receipt are never blocked.
+    - Every printer error is a `warning` in the list, because the rest of the ESIR keeps
+      working: the cart, the journal and receipts that are only electronic.
+    - **What needs paper is refused** while the receipt printer doesn't work: issuing a
+      receipt that must be printed ("Check before signing") and a print request
+      (`receipt.print`, or "Print" on a receipt in the journal). The answer is
+      `PRINTER_MISSING`, `PRINTER_NOT_FOUND` or `PRINTER_NOT_READY`, and nothing is queued.
   - **More printing rules:**
     - **A cash refund prints a refund copy for the buyer's signature** (guide §9.6:
       *"Копија Рефундације се издаје одмах после Промета Рефундације и остаје касиру као
@@ -820,7 +856,7 @@ offers general capabilities, not features:
       PFR.
     - The problems list carries `PRINTER_NO_STATUS` (info), and the Devices screen says:
       "This printer can't report paper problems. Check the paper before each shift."
-    - These printers aren't blocked. We publish a list of recommended printers that report
+    - These printers aren't blocked for missing status. We publish a list of recommended printers that report
       status.
   - **A4 printers:**
     - The ESIR core creates the A4 page itself, so the content is always the core's.

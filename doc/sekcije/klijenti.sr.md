@@ -311,7 +311,7 @@ na kanvas i u ovaj tekst.
 | Provera PIB-a preko interneta i popunjavanje naziva (pogrešan PIB šalje račun drugoj firmi kroz SEF) | PLANNING 12 |
 | Ekran za banke na webu, prvi spisak (NBS), banka upisana na kasi | PLANNING 31 |
 | Uvoz klijenata | nije odlučeno |
-| Podaci za kontakt: adresa, telefon | otvoreno: audit A.7 (ne u v1). **E-mail je u v1** (2026-12-22): klijent dobija polje „E-mail" i prekidač „Šalji račune mejlom"; račun sa takvim klijentom kasa šalje mejlom i ne štampa (ADR-0021) |
+| Podaci za kontakt: adresa, telefon | otvoreno: audit A.7 (ne u v1). **E-mail je u v1** (2026-12-22): klijent dobija polje „E-mail" i izbor „Račun kupcu": „Samo štampan" (podrazumevano), „Samo elektronski", „Elektronski i štampan", poslednja dva samo uz ispravan e-mail (ADR-0021) |
 | Stalno opciono polje po klijentu (ambasada `31:` sa `20:`/`21:`, refakcija `11:`) | PLANNING 23, 26 |
 | Korporativna kartica klijenta vrste `12` ili `14`: koji ID kupca; kartice za kupce bez PIB-a | otvoreno: `answers/buyer-data-klijenti.md`, `answers/korporacijske-kartice.md`; još nema pitanja za PURS |
 | ID kupca na povraćaju na karticu ili račun | PURS-QUESTIONS 21 |

@@ -1,6 +1,6 @@
 # ADR-0012: Money as decimals, taxes only from the PFR
 
-- Status: Accepted. Amended 2026-12-02 (price changes and line discounts, how a discount is printed), 2026-12-12 (quantity decimals no longer depend on the unit), 2026-12-22 (who may change a price; no discount note below the end line)
+- Status: Accepted. Amended 2026-12-02 (price changes and line discounts, how a discount is printed), 2026-12-12 (quantity decimals no longer depend on the unit), 2026-12-22 (who may change a price; no discount note below the end line), 2026-12-26 (discount lines are printed again; discount on the whole receipt)
 - Date: 2026-11-29
 
 ## Context
@@ -53,17 +53,47 @@ rounding to 2 decimals, half-up.
   type and value. It sends:
   - `unitPrice`: the changed or list price minus the discount, rounded half-up to 2 decimals
   - `totalAmount`: `unitPrice × quantity`, rounded half-up to 2 decimals
-- A discount on the whole receipt is spread over its lines before sending, because the PFR
-  has no receipt discount.
+- A discount on the whole receipt is applied to each line before sending, because the PFR
+  has no receipt discount (amendment 2026-12-26).
 - **Printing:**
   - The fiscal part shows only the discounted price. TaxCore (Create Invoice) says
     `unitPrice` and `totalAmount` must not include the value of the discount. So there is no
     discount line, no negative amount and no discount text in the item name inside the
     fiscal part, which the ESIR must not change anyway (§9 П2).
-  - ~~The discount is printed **below `КРАЈ ФИСКАЛНОГ РАЧУНА`** … one line per discounted item
-    (`Popust 10% na Hleb beli: −16,00 RSD`) and then the total discount.~~ **Dropped 2026-12-22**
-    (user, audit decision A2, PLANNING 40: nothing beyond the rules is printed): the receipt
-    shows only the discounted price; the discount stays on the receipt record and on the screen.
+  - The discount is printed **below `КРАЈ ФИСКАЛНОГ РАЧУНА`**, only on a receipt that has a
+    discount: one line per discounted item (`Popust 10% na Hleb beli: −16,00 RSD`) and then
+    `Ukupan popust`. Dropped 2026-12-22 (audit decision A2), **restored 2026-12-26** (user,
+    audit 2026-12-24 D-22): we declare the line discount (§10 П4), and the manual test asks
+    that the discount is visible on the receipt. Neither the place nor the text is prescribed
+    (`answers/line-discount-and-zero-price.md`).
   - A changed price with no discount gets no note: the receipt shows only the new price.
 - The list price, the changed price and the discount stay on the receipt record, so reports
   and ESIR Plus can see them (ADR-0020 `receipt.issued`).
+
+## Amendment 2026-12-26: discount on the whole receipt
+
+- **Percentage only.** An amount in RSD on the whole receipt comes later (PLANNING 54).
+- **No limit except the line itself** (user, 2026-12-26): a discount can't be more than the
+  line, so the receipt percentage goes up to 100%, as the line discount does. At 100% every
+  line is 0.00, which is allowed.
+- **Applied per line, after the line discount:** 15% on the line and 10% on the receipt give
+  price × 0.85 × 0.90. For each line the core takes the unit price after the line discount
+  (already rounded), lowers it by the receipt percentage and rounds half-up to 2 decimals.
+  That is the line's `unitPrice`; `totalAmount` stays `unitPrice × quantity`.
+- **The discount is a difference of totals, never a sum of discounts** (user, 2026-12-26).
+  The core computes each line, adds the lines into the new total and subtracts it from the
+  earlier total:
+  - receipt discount = total after the line discounts − final total
+  - `Ukupan popust` = total at the prices before any discount − final total
+  - an item's discount = its line total before the discount − its line total after it
+  Nothing is spread, so there is no remainder to place and no price with more than 2
+  decimals. The amount may differ by a few para from the percentage of the sum.
+- **Printing:** below `КРАЈ ФИСКАЛНОГ РАЧУНА`, after the lines of the item discounts, one line
+  `Popust 10% na ceo račun` with its amount, then `Ukupan popust` (item and receipt discounts
+  together).
+- Nothing in the rules requires, forbids or describes a receipt discount
+  (`answers/receipt-discount.md`).
+- Goods whose price a law fixes (tobacco, Zakon o duvanu čl. 67) are not blocked from a
+  discount, and **the till shows no warning for any discount** (user, 2026-12-26): not for
+  such goods and not at 100%. The user manual describes it (central-adr, "Other laws";
+  PLANNING 53).

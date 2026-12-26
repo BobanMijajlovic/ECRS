@@ -1,6 +1,6 @@
 # ADR-0023: Cashiers: PIN login on the sale screen, to know who sold what
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-03
 - Updated: 2026-12-10: cashier levels (Menadžer, Kasir), the cashier report only on the web,
   the Kasiri and Kasir screens on the till, login off means no cashiers at all, the default Menadžer (PIN 1111), a forgotten PIN reset on the web

@@ -1,0 +1,26 @@
+URL: https://www.paragraf.rs/propisi/zakon-o-elektronskim-otpremnicama.html
+Fetched: 2026-12-24T20:29Z
+Note: unofficial consolidated copy (Sl. glasnik RS 94/2024, 109/2025, 80/2026), read through a summarising fetch tool.
+Short quotes are from the page, the rest is paraphrase. Official PDF (not read):
+https://www.eotpremnica.efaktura.gov.rs/tekst/6751/zakon-o-izmenama-i-dopunama-zakona-o-elektronskim-otpremnicama-31082026.php
+
+Čl. 2 tač. 4: "subjekt privatnog sektora je obveznik poreza na dodatu vrednost, osim subjekta javnog sektora i prevoznika,"
+"kao i lice koje nije obveznik poreza na dodatu vrednost" "koje učestvuje u otpremi, kretanju ili prijemu dobara koji su akcizni proizvodi"
+Čl. 2 tač. 10: elektronska prijemnica = document of qualitative and quantitative acceptance of goods, sent on the basis of a received otpremnica.
+
+Čl. 3 st. 1: private and public sector subjects must send an e-otpremnica for every movement of goods they may dispose of.
+Čl. 3 st. 2 (exempt): tač. 2 "kretanje dobara po osnovu prometa na malo u skladu sa zakonom kojim se uređuje fiskalizacija;"
+Also exempt: network supply; 5a goods returned at once with the same vehicle; 5v small quantity bought in retail that is representation under VAT rules;
+5g value vouchers, excise stamps, legal tender, newspapers, magazines and similar; 6 neither party is a subject of the law.
+
+Čl. 7 st. 1: send "najkasnije pre početka kretanja dobara."
+Čl. 7 st. 5: recipient confirms physical receipt "na dan preuzimanja dobara ili najkasnije tri radna dana nakon otpočinjanja prijema dobara."
+Čl. 7 st. 6: without confirmation it expires "istekom 30 dana od dana otpočinjanja kretanja dobara."
+Čl. 8 st. 1: accept or reject, wholly or partly, "u roku od osam dana od dana kada je izvršena potvrda fizičkog prijema"
+Čl. 8 st. 3: private recipient silent -> "smatra odbijenom u celosti."  (public sector: accepted in full, st. 2)
+Čl. 8 st. 4: partial acceptance; sender may agree within 30 days, else the prijemnica counts as rejected in full.
+
+Čl. 16: from 1 January 2026: public sector sends/receives; private sector sends and receives for excise products and sends to public sector.
+From 1 October 2027: private sector must receive (st. 7) and send between private subjects (st. 8).
+109/2025 čl. 6: paper-form e-otpremnica provisions apply from 1 April 2026.
+80/2026: data errors not counted through 1 January 2027; in force 8 September 2026.

@@ -37,7 +37,7 @@ Official web pages it used are saved as text in `../sources/web/`.
 | L-PFR vs V-PFR: who chooses, mandatory?, order, card vs pfx | pfr-mode-lpfr-vs-vpfr.md | 2026-12-16T17:58Z |
 | Advance: lower quantity on final receipt after advance? АП article list binding? | advance-items-partial-delivery-edit.md | 2026-12-15T22:20Z |
 | Approval before sale, duration, what to submit (ESIR/L-PFR) | approval-before-sale.md | 2026-12-16T09:18Z |
-| Fiscal receipt and reports by e-mail | receipt-by-email.md | 2026-12-22T13:15Z |
+| Fiscal receipt and reports by e-mail (incl. later sending from journal vs copy, other vendors) | receipt-by-email.md | 2026-12-24T21:35Z |
 | Test card to production on the same installation | test-to-production-same-install.md | 2026-12-16T09:18Z |
 | V-PFR items (pfx+PAC), storage of cert/PAC, initial setup, switching, L-PFR first time | vpfr-items-storage-setup.md | 2026-12-16T18:45Z |
 | V-PFR PAC (ПАК) vs .pfx password: format, issuing, delivery | vpfr-pac-and-pfx-password.md | 2026-12-16T19:24Z |
@@ -57,3 +57,16 @@ Official web pages it used are saved as text in `../sources/web/`.
 | Verification URL: content, length, rebuild, retention, expiry, check without URL (suf.purs.gov.rs/verify) | verification-url-retention.md | 2026-12-22T10:04Z |
 | L-PFR approval item by item: questionnaire 7.4.3, documents, SDC Analyzer and manual tests, registration as approved element | lpfr-approval-requirements.md | 2026-12-22T20:40Z |
 | Pravilnik on data delivery 31/21, 99/21 (deadlines, errors) and on internal memory | pravilnik-dostavljanje-podataka.md | 2026-12-22T20:40Z |
+| Optional §7.4.2 items and what is checked, market ESIR features, rules outside the questionnaire | esir-optional-items-and-market-features.md | 2026-12-22T21:05Z |
+| Paper out while printing a signed receipt: resume vs reprint vs copy, one piece of paper, ESC/POS paper end | paper-out-during-print.md | 2026-12-23T07:13Z |
+| Signed receipt didn't print: reprint original vs copy (law, guide forbidden functions, TaxCore power-outage page, manual tests) | reprint-after-print-failure.md | 2026-12-23T21:21Z |
+| ИБ and MRC product codes: when assigned, per version, sample requirements, signed config file instead of code | ib-mrc-codes-when-assigned.md | 2026-12-23T21:45Z |
+| Optional buyer field: purpose, codes, receipt types, print (buyerCostCenterId) | optional-buyer-field.md | 2026-12-24T09:21Z |
+| ESIR Napredni: complete numbered requirement list, items earlier answers missed, source conflicts, reference matrix | esir-napredni-complete-requirements.md | 2026-12-24T20:31Z |
+| eOtpremnica/ePrijemnica (who, dates, deadlines, till vs goods receipt); no state "electronic kalkulacija" | eotpremnica-and-kalkulacija.md | 2026-12-24T20:29Z |
+| eOtpremnica API: key per company, endpoints, webhook, statuses, UBL lines (no prices), sending, retention | eotpremnica-api.md | 2026-12-24T21:15Z |
+| Line discount: where printed, 0.00 line/receipt, 100% discount vs 00:, declaring the function | line-discount-and-zero-price.md | 2026-12-24T21:50Z |
+| Promet bez naknade: when it must be recorded (VAT law limits, gifts, own consumption), refund of a 00: receipt | free-supply-when-and-refund.md | 2026-12-25T21:44Z |
+| Tax rate change: notice to user (none required), ESIR duties, how future rates arrive | tax-rate-change-notification.md | 2026-12-26T09:55Z |
+| Wrong device clock (L-PFR / ESIR): limit, error code, time source, what guide and tests ask | device-clock-wrong.md | 2026-12-26T10:33Z |
+| Discount on the whole receipt: allowed, negative line, spreading, tobacco, with item discounts, RSD amount, other ESIRs | receipt-discount.md | 2026-12-26T12:34Z |

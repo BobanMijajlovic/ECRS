@@ -1,6 +1,6 @@
 # ADR-0010: Distribution outside Google Play
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-11-29
 
 ## Context

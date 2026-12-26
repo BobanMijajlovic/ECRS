@@ -1,6 +1,6 @@
 # ADR-0030: Money goes back the way it came
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-05
 - Builds on: ADR-0021 (payment types, change only in cash), ADR-0025 (refunds), ADR-0029
   (advances)

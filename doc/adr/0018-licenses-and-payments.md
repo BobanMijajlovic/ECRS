@@ -1,6 +1,6 @@
 # ADR-0018: Licenses and payments (L-PFR and ESIR)
 
-- Status: Proposed. Amended 2026-12-20 (the licence lives on our server and is renewed
+- Status: Accepted 2026-12-24. Amended 2026-12-20 (the licence lives on our server and is renewed
   every day for 14 days; a key per device, issued by the service partner and typed once;
   bound to the PIB only; no device key, no TPM requirement, no activation by file; ESIR +
   L-PFR as one licence; the ESIR is sold alone too). Amended 2026-12-21 (trial licence

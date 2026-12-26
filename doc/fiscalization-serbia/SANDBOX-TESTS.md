@@ -70,6 +70,7 @@ keep it if the law still has to say.
 | 18 | **Scale labels as `gtin`:** an item with an EAN-13 starting with 20–29 sent as `gtin`. Accepted or refused? | Not sent as `gtin` (ADR-0036) | | | | |
 | 33 | **The `unit` field:** does `/api/v3/additional-fields` on the sandbox list it? If yes, is an item with `unit` accepted, and is it printed? | The unit only in the name after `/` (ADR-0013) | | | | |
 | 34 | **Labels per taxpayer:** with the test card of a company outside VAT, is a receipt with Ђ refused, and with which code? Is a label the taxpayer may not use refused at all? | ADR-0034, ADR-0035 | | | | |
+| 52 | **Item and receipt at 0.00:** (1) a ПП with one item at `unitPrice` 0.00 next to paid items; (2) a ПП where every item is 0.00, payment Gotovina 0.00. On the L-PFR and the V-PFR. Accepted or refused, with which code, and how the journal prints the 0.00 lines | Allowed: a discount goes up to 100% (ADR-0012, amendment 2026-12-26) | | | | |
 
 ## Buyer's optional field (`buyerCostCenterId`)
 

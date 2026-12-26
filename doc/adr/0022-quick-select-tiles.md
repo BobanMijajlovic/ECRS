@@ -1,7 +1,7 @@
 # ADR-0022: Quick-select tiles: groups, tiles and tile templates
 
-- Status: Proposed
-- Date: 2026-12-03
+- Status: Accepted 2026-12-24
+- Date: 2026-12-03. Amended 2026-12-23 (edited on the till, a tab of Artikli; the web later)
 - Builds on: ADR-0003 (separate UIs), ADR-0021 (sale and payment screen)
 
 ## Context
@@ -14,9 +14,8 @@
 - Cashiers find a tile by its place, colour and picture faster than by reading the name.
 - The screen runs on the layouts of ADR-0031: Srednji (15,6″ 1366×768, 10,1″ 1280×800) and
   Mali (15″ 1024×768), so the number of tiles in a row is different on each.
-- The design is on the "ECRS Sale Screen Concepts" canvas: artboard `PC-BrziIzbor`
-  (the editor) and the sale screens `Main` (Srednji), `S9-Prodaja` (Mali);
-  `S16-Prodaja` (Veliki) is set aside.
+- The design is on the "ECRS · Mali 1024×768 (15″)" canvas: board **Artikli · Brzi izbor**
+  (`S9-BrziIzbor`, the editor, page Artikli) and the sale screen `S9-Prodaja` (page Prodaja).
 
 ## Decision
 
@@ -66,8 +65,11 @@
 - **Number entry still works on tiles:** a number typed on the keypad before tapping a tile
   is the quantity (ADR-0021, keypad rules unchanged). A tile shows the quantity already on
   the receipt in a badge.
-- **Where it lives:** the groups and tiles are shop settings, kept in the back office and
-  synced to every till (ADR-0006). The till only reads them; it does not edit them. Prices,
+- **Where it is edited** (user's decision, 2026-12-23): on the till, in the **Brzi izbor**
+  tab of the Artikli screen (ADR-0034), not on a separate screen. Editing in the web app comes
+  later.
+- **Where it lives:** the groups and tiles are shop settings, kept by the ESIR core and synced
+  (ADR-0006). Prices,
   names and VAT labels come from the catalog, never from the tile, so a tile never shows a
   price different from the one on the receipt.
 - **Images** are stored once per shop and sent to the tills with the sync, not loaded from

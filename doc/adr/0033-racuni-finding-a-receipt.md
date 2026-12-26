@@ -1,6 +1,6 @@
 # ADR-0033: Računi: a screen for finding a receipt
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-10. Amended 2026-12-14: `K1-…` advance numbers are gone (ADR-0029); read them
   as the first АП's PFR number. Amended 2026-12-15 (user): a receipt shows its predračun
   (row note, `Veze`, search). Amended 2026-12-15 (user): the screen and its menu item are
@@ -122,6 +122,9 @@ field and a period. Nothing on it adds up money.
   | АП, АР | KOPIJA; the green link opens the advance in Avansi (user, 2026-12-15) |
   | РП | by state (ADR-0032): → RAČUN, → AVANS, ŠTAMPAJ PONOVO, OTKAŽI; a cancelled one only ŠTAMPAJ РР |
 
+  A refund with a cash part, ПР or АР, has `ŠTAMPAJ ZA POTPIS` in place of KOPIJA: the КР
+  with the buyer's signature line (guide §9.6, ADR-0025; АР added by user, 2026-12-23).
+
   (2026-12-14, user) → RAČUN / → AVANS open Prodaja with `Vrsta računa` = Račun po
   predračunu / Avans po predračunu (ADR-0032).
 
@@ -134,6 +137,22 @@ field and a period. Nothing on it adds up money.
     While the PFR signs and the printer prints, the same wait dialog as everywhere a receipt
     is printed is shown, with its own text (`Izdaje se kopija КП…`, then `Štampa se…`).
     The panel then says `Kopija КП <number> odštampana` and the copy appears under `Veze`.
+  - **Also from Prodaja** (user, 2026-12-23): `Vrsta računa` has a group **Kopija**
+    below Povraćaj, with three actions: **Kopija računa** (ПП), **Kopija avansa** (АП) and
+    **Kopija refundacije** (ПР and АР, issued as КР). Each opens the **Nađi račun** picker (ADR-0025) with only its own receipts of
+    this till, newest first; a receipt refunded in full can be picked too. The pick opens
+    this same dialog. There is no copy of a predračun (Pravilnik čl. 2: a copy is of a ПП or
+    АП); it has ŠTAMPAJ PONOVO (ADR-0032). After it, or after OTKAŽI, the cashier is back on Prodaja: the cart and the
+    chosen kind don't change. Kopija računa and Kopija refundacije exist in the Basic and the Advanced class (КП and
+    КР are required in both, guide §7.2.3), Kopija avansa only where advances exist. All three are off on Naplata and in training. KOPIJA in
+    Dokumenti stays.
+  - **The receipt is shown as a receipt** (user, 2026-12-23): in the three copy actions on
+    Prodaja, the chosen document is shown the way it was printed, on a white paper strip
+    (`receipt.render`, ADR-0020; the UI never builds it itself), before ŠTAMPAJ KOPIJU. No
+    `Stavke`, `Plaćeno`, `Avans` or `Već vraćeno` blocks: earlier refunds don't matter for a
+    copy. A long receipt scrolls inside the paper; the title and the buttons stay in place.
+    The preview is the original, since the copy exists only after the PFR signs it. The
+    refund picker keeps its own preview, where `Vraćeno` matters.
   - Why: every copy is a new PFR document; a mis-tap should not cost one. There is no limit
     on the number of copies (none in the rules); each one is confirmed.
   - The original's stored journal is never reprinted as a copy.

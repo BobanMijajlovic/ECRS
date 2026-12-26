@@ -1,6 +1,6 @@
 # feat(ui-klijenti): client form (Novi klijent, Izmena klijenta)
 
-- Status: approved by the user, 2026-12-12; changes approved 2026-12-13; 2026-12-22: `E-mail` field and `Šalji račune mejlom` switch on every type (ADR-0021), boards by the ecrs-screens agent; not yet on GitHub (no repository yet)
+- Status: approved by the user, 2026-12-12; changes approved 2026-12-13; 2026-12-22: `E-mail` field and the choice `Račun kupcu` (`Samo štampan`, `Samo elektronski`, `Elektronski i štampan`) on every type (ADR-0021), boards by the ecrs-screens agent; not yet on GitHub (no repository yet)
 - Area: Klijenti
 - Depends on: 1
 

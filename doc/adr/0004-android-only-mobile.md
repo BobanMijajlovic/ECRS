@@ -1,6 +1,6 @@
 # ADR-0004: Android first on mobile, iOS possible later
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-11-29
 
 ## Context

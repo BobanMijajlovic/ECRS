@@ -3,7 +3,8 @@
 - Questions: May ESIR deliver the fiscal receipt by e-mail (form, buyer consent)? May reports be sent by e-mail?
 - Questions: May a shop/fuel station issue ONLY an electronic receipt (no paper) when the buyer chose digital receipt (loyalty profile, e-mail)?
 - Questions: Which channels (e-mail, SMS, Viber, WhatsApp, link/QR), which content, consent, storing contacts? Is a digital-only receipt allowed in a shop (re-check 2026-12-22)?
-- Checked: 2026-12-22T13:15Z (first version 2026-12-16)
+- Questions: may the stored original be e-mailed later from the journal (first time or again), or must it be a КП/КР? Is a resend a second "примерак"? May a copy go only electronically? What do the manual tests require? How do other ESIRs send (own SMTP or vendor server, resend)?
+- Checked: 2026-12-24T21:35Z (first version 2026-12-16)
 
 ## Rules
 - Receipt may be issued in electronic form; then it shows a verification hyperlink instead of QR — Zakon čl. 5 st. 2 tač. 15 (zakon:54); Pravilnik 31/21 (pravilnik:168-170)
@@ -25,10 +26,24 @@
 - No document found allows skipping print at a physical point of sale because the buyer chose it; loyalty profile / app choice is not a legal basis.
 - Change proposed (Siva knjiga/NALED, art. 13: e-only in retail), reported 2025-06-12 and 2026-07-10; adoption not confirmed. PURS tehnicki-vodic page has nothing on it.
 
+## Later sending from the journal (checked 2026-12-24)
+- Čl. 13 st. 2 lets the receipt "из става 1." be delivered electronically with the buyer's consent; it names no moment - neither allows nor bans later sending (sources/web/pravilnik-31-21-preciscen-49-22-cl13.txt)
+- "Фискални рачун се купцу ... издаје у једном примерку" (čl. 13 st. 5). No document says whether a resend of the same file/link is a second example. No rule says every later hand-over must be a Копија.
+- Copy = copy of a Promet or Advance receipt, issued at the same time or "издаје, односно преузима накнадно, за потребе обвезника ... или купца" - Pravilnik čl. 2 st. 5. It is not a fiscal receipt (čl. 2 st. 4), so čl. 13 (paper, consent, one example) is about the receipt, not the copy; no rule requires a copy to be printed or bans e-only copy (inference). КР: buyer signs a printed copy after a cash refund (copy-receipt-kp.md).
+- No copy of a predračun exists (čl. 2 st. 5; proforma-rp.md).
+- PURS manual test "Електронска достава фискалних рачуна": where printing and handing over is not an option (online sales etc.), "ЕСИР мора да подржава електронску доставу за све врсте фискалних рачуна које подржава"; steps "Издајте рачун. Пошаљите рачун на важећи комуникациони канал" (all channels if several). Only send-after-issue is tested; later resend is not mentioned (sources/web/purs-help-esir-manual-testing.txt:395-412)
+
 ## Practice of other systems (not a rule)
+- Teron: after fiscalization the arrow next to Print offers "Pošalji na e-mail"; in Transakcije "Kopija na e-mail" issues a NEW copy and sends it; report "Računi na e-mail" logs address and status. Sender/SMTP not stated - https://doc.teron.rs/maloprodaja.html
+- NetRačuni: a receipt can be e-mailed from the system only once; reply-to address is user-set - https://netracuni.com/register-help
+- SmartPos, IntelliPos: the user enters own SMTP server settings (from search excerpts, PDFs not read directly) - https://v2.smart-pos.rs/pdf/SmartPos_Napredni-Korisnicka_dokumentacija.pdf , https://www.intellipos.rs/docs/IntelliPos%20-%20Korisnicka%20dokumentacija.pdf
+- Calculus: e-mail from receipt details, address typed twice; original/copy and sender not stated - https://esir.calculus-portal.rs/esf.html
+- Sparkom web-shop product e-mails the PDF automatically; sender not stated - https://sparkom.net/softver-koji-automatizuje-vasu-internet-prodaju
+- Galeb, SellPos: nothing found.
 - Not verified: NIS/MOL/OMV/Lidl/Maxi e-only claims not found in any source; the Ministry opinion explicitly covers loyalty-programme buyers (biznis.rs link above).
 
 ## Open
+- Later e-mailing of the stored original (first time or resend) without a new copy: not settled; not yet in PURS-QUESTIONS (related 17, 40).
 - Consolidated text read only up to 49/22 (mirror, not PIS itself); amendments after 2022 not found, not excluded. Law 80/26 text itself not read, only KPMG summary and the draft 2591-26.
 - Whether a "digital receipt" mode for loyalty/registered customers can be reconciled: only as an addition to paper. Candidate PURS question (not in PURS-QUESTIONS yet).
 - Does e-mail in addition to the paper receipt in ordinary shop retail satisfy "u štampanoj formi"? Documents: paper is mandatory for shops, e-mail is additional. Not an open PURS question yet.

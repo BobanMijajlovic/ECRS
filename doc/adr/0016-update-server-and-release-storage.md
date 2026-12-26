@@ -1,6 +1,6 @@
 # ADR-0016: Our own update service for the L-PFR
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-11-29
 
 ## Context

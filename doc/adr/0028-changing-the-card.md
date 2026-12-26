@@ -1,6 +1,6 @@
 # ADR-0028: Changing the card (security element)
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-05
 - Builds on: ADR-0006 (sync to our backend), ADR-0011 (PFRs, the journal), ADR-0015 (L-PFR,
   `fiscal.db`, audit packages), ADR-0018 (license), ADR-0020 (screens), ADR-0026 (PIN)

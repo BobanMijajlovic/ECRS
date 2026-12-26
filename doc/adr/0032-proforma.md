@@ -1,6 +1,6 @@
 # ADR-0032: Proforma (Predračun): issuing, the Predračuni list, turning it into a receipt or an advance
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-09. Amended 2026-12-10 (Otkaži issues an РР), 2026-12-14 (no own number: a
   predračun is named by its РП's PFR number; `<counter>` and `K1-…` below mean that number;
   poziv na broj is built from the РП's PFR counter, user 2026-12-14), 2026-12-15 (the `Vrsta
@@ -79,9 +79,14 @@ binding for approval of the ESIR.
   issued (Račun azure, Avans green, Predračun yellow), with the action's own icon and a chevron.
   The list has two columns: `Novi dokument` (Račun, the default; Avans; Predračun) and `Iz
   postojećeg` (Doplata avansa, Račun po avansu, Račun po predračunu, Avans po predračunu), and
-  the red `Povraćaj` group (Refundacija računa, Poništavanje računa, then a small `Avans`
-  sub-heading, Refundacija avansa, Poništavanje avansa; user, 2026-12-15; ADR-0025, ADR-0029).
-  The dropdown is 10 px wider to the left so each Iz postojećeg label fits on one line. An
+  the red `Povraćaj` group (Refundacija računa, Poništavanje računa,
+  Refundacija avansa, Poništavanje avansa; user, 2026-12-15, without the small `Avans`
+  sub-heading since 2026-12-23; ADR-0025, ADR-0029), and below it
+  the `Kopija` group (Kopija računa, Kopija avansa, Kopija refundacije; user, 2026-12-23; ADR-0033).
+  What is off on Naplata is greyed out, and the group's title carries one small chip `mod
+  prodaje` (user, 2026-12-23: the text `Samo na prodaji` under each was unclear).
+  The dropdown is 10 px wider to the left so each Iz postojećeg label fits on one line, and
+  10 px wider to the right so the subtitles fit on one line too (user, 2026-12-23). An
   `Iz postojećeg` action opens a picker of open chains or open predračuni (one search field, as
   in Računi), then loads Prodaja as the existing entry points do, which stay. Those four are off
   on Naplata. After any issued document and after

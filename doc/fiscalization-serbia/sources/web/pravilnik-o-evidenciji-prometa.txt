@@ -1,0 +1,10 @@
+URL: https://www.paragraf.rs/propisi/pravilnik_o_evidenciji_prometa.html
+Fetched: 2026-12-24T20:29Z
+Note: unofficial copy (Sl. glasnik RS 99/2015, 44/2018 - dr. zakon), read through a summarising fetch tool. Currency not confirmed against the official gazette.
+
+Čl. 2: evidencija prometa (KEP) is kept by traders in retail, certain wholesale, commission and agricultural purchase.
+Čl. 10: the book is kept by hand or electronically; electronic data must be printed on request of control authorities.
+Čl. 15 tač. 1 (KEP column 4): debit recorded "na osnovu kalkulacije cene koja je osnov za evidentiranje nabavljene robe."
+The calculation is made from the purchase documents: purchase price, margin, VAT, retail price per unit.
+Čl. 17: "Ako se evidencija vodi u elektronskom obliku zaključivanje se vrši štampanjem početne strane i krajnjeg salda."
+Čl. 18: "Knjiga evidencije koja se vodi elektronski na kraju poslovne godine štiti se na način da nije moguća izmena listova."

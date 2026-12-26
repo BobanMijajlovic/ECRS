@@ -318,7 +318,7 @@ the ADR, the canvas and this text together.
 | Checking the PIB online and filling the name (a wrong PIB sends the receipt to another company through SEF) | PLANNING 12 |
 | The banks screen on the web, the first list (NBS), a bank typed on the till | PLANNING 31 |
 | Import of clients | not decided |
-| Contact data: address, phone | open: audit A.7 (not in v1). **E-mail is in v1** (2026-12-22): the client gets an `E-mail` field and a switch `Šalji račune mejlom`; a receipt with such a client is mailed by the till and not printed (ADR-0021) |
+| Contact data: address, phone | open: audit A.7 (not in v1). **E-mail is in v1** (2026-12-22): the client gets an `E-mail` field and a choice `Račun kupcu`: `Samo štampan` (default), `Samo elektronski`, `Elektronski i štampan`, the last two only with a valid e-mail (ADR-0021) |
 | A fixed optional field per client (an embassy `31:` with `20:`/`21:`, a refakcija `11:`) | PLANNING 23, 26 |
 | A corporate card of a `12` or `14` client: which buyer ID; cards for buyers without a PIB | open: `answers/buyer-data-klijenti.md`, `answers/korporacijske-kartice.md`; no PURS question yet |
 | Buyer ID on a refund to a card or account | PURS-QUESTIONS 21 |

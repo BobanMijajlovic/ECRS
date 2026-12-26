@@ -20,7 +20,7 @@ Open items left for later planning: [../PLANNING.md](../PLANNING.md).
 | [0009](0009-backend-loco-postgres.md) | Backend in Rust Loco with PostgreSQL | Accepted |
 | [0010](0010-distribution-outside-google-play.md) | Distribution outside Google Play | Proposed |
 | [0011](0011-pfr-integration.md) | PFR integration: the L-PFR and the V-PFR, both supported | Accepted, amended 2026-11-30, 2026-12-06, 2026-12-16, 2026-12-17 |
-| [0012](0012-money-and-tax.md) | Money as decimals, taxes only from the PFR | Accepted, amended 2026-12-02 |
+| [0012](0012-money-and-tax.md) | Money as decimals, taxes only from the PFR | Accepted, amended 2026-12-26 |
 | [0013](0013-catalog-multiple-barcodes.md) | Catalog items can have many barcodes (one since 2026-12-11) | Accepted, amended 2026-12-04, 2026-12-11 |
 | [0014](0014-monorepo-and-workflow.md) | Monorepo, trunk-based development, GitHub Issues | Accepted |
 | [0015](0015-esir-and-lpfr-as-separate-products.md) | ESIR and L-PFR as separate products, connected only through the PFR protocol | Proposed, amended 2026-12-17 |

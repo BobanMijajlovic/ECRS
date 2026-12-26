@@ -1,6 +1,6 @@
 # ADR-0019: ESIR Plus: one part for every extra function
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-11-30
 - Related: ADR-0002 (shared Rust core), ADR-0006 (sync), ADR-0018 (licenses), ADR-0020 (five
   parts)

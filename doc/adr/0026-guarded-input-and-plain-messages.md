@@ -1,6 +1,6 @@
 # ADR-0026: Guarded input, plain messages, keypad on the right
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-04
 - Builds on: ADR-0003 (numbers only through our keypad), ADR-0013 (search and barcodes),
   ADR-0015 (L-PFR, PIN), ADR-0024 (reports), ADR-0025 (refunds)

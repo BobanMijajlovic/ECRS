@@ -1,6 +1,6 @@
 # ADR-0029: Advances (Avans): the chain, issuing, closing and partial delivery
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-05. Amended 2026-12-14 (no own advance number), 2026-12-15 (the buyer's
   optional field on the chain, user), 2026-12-21 (audit K-04, K-08, K-11: no `Аванс бр.` line,
   no switch offer, no native dropdown)

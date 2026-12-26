@@ -1,6 +1,6 @@
 # ADR-0003: Separate UIs: Tauri + React on desktop, Kotlin + Compose Multiplatform on mobile
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-11-29
 
 ## Context

@@ -1,12 +1,16 @@
 # ADR-0021: Payment screen: amount on the keypad, then the payment method
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-02
 - Changed: 2026-12-15 (user): the Kupac form gets the buyer's optional field
   (`buyerCostCenterId`), see "Opciono polje kupca" under Buyer; audit N-03, PLANNING 26a.
-  2026-12-22 (user): every client gets `E-mail` and the switch `Šalji račune mejlom`, see
+  2026-12-22 (user): every client gets `E-mail` and the choice `Račun kupcu` (paper, electronic, both), see
   "Client form by type"; audit decision A3. 2026-12-22 (user): the `Elektronski račun` row
-  and dialog on Naplata, see "Electronic receipt" under Issuing the receipt
+  and dialog on Naplata, see "Electronic receipt" under Issuing the receipt.
+  2026-12-24 (user): electronic delivery for every document kind, see "Amendment 2026-12-24".
+  2026-12-24 (user): the Kupac form picks the document kind in one row, like the optional
+  field, and the optional field stays on every document kind, see "Amendment 2026-12-24: the
+  Kupac form"; audit D-16
 - Builds on: ADR-0003 (numbers only through our keypad), ADR-0012 (money as decimals)
 
 ## Context
@@ -83,8 +87,7 @@
   - one row per payment type: method icon, name, amount, and a red **X** to remove it.
     A second payment of the same type is added to its row (ADR-0027)
   - row `Uplaćeno:` (shortened from `Ukupno uplaćeno:`, user, 2026-12-22) with the sum at the right; the switch
-    `Elektronski račun` at its far left, and while it is on, the switch `Štampaj i papir` beside
-    it (user, 2026-12-22, replacing the PAPIR / E-MAIL / OBA buttons of the same day)
+    `Elektronski račun` at its far left (user, 2026-12-22)
   - last row **Preostalo** (red) while something is owed, then **Kusur** (green) once the
     receipt is paid in full, with the **ŠTAMPAJ RAČUN** button in that row, where it was.
     2026-12-22 (user): the word stands in small type above the amount, and `RSD` is dropped
@@ -97,21 +100,27 @@
   (Preostalo / Kusur). It is always visible but disabled (grey) until the receipt is paid in
   full, then enabled (dark green). On an advance, **ŠTAMPAJ AVANS** is enabled as soon as one payment is
   entered, also for less than the amount entered (ADR-0029; user's decision, 2026-12-08).
-  - **Two switches, not three buttons** (user, 2026-12-22, later the same day; replaces the
-    PAPIR / E-MAIL / OBA buttons, which stood for a few hours). The switch `Elektronski račun`
-    at the far left of the `Uplaćeno:` row is the only choice the cashier always sees. While it
-    is on, a second switch **`Štampaj i papir`** stands beside it, and the buyer's e-mail under
-    them. Its default comes from a new setting in **Podešavanja → Račun: `Uz elektronski račun
-    štampaj i papir`** (a switch, ADR-0031; off by default, which keeps "electronic means
-    electronic only" below; the user flips the setting if the shop wants paper as a rule). The
-    cashier may flip `Štampaj i papir` for one receipt. The issuing button follows the two
-    switches: off → `ŠTAMPAJ RAČUN`; on, paper off → `POŠALJI RAČUN`; on, paper on →
-    `ŠTAMPAJ I POŠALJI`. Turning `Elektronski račun` on without an address opens the dialog
-    `Elektronski račun` below; ODUSTANI turns it back off. Offline, `Elektronski račun` is off
-    and disabled, `Štampaj i papir` is hidden and the line under them reads `Nema interneta`, so
-    no buyer leaves without a receipt. Why two switches and not three buttons: the paper
-    question only exists once the receipt is electronic, and a shop answers it once, in the
-    setting, not on every receipt.
+  - **One switch, the choice of paper in the dialog** (user, 2026-12-22; replaces two versions
+    of the same day, the PAPIR / E-MAIL / OBA buttons and the two switches side by side, and
+    wins over the next point where they differ). The `Uplaćeno:` row has only the switch
+    `Elektronski račun` with the e-mail under it. A tap anywhere on it, on or off, always opens
+    the dialog **Elektronski račun**: `E-mail`, the row `Podrazumevana adresa`, under it the
+    switch **`Štampaj i papir`**, then the footer lower, with more space above it. The
+    sentence on top is 18 px, `Račun se šalje na e-mail i`, and ends in 20 px extra bold with a
+    green `štampa se` or a red `ne štampa se`, following the paper switch (user, 2026-12-22; the
+    red is the user's exception to ADR-0031 "Four colours"). `POTVRDI`
+    turns the electronic receipt on with that address and that choice; `ODUSTANI` leaves this
+    receipt on paper only (switch off). `Štampaj i papir` starts from the setting in
+    **Podešavanja → Račun, `Pošalji elektronski i štampaj`** (a switch, off by default, which
+    keeps "electronic means electronic only" below); the dialog changes it for one receipt. For
+    a saved client the choice on the client (`Račun kupcu`, "Client form by type") decides, not
+    the setting: `Samo elektronski` and `Elektronski i štampan` turn the switch on by itself,
+    the second with paper; `Samo štampan` leaves it off. The buyer bar shows which one it is
+    with the chip `Samo elektronski` or `Elektronski i štampan` and the e-mail, so the cashier
+    sees before issuing what will happen; the dialog opens with the same values and changes them
+    for one receipt only. The setting is the start only for buyers without an electronic choice. The issuing button: off `ŠTAMPAJ RAČUN`, on `POŠALJI RAČUN`, on with paper
+    `POŠALJI I ŠTAMPAJ`. Offline the switch is off and disabled with `Nema interneta`, and the
+    receipt is printed.
   - **Electronic receipt** (2026-12-22, audit A3). **Electronic means electronic only:** the
     till mails the receipt and prints nothing (user, 2026-12-22), unless `Štampaj i papir` is on. The user decided this knowing
     the risk: Pravilnik 31/21 čl. 13 asks for a printed receipt in a shop and allows the
@@ -120,11 +129,11 @@
     issuing button, and the choice is **`Elektronski račun`** with a switch (ADR-0031
     "On/off is a switch") in the payment card, at the far left of the `Uplaćeno:` row; it shows
     as soon as the card shows. With the switch on the button reads **POŠALJI RAČUN** instead of
-    ŠTAMPAJ RAČUN. When the buyer on the receipt is a client with `Šalji račune
-    mejlom` on, the switch is on by itself and the row's second text is only the e-mail,
+    ŠTAMPAJ RAČUN. When the buyer on the receipt is a client with an electronic
+    `Račun kupcu`, the switch is on by itself and the row's second text is only the e-mail,
     `ime@firma.rs` (user, 2026-12-22), so the cashier sees before issuing that this buyer gets an electronic
     receipt and where; turning it off skips the mail for this receipt only. The buyer bar on Naplata
-    shows such a client with a small chip `Digitalni` and the e-mail in full beside it, so the
+    shows such a client with a small chip (see above) and the e-mail in full beside it, so the
     cashier can read it out to the buyer; the dialog opens with that e-mail filled in (user,
     2026-12-22). Otherwise it is
     off; turning it on opens the dialog **Elektronski račun**: field `E-mail` (system
@@ -135,12 +144,12 @@
     common practice, user 2026-12-22), footer `ODUSTANI` / `POTVRDI` (POTVRDI disabled until
     the address is valid). After POTVRDI the row shows that e-mail; a tap on the row's text
     opens the dialog again. When a client without an e-mail is on the receipt, the confirmed
-    address is saved on that client; `Šalji račune mejlom` stays off (one receipt is a request,
-    the switch is standing consent). Issuing signs the receipt, prints
+    address is saved on that client; `Račun kupcu` stays `Samo štampan` (one receipt is a request,
+    the choice on the client is standing consent). Issuing signs the receipt, prints
     nothing and queues the mail (ADR-0006 outbox; PDF of the journal text plus the verification
     link, subject `Fiskalni račun <PFR number>`); the screen after issuing (Račun izdat,
     ADR-0020) shows the QR and says `Elektronski račun poslat na …` or `Poslaće se kad kasa
-    bude na mreži`. Offline: see "Two switches" above. v1 sends by e-mail only; `Mobilni` on the client and SMS / Viber / WhatsApp wait
+    bude na mreži`. Offline: see the point above. v1 sends by e-mail only; `Mobilni` on the client and SMS / Viber / WhatsApp wait
     for PLANNING 51. Boards `S9-Naplata` (row), `S9-Naplata-Elektronski` (dialog).
 - **Obriši račun** asks first, in a dialog with a red border and its title as a red chip on
   it, and a warning sign with one item per line: `Sve se briše:`, `Stavke: N`, `Iznos: … RSD`
@@ -157,7 +166,8 @@
   title as a green chip on the top border, like the Avans card. The form has the document type,
   then the number (the document entry rule of ADR-0025, user's decision, 2026-12-06).
   - **Types: the whole codebook** of the guide v1.17, 9.8 (19 codes, listed in ADR-0025; user's
-    decision, 2026-12-08), each shown with its code. Six are buttons, 4 in a row: `10` PIB,
+    decision, 2026-12-08), each shown with its code. **The six buttons and OSTALO described
+    here are replaced by one row, see "Amendment 2026-12-24: the Kupac form".** Six are buttons, 4 in a row: `10` PIB,
     `14` PIB gazdinstva, `11` JMBG preduzetnika, `20` Lična karta, `23` Pasoš, `30` Strani
     pasoš; the seventh button, **OSTALO**, two cells wide, opens the modal `Vrsta dokumenta`,
     the same one as in Novi klijent: all 19 types (the six main ones too) in four columns on
@@ -327,17 +337,22 @@
     one (`Matični broj` ↔ `Dodatno`) simply clears it (user's decision, 2026-12-12: the
     matični broj is optional, nothing to keep); between types with the same slot it stays.
 
-    **E-mail and `Šalji račune mejlom`** (user's decision, 2026-12-22, audit A3): every type
-    has, after the `Matični broj` / `Dodatno` row, an optional `E-mail` field (native text
-    field, system keyboard, checked while typing: `E-mail nije ispravan (npr. ime@firma.rs).`)
-    and under it a switch `Šalji račune mejlom`, off by default and disabled while the e-mail
-    is empty or wrong (`Upiši e-mail.`); clearing the e-mail turns it off. An address alone
-    sends nothing: only a client with the switch on gets its receipts. When such a client is
-    the buyer on a receipt, the till mails the receipt
-    and prints nothing (user, 2026-12-22, "Electronic receipt" above), with no question; the
-    mail goes through the backend, and a failed send is retried (ADR-0006 outbox). The e-mail is personal data: on the till only,
+    **E-mail and `Račun kupcu`** (user's decisions, 2026-12-22, audit A3; `Račun kupcu` replaces
+    the switch `Šalji račune mejlom` of the same day): every type has, after the `Matični broj`
+    / `Dodatno` row, an optional `E-mail` field (native text field, system keyboard, checked
+    while typing: `E-mail nije ispravan (npr. ime@firma.rs).`) and under it a choice of three,
+    one always picked: **`Samo štampan`** (default), **`Samo elektronski`**, **`Elektronski i
+    štampan`**. It is one joined toggle of three parts
+    across the form's full width, and the e-mail field is longer than the other fields with
+    15 px text, so long addresses fit; neither lines up with the other inputs (user,
+    2026-12-22). The two electronic ones are disabled until the e-mail is valid (`Upiši
+    e-mail.`); when the e-mail is cleared or becomes wrong, the choice goes back to `Samo
+    štampan` by itself. When the client is the buyer, Naplata starts from this choice and shows
+    it ("Electronic receipt" above). The mail goes through the backend, and a failed send is
+    retried (ADR-0006 outbox). The e-mail is personal data: on the till only,
     synced like the rest of the client (ADR-0006), never printed or sent to the PFR. Two
-    columns in `esir.db` `customers`: `email`, `send_receipts_by_email`.
+    columns in `esir.db` `customers`: `email`, `receipt_delivery` (`paper` by default,
+    `electronic`, `both`; the core refuses the last two without an e-mail).
 
   - **A saved client keeps its identity** (user's decisions, 2026-12-12 and 2026-12-13):
     once saved, its **number** (PIB, BPG or the document's number) never changes, with
@@ -445,6 +460,54 @@
   - for cash with change, the amount sent to the PFR is what stays in the till, not what the
     customer handed over (FLOW.md)
 - **Sizes scale per layout** (Srednji, Mali); the layout and the order stay the same.
+
+## Amendment 2026-12-24: every document can be delivered electronically
+
+- **The rule** (user's decision, audit D-19): every document kind the till issues can be sent
+  to the buyer by e-mail, at issuing, the same way as a Račun. A kind added later gets it too;
+  a document without electronic delivery is a gap, not a choice. Why: PURS's manual testing
+  asks for electronic delivery "за све врсте фискалних рачуна које подржава"
+  (`fiscalization-serbia/answers/receipt-by-email.md`).
+- **One procedure.** Avans, Predračun and Refundacija use the row and the dialog of the Račun
+  ("Electronic receipt"), with the document's word: `Elektronski avans` / `Papirni avans`,
+  `Elektronski predračun`, `Elektronska refundacija`, `Elektronska kopija`; the main button
+  `ŠTAMPAJ …` / `POŠALJI …` / `POŠALJI I ŠTAMPAJ`. The default comes from `Račun kupcu` on the
+  client and the setting `Pošalji elektronski i štampaj`, for every kind; the cashier can
+  change it for that one document.
+- **A later delivery is a copy.** A ПП, ПР, АП or АР already issued is not mailed again as the
+  original (the rules don't say whether that is a second copy of the receipt, Pravilnik čl. 13
+  st. 5). The copy modal (ADR-0033 "Kopija asks first") gets the same row: the copy (КП, КР)
+  is printed, mailed or both. A predračun has no copy; ŠTAMPAJ PONOVO gets the same row and
+  sends the stored predračun, no new PFR document (ADR-0032).
+- **Paper that stays:** the КР with the buyer's signature after a cash refund is always
+  printed (guide §9.6, ADR-0025).
+- **How the mail goes:** through our backend, from one address of ours; the user sets up no
+  mail account (ADR-0009, PLANNING 27). Without our server there is no electronic delivery.
+- Training (ОП, ОР) and РР have the same row since 2026-12-25. An РР is mailed only when it is
+  issued (cancelling a predračun); a training ОП has no copy.
+
+## Amendment 2026-12-24: the Kupac form
+
+- **The document kind is one row, not buttons** (user's decision, audit D-16). The six kind
+  buttons and **OSTALO** (2026-12-08) are gone. The form now has four rows, in this order:
+  1. **DOKUMENT KUPCA**, showing `Izaberi ▸` until a kind is picked, then the code and the
+     name. A tap opens the modal `Vrsta dokumenta`, the same one as in Novi klijent: all 19
+     kinds, one tap picks.
+  2. the document number;
+  3. **OPCIONO POLJE**, the same kind of row (unchanged, see "Opciono polje kupca");
+  4. the number of the optional field.
+- **On an advance** the modal `Vrsta dokumenta` also has **BEZ DOKUMENTA**.
+- **The same form everywhere** the buyer is entered: Naplata, the Avans card (ADR-0029),
+  Predračun (ADR-0032), Refundacija (ADR-0025).
+- **The optional field stays on every document kind**: Račun, Avans, Predračun; a Refundacija
+  starts with the original's. The proposal to keep it only on a ПП (audit K-23) is dropped.
+  Why: the PURS help for manual testing ties the field to a ПП, but the guide v1.17 item 17
+  asks for it on every sample receipt with a buyer ID, Предрачун and Аванс included, and the
+  API has no limit by receipt kind (`fiscalization-serbia/answers/optional-buyer-field.md`).
+- **Still open:** the two sources disagree, so PURS question 41 is to cite both (it is not yet
+  in `PURS-QUESTIONS.md`). K-23 stays open until PURS answers.
+- Everything else under "Buyer" stands: the formats, the keypad entry, TRAŽI KLIJENTA, the
+  codes of the optional field.
 
 ## Consequences
 

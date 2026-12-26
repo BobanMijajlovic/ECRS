@@ -1,6 +1,6 @@
 # ADR-0025: Refunds, returns and exchanges (Povraćaj)
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-04
 - Builds on: ADR-0008 (scanning our receipt's QR
   code), ADR-0011 (a refund references the original by its PFR number), ADR-0020 (roles,

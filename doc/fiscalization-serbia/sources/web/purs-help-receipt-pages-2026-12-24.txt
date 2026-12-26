@@ -1,0 +1,418 @@
+
+== URL: https://tap.sandbox.suf.purs.gov.rs/Help/Home/GetContent?hash=598783764&file=Фискални-рачун
+Fetched: 2026-12-24T20:29Z
+<p>Фискални рачун је по дефиницији дигитално потписана потврда да је одређена уплата примљена или рефундирана. Настао је коришћењем <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/598783764/%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D1%81%D0%BA%D0%B8-%D1%84%D0%B8%D1%81%D0%BA%D0%B0%D0%BB%D0%BD%D0%B8-%D1%83%D1%80%D0%B5%D1%92%D0%B0%D1%98%2D%D0%95%D0%A4%D0%A3" target="_blank">ЕФУ</a> система који је порески обвезник одабрао за употребу.</p>
+<p>Сваки фискални рачун је повезан са једним или више од следећих начина плаћања:</p>
+<ul>
+<li>готовина</li>
+<li>платна картица</li>
+<li>чек</li>
+<li>пренос на рачун</li>
+<li>инстант плаћање</li>
+<li>ваучер</li>
+<li>друго безготовинско плаћање</li>
+</ul>
+<hr />
+<h2 id="главни-кораци-код-креирања-рачуна">Главни кораци код креирања рачуна</h2>
+<p>Процес креирања фискалног рачуна састоји се од два главна корака - <strong>Захтева за фискализацију рачуна</strong> и <strong>Одговора на захтев за фискализацију рачуна</strong>.</p>
+<ul>
+<li><strong>Захтев за фискализацију рачуна</strong> се креира и шаље од стране одобреног <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/598783764/%D0%95%D0%A1%D0%98%D0%A0" target="_blank">ЕСИР</a>-а, и садржи уобичајене податке о трансакцији као што су артикли, ознаке пореских стопа, број рачуна, начин плаћања... Захтев за фискализацију шаље ЕСИР пореског обвезника ка В-ПФР или Л-ПФР сервису.</li>
+</ul>
+<div style="border: 1px solid #D3D3D3; padding: 5px; display: block; margin-left: auto; margin-right: auto; width: 70%;">
+<p><img src="/help/images/image-75c393d0-b6a2-4844-b165-dc413444104c.png" class="mw-100" alt="image.png" /></p>
+</div>
+<p>&nbsp;</p>
+<ul>
+<li><p><strong>Одговор на захтев за фискализацију рачуна</strong> је генерисан од стране В-ПФР или Л-ПФР сервиса након провере података и шаље се назад у исти систем за издавање рачуна (ЕСИР). Овај одговор је саставни део било ког фискалног рачуна. Без ових информација, рачун се не може сматрати легалним фискалним рачуном.</p>
+<p>Као део одговора на захтев, ПФР сервис (В-ПФР или Л-ПФР) комуницира са безбедносним
+елементом који примењује дигитални потпис и гарантује аутентичност сваког фискалног
+рачуна.</p>
+</li>
+</ul>
+<div style="border: 1px solid #D3D3D3; padding: 5px; display: block; margin-left: auto; margin-right: auto; width: 70%;">
+<p><img src="/help/images/image-364a1aba-a376-4a6a-9685-12ef599f6907.png" class="mw-100" alt="image.png" /></p>
+</div>
+<p>&nbsp;</p>
+<hr />
+<h2 id="визуелни-приказ-процеса-креирања-фискалног-рачуна">Визуелни приказ процеса креирања фискалног рачуна</h2>
+<div style="border: 1px solid #D3D3D3; padding: 5px; display: block; margin-left: auto; margin-right: auto; width: 70%;">
+<p><img src="/help/images/image-b797dc4e-6e5d-4413-9b71-e10a4c273841.png" class="mw-100" alt="image.png" /></p>
+</div>
+<p>&nbsp;</p>
+<hr />
+<h2 id="мапа-елемената-фискалног-рачуна">Мапа елемената фискалног рачуна</h2>
+<p>Слика испод приказује елементе фискалног рачуна. Такође пружа мапу која појашњава која је ЕФУ компонента одговорна за стварање садржаја сваког елемента фискалног рачуна.</p>
+<div style="border: 1px solid #D3D3D3; padding: 5px; display: block; margin-left: auto; margin-right: auto; width: 40%;">
+<p><img src="/help/images/image-81102498-c610-4750-9976-7ee890a89510.png" class="mw-100" alt="image.png" /></p>
+</div>
+<p>&nbsp;</p>
+<hr />
+<h2 id="појединачни-елементи-рачуна">Појединачни елементи рачуна</h2>
+<ol>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%92%D1%80%D1%81%D1%82%D0%B5-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0-%D0%B8-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B0%D0%BA%D1%86%D0%B8%D1%98%D0%B0" target="_blank">Врсте рачуна и трансакција</a><br />
+Врста рачуна дефинише контекст у ком је тај документ креиран.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%98%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%98%D0%B0-%D0%BA%D0%B0%D1%81%D0%B8%D1%80%D0%B0" target="_blank">Идентификација касира</a><br />
+Идентификација касира је јединствена идентификација касира који је издао одређени фискални рачун. ЕСИР пореског обвезника шаље ову информацију ПФР сервису који фискализује рачун.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%98%D0%94-%D0%BA%D1%83%D0%BF%D1%86%D0%B0" target="_blank">ИД купца</a><br />
+ИД купца јединствено идентификује купца производа/услуга који су наведени на рачуну.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9E%D0%BF%D1%86%D0%B8%D0%BE%D0%BD%D0%BE-%D0%BF%D0%BE%D1%99%D0%B5-%D0%BA%D1%83%D0%BF%D1%86%D0%B0" target="_blank">Опционо поље купца</a><br />
+У <strong>Опционо поље купца</strong>, касир уписује алфанумеричку ознаку документа који ближе одређује намену за коју рачун служи, нпр. рефакција, коришћење једнонаменског ваучера...</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%A0%D0%B5%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%82%D0%BD%D0%B8-%D0%B1%D1%80%D0%BE%D1%98" target="_blank">Референтни број</a><br />
+Референтни број фискалног рачуна је <strong>увек обавезан за трансакције рефундације новца или копирања рачуна</strong>, као и за <strong>рачуне врсте Промет Продаја и Аванс Продаја/Рефундација који се надовезују на претходно издате рачуне врсте Аванс</strong>. Он идентификује који се претходно издати фискални рачун рефундира, копира, или позива као уплаћени аванс.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%A0%D0%B5%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%82%D0%BD%D0%BE-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5" target="_blank">Референтно време</a><br />
+Референтно време је заправо <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9F%D0%A4%D0%A0-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5" target="_blank">ПФР време</a> оригиналног рачуна на који се референцира. Служи да идентификује тачан датум и време настанка фискалног рачуна на који се референцира.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%95%D0%A1%D0%98%D0%A0-%D0%B1%D1%80%D0%BE%D1%98" target="_blank">ЕСИР број</a><br />
+Пример:</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%95%D0%A1%D0%98%D0%A0-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5" target="_blank">ЕСИР време</a><br />
+У свим осталим случајевима се може опционо исказати на рачуну.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9F%D0%A4%D0%A0-%D0%B1%D1%80%D0%BE%D1%98" target="_blank">ПФР број</a><br />
+Сваки рачун има јединствени ПФР број. То је важно због разликовања свих рачуна у бази података и може се користити у сврхе истраживања. ПФР број рачуна идентификује:</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9F%D0%A4%D0%A0-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5" target="_blank">ПФР време</a><br />
+ПФР време чине званични датум и време релевантни за обрачун пореза и извештавање. Приказују тачно време када је ПФР сервис фискализовао одређени рачун.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%91%D1%80%D0%BE%D1%98%D0%B0%D1%87-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0" target="_blank">Бројач рачуна</a><br />
+Бројач рачуна је заправо редни број фискалног рачуна по врсти рачуна и трансакције. Приказује следеће информације:</p>
+</li>
+</ol>
+
+== URL: https://tap.sandbox.suf.purs.gov.rs/Help/Home/GetContent?hash=1537511296&file=Промет-Рефундација-у-случају-повраћаја-новца-купцу
+Fetched: 2026-12-24T20:29Z
+<p>Повраћај новца купцу за већ купљену робу или услугу, обвезник фискализације евидентира издавањем фискалног рачуна <strong>Промет Рефундација (ПР)</strong>, при чему уноси:</p>
+<ul>
+<li>Идентификацију купца (број личне карте или други документ у складу са <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/454320695/%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B8-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0-%D1%83-%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D1%98%D0%B0%D0%BB%D0%BD%D0%B8%D0%BC-%D1%81%D0%BB%D1%83%D1%87%D0%B0%D1%98%D0%B5%D0%B2%D0%B8%D0%BC%D0%B0" target="_blank">шифраником за идентификацијом купца</a>)</li>
+<li>Референцу на Промет Продаје или други референтни рачун</li>
+</ul>
+<p><img src="/help/images/Capture6-98d0ffb7-90b4-451b-83f2-db9d4e77a214.png" class="mw-100" alt="Capture6.png" /></p>
+<p>Уместо Налога за Исправку, обвезник фискализације после рачуна Промет Рефундација ПР издаје рачун Копија Рефундација (КР) на коме се купац који прима назад новац својеручно потписује.</p>
+<p>Копија Рефундације се издаје одмах после Промета Рефундације и остаје касиру као доказ да је повраћај новца извршен купцу:</p>
+<p><img src="/help/images/Capture7-63e45aad-fb2c-4a00-aa19-91f965220a48.png" class="mw-100" alt="Capture7.png" /></p>
+<p>Рачун Копија Рефундација са потписом купца издаје се само у случају када се новац враћа на лицу места и тада је у рачуну Промет Рефундација или Аванс Рефундација наведен начин плаћања
+ГОТОВИНА, док у случају када се новац враћа купцу на картицу или друге безготовинске начине обвезник фискализације не издаје рачун Копија Рефундација</p>
+
+== URL: https://tap.sandbox.suf.purs.gov.rs/Help/Home/GetContent?hash=1537511296&file=Поништавање-рачуна-у-случају-грешке
+Fetched: 2026-12-24T20:29Z
+<p>У случају да се уочи грешка на рачуну <strong>након</strong> издавања рачуна (Аванс-Продаја или Промет-Продаја), обвезник фискализације може рачун да поништи тиме што ће издати рачун (Аванс-Рефундација или Промет-Рефундација), при чему уноси:</p>
+<ul>
+<li>У поље Идентификација купца, <strong>свој ПИБ</strong> (ПИБ обвезника фискализације – продавца)</li>
+<li>Референцу на рачун са грешком (Аванс-Продаја или Промет-Продаја)</li>
+<li>Све артикле, количине, и цене које су садржане на погрешном рачуну (комплетан рачун).</li>
+</ul>
+<div style="border: 1px solid #D3D3D3; padding: 5px; display: block; margin-left: auto; margin-right: auto; width: 60%;">
+<p><img src="/help/images/Capture1-105992af-91d5-4f5d-906d-51230d0417bd.png" class="mw-100" alt="Capture1.png" /></p>
+</div>
+<p>&nbsp;</p>
+<p>Описани случај се односи на купца – физичко лице које није обвезник прихода на самосталне делатности.</p>
+<p>Уколико се ради о купцу који је обвезник пореза на добит правних лица или пореза на приходе од самосталне делатности, обвезник фискализације мора имати доказ да је купца обавестио о томе да му је издао погрешан рачун и да је исти поништио. Обвезник фискализације има право да умањи своју ПДВ обавезу за износ ПДВ-а исказаног на поништеном рачуну под условима прописаним Законом о ПДВ.</p>
+<p>Након поништавања рачуна на описани начин, обвезник фискализације <strong>издаје нови исправан рачун, у овом примеру Промет-Продаја</strong>.</p>
+
+== URL: https://tap.sandbox.suf.purs.gov.rs/Help/Home/GetContent?hash=387096995&file=Референтни-број
+Fetched: 2026-12-24T20:29Z
+<p>Референтни број фискалног рачуна је <strong>увек обавезан за трансакције рефундације новца или копирања рачуна</strong>, као и за <strong>рачуне врсте Промет Продаја и Аванс Продаја/Рефундација који се надовезују на претходно издате рачуне врсте Аванс</strong>. Он идентификује који се претходно издати фискални рачун рефундира, копира, или позива као уплаћени аванс.</p>
+<p>Референтни број је заправо <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9F%D0%A4%D0%A0-%D0%B1%D1%80%D0%BE%D1%98" target="_blank">ПФР број</a> оригиналног рачуна на који се позива.</p>
+<div style="padding: 10px;background-color: orange;">
+<p><span><strong>Напомена:</strong><br>У случају реферисања на рачун издат у претходном систему фискализације, уноси се Референтни број у следећем формату <em>XXXXXXXX</em>-<em>идентификациони_број_фискалног_модула</em>-<em>број_рачуна</em>, нпр: XXXXXXXX-АБ123450-21474.</span></p>
+</div>
+<hr />
+<h2 id="пример">Пример</h2>
+<ul>
+<li>Рачун Промета Рефундација се издаје са Референтним бројем <strong>FB5NX4KX-HJHR9EO0-3</strong></li>
+<li>То значи да је ПФР број рачуна оригиналног рачуна Промет Продаја, који се рефундира, такође био <strong>FB5NX4KX-HJHR9EO0-3</strong>.</li>
+</ul>
+<hr />
+<h2 id="примена-рефенрентног-броја">Примена рефенрентног броја</h2>
+<p>Следећа табела приказује када је примена Референтног броја обавезна, опциона, или недозвољена у зависности од врсте рачуна. Боје у пољима табеле означавају следећа правила:</p>
+<ul>
+<li><span style="color:red;font-weight:bold">Црвена поља</span> - морате да користите Референтни број (неки случајеви обавезне употребе везани за рачуне врсте Аванс су означени и објашњени испод табеле)</li>
+<li><span style="color:gray;font-weight:bold">Сива поља</span> - не смете користити Референтни број</li>
+<li>Бела поља - можете опционо да користите Референтни број</li>
+</ul>
+<table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse; text-align:center;">  
+<!-- Top green row -->  
+<tr style="background-color:#92D050;">  
+<th></th>  
+<th colspan="11">...морате/можете/не смете референцирати на следеће врсте рачуна:</th>  
+</tr>  
+  
+<!-- Orange header row -->  
+<tr>  
+<th style="background-color:#92D050; writing-mode:vertical-rl; transform:rotate(180deg);" rowspan="11">Када издате рачун...</th>  
+<th style="background-color:#FFC000;"></th>  
+<th style="background-color:#FFC000;">Промет Продаја</th>  
+<th style="background-color:#FFC000;">Промет Рефундација</th>  
+<th style="background-color:#FFC000;">Аванс Продаја</th>  
+<th style="background-color:#FFC000;">Аванс Рефундација</th>  
+<th style="background-color:#FFC000;">Предрачун Продаја</th>  
+<th style="background-color:#FFC000;">Предрачун Рефундација</th>  
+<th style="background-color:#FFC000;">Копија Продаја</th>  
+<th style="background-color:#FFC000;">Копија Рефундација</th>  
+<th style="background-color:#FFC000;">Обука Продаја</th>  
+<th style="background-color:#FFC000;">Обука Рефундација</th>  
+</tr>  
+  
+<!-- NS row -->  
+<tr>  
+<th style="background-color:#FFC000;">Промет Продаја</th>  
+<td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#FF0000; color:#FFFFFF;text-align:center;">Случај 1</td><td><td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td> 
+</tr>  
+  
+<!-- NR row -->  
+<tr>  
+<th style="background-color:#FFC000;">Промет Рефундација</th>  
+<td style="background-color:#FF0000;"></td>  
+<td style="background-color:#D9D9D9;"></td>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td> 
+</tr>  
+  
+<!-- AS row -->  
+<tr>  
+<th style="background-color:#FFC000;">Аванс Продаја</th>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>
+<td style="background-color:#FF0000; color:#FFFFFF;text-align:center;">Случај 2</td>  
+<td style="background-color:#FF0000; color:#FFFFFF;text-align:center;">Случај 3</td>
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>  
+</tr>  
+  
+<!-- AR row -->  
+<tr>  
+<th style="background-color:#FFC000;">Аванс Продаја</th>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>
+<td style="background-color:#FF0000;"></td>   
+<td style="background-color:#FF0000; color:#FFFFFF;text-align:center;">Случај 4</td>
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>  
+</tr>  
+  
+<!-- PS row -->  
+<tr>  
+<th style="background-color:#FFC000;">Предрачун Продаја</th>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>
+<td><td>
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>
+</tr>  
+  
+<!-- PR row -->  
+<tr>  
+<th style="background-color:#FFC000;">Предрачун Рефундација</th>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>
+<td style="background-color:#FF0000;"></td>   
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>
+</tr>  
+  
+<!-- CS row -->  
+<tr>  
+<th style="background-color:#FFC000;">Копија Продаја</th>  
+<td style="background-color:#FF0000;"></td>   <td style="background-color:#D9D9D9;"></td><td style="background-color:#FF0000;"></td>   <td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>
+</tr>  
+  
+<!-- CR row -->  
+<tr>  
+<th style="background-color:#FFC000;">Копија Рефундација</th>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#FF0000;"></td>   <td style="background-color:#D9D9D9;"></td>  
+<td style="background-color:#FF0000;"></td><td style="background-color:#D9D9D9;"></td>  
+<td style="background-color:#D9D9D9;"></td>  
+<td style="background-color:#D9D9D9;"></td>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>  
+</tr>  
+  
+<!-- TS row -->  
+<tr>  
+<th style="background-color:#FFC000;">Обука Продаја</th>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td>
+</tr>  
+  
+<!-- TR row -->  
+<tr>  
+<th style="background-color:#FFC000;">Обука Рефундација</th>  
+<td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#D9D9D9;"></td><td style="background-color:#FF0000;"></td>   <td style="background-color:#D9D9D9;"></td>
+</tr>  
+</table>
+<hr />
+<p><strong>Објашњење случајева обавезне употребе Референтног броја везано за рачуне врсте Аванс:</strong></p>
+<p>Трансакције које садрже авансне уплате се могу састојати од Аванс Продаја и Промет Продаја. Сваки рачун из такве трансакције, осим првог, мора садржати Референтни број да би се створио низ којим се повезују сви рачуни из те трансакције.</p>
+<p>Референтни број се <strong>увек</strong> користи хронолошким редом за позивање на <strong>први претходни рачун</strong> из те трансакције, односно, последњи рачун из те трансакције који је издат пре рачуна који тренутно издајете.</p>
+<p>Ако је више рачуна врсте Аванс део истог трансакционог низа (тј, је издато истом купцу, за исти производ/услугу), морају бити повезани Референтним бројем. У овом случају, Референтни број је ПФР број претходног рачуна врсте Аванс у том трансакционом низу.</p>
+<p>Промет Продаја, који финализира тај трансакциони низ, такође мора садржати Референтни број, који се односи на последњи рачун врсте Аванс из тог низа.</p>
+<ul>
+<li><p><strong>Случај 1</strong> - рачуни Промет Продаја се морају референцирати на претходно издати рачун Аванс Рефундација када се издају да би се затворила трансакција која садржи авансне уплате.</p>
+<ul>
+<li>Пример низа за овакву трансакцију: AП1 &lt; AП2 &lt; <span style="color:red;font-weight:bold">AР &lt; ПП</span></li>
+</ul>
+</li>
+<li><p><strong>Случај 2</strong> - рачуни Аванс Продаја се морају референцирати на претходно издати рачун Аванс Продаја када су део исте трансакције</p>
+<ul>
+<li>Пример низа за овакву трансакцију: <span style="color:red;font-weight:bold">AП1 &lt; AП2</span> &lt; AР &lt; ПП</li>
+</ul>
+</li>
+<li><p><strong>Случај 3</strong> - рачуни Аванс Продаја се морају референцирати на претходно издати рачун Аванс Рефундација када су део исте трансакције</p>
+<ul>
+<li>Пример низа за овакву трансакцију: AП1 &lt; AП2 &lt; <span style="color:red;font-weight:bold">AР1 &lt; AП3</span> &lt; AР2 &lt; ПП</li>
+</ul>
+</li>
+<li><p><strong>Случај 4</strong> - рачуни Аванс Рефундација се морају референцирати на претходно издати рачун Аванс Рефундација када су део исте трансакције</p>
+<ul>
+<li>Пример низа за овакву трансакцију: AП &lt; <span style="color:red;font-weight:bold">AР1 &lt; AР2</span> &lt; ПП.</li>
+</ul>
+</li>
+</ul>
+
+== URL: https://tap.sandbox.suf.purs.gov.rs/Help/Home/GetContent?hash=387096995&file=ЕСИР-време
+Fetched: 2026-12-24T20:29Z
+<p><strong>ЕСИР време</strong> се обавезно исказује само у случају фискалног рачуна Аванс Продаја (АП), уколико је датум уплате аванса различит од датума издавања рачуна, односно различит у односу на датум који приказује <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9F%D0%A4%D0%A0-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5" target="_blank">ПФР време</a> на издатом рачуну.</p>
+<p>У свим осталим случајевима се може опционо исказати на рачуну.</p>
+<div style="padding: 3px;background-color: lightblue;">
+<p><span><strong>Напомене:</strong><br> За више информација, видите <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%95%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%B0%D1%9A%D0%B5-%D0%B2%D0%B8%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B5-%D1%83%D0%BF%D0%BB%D0%B0%D1%82%D0%B5-%D0%BA%D0%BE%D1%98%D0%B0-%D1%98%D0%B5-%D1%81%D1%82%D0%B0%D1%80%D0%B8%D1%98%D0%B0-%D0%BE%D0%B4-%D0%B8%D0%B7%D0%B4%D0%B0%D0%B2%D0%B0%D1%9A%D0%B0-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0-%D0%90%D0%B2%D0%B0%D0%BD%D1%81-%D0%9F%D1%80%D0%BE%D0%B4%D0%B0%D1%98%D0%B0" target="_blank">Евидентирање вирманске уплате која је старија од издавања рачуна Аванс Продаја</a>.</span></p>
+</div>
+
+== URL: https://tap.sandbox.suf.purs.gov.rs/Help/Home/GetContent?hash=158067203&file=Систем-за-проверу-фискалних-рачуна
+Fetched: 2026-12-24T20:29Z
+<h1 id="увод">Увод</h1>
+<p>Систем за проверу фискалних рачуна је веб апликација која омогућава инспекторима и широј јавности (купцима) да изврше брзу проверу аутентичности сваког рачуна. Користи интерне податке на рачуну да провери његов интегритет и аутентичност.</p>
+<p>Фискални рачун мора да пружа могућност да се одмах провери његова исправност (односно, да ли је настао коришћењем званичног, одобреног <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/598783764/%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D1%81%D0%BA%D0%B8-%D1%84%D0%B8%D1%81%D0%BA%D0%B0%D0%BB%D0%BD%D0%B8-%D1%83%D1%80%D0%B5%D1%92%D0%B0%D1%98%2D%D0%95%D0%A4%D0%A3" target="_blank">Електронског Фискалног Уређаја</a>). Опције за проверу исправности рачуна:</p>
+<ul>
+<li>За штампани фискални рачун - скенирањем QR кода на рачуну</li>
+<li>За електронски рачун - кликом на УРЛ адресу за проверу исправности</li>
+</ul>
+<h1 id="како-систем-ради">Како систем ради?</h1>
+<p>Купац или инспектор скенира QR кода или клине на УРЛ адресу. Систем за проверу фискалних рачуна аутоматски приказује статус рачуна (јавне ознаке валидације рачуна) на <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1307279411/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0-%D0%B7%D0%B0-%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0" target="_blank">страници за приказ провере рачуна</a>.</p>
+<p>Као део провере, купац / инспектор добија поруку која описује статус валидности рачуна: <strong>Рачун је проверен</strong> или <strong>Рачун није валидан</strong>.</p>
+<div style="padding: 3px;background-color: orange;">
+<p><span><strong>Напомена:</strong><br> Рачун се може проверити и у случају да QR код, или УРЛ за проверу на електронском рачуну, није доступан или очитљив - види <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1307279411/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B0-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0-%D0%B1%D0%B5%D0%B7-QR-%D0%BA%D0%BE%D0%B4%D0%B0-%D0%B8%D0%BB%D0%B8-%D0%A3%D0%A0%D0%9B-%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B5" target="_blank">Провера рачуна без QR кода или УРЛ адресе</a>.</span></p>
+</div>
+<h1 id="детаљи-о-приказаним-информацијама">Детаљи о приказаним информацијама</h1>
+<p>Поред статуса аутентичности рачуна, систем приказује и следеће информације:</p>
+<ul>
+<li><p><strong>Захтев за фискализацију рачуна</strong> - информације о трансакцији које је послао обвезиков ЕСИР</p>
+<ul>
+<li><strong>ПИБ</strong> - ПИБ обвезника који је издао рачун</li>
+<li><strong>Име продајног места</strong>, <strong>Адреса</strong>, <strong>Град</strong> - детаљи о пословном простору у коме је издат рачун (назив и адреса)</li>
+<li><strong>Општина</strong> - општина у којој је регистровано седиште обвезника</li>
+<li><strong>ИД купца</strong> - идентификација купца (ако је пристуна)</li>
+<li><strong>Затражио</strong> - ЈИД обвезниковог безбедносног елемента који је коришћен за издавање рачуна</li>
+<li><strong>Врста</strong> - врста рачуна и тип трансакције</li>
+</ul>
+</li>
+<li><p><strong>Резултат фискализације рачуна</strong> - информације о трансакцији које је обрадио и фискализовао Процесор фискалних рачуна (ПФР)</p>
+<ul>
+<li><strong>Укупан износ</strong> - укупан износ трансакције на том рачуну</li>
+<li><strong>Бројач по врсти трансакције</strong> - број рачуна те врсте и типа трансакције који су издати помоћу тог безбедносног елемента</li>
+<li><strong>Бројач укупног броја</strong> - укупан број рачуна који су издати помоћу тог безбедносног елемента</li>
+<li><strong>Екстензија бројача рачуна</strong> - екстензија која приказује врсту рачуна и тип трансакције</li>
+<li><strong>Затражио-Потписао-Бројач</strong> - <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9F%D0%A4%D0%A0-%D0%B1%D1%80%D0%BE%D1%98" target="_blank">ПФР број</a> тог рачуна</li>
+<li><strong>Потписао</strong> - ЈИД безбедносног елемента који је фискализовао рачун (уколико је коришћен Л-ПФР, биће исти као и ЈИД за <em>Затражио</em>)</li>
+<li><strong>ПФР време</strong> - тачан датум и време када је рачун фискализован</li>
+</ul>
+</li>
+</ul>
+<p>У случају да је проверени рачун типа Промет Продаја, без обзира да ли је део авансне трансакције или не, систем ће приказати и следеће информације:</p>
+<ul>
+<li><strong>Спецификација рачуна</strong> - листа артикала са рачуна са детаљним информацијама за поједине артикле
+<ul>
+<li><strong>Назив</strong> - назив артикла</li>
+<li><strong>Количина</strong> - количина продатог артикла</li>
+<li><strong>Јединична цена са ПДВ</strong> - цена јединичног артикла укључујући порез</li>
+<li><strong>Укупна цена</strong> - производ јединичне цене и количине артикла</li>
+<li><strong>Основица</strong> - цена јединичног артикла без пореза</li>
+<li><strong>ПДВ</strong> - укупан порез за артикла</li>
+<li><strong>Стопа</strong> - пореска стопа за артикал</li>
+</ul>
+</li>
+</ul>
+<p>У случају да је проверени рачун типа Промет Продаја и да је део авансне трансакције, систем ће приказати и следеће информације:</p>
+<ul>
+<li><strong>Рекапитулација авансних уплата</strong> - детаљи укупне авансне трансакције
+<ul>
+<li><strong>Плаћено авансом дана</strong> - ПФР време рачуна Аванс Продаја</li>
+<li><strong>Број авансног рачуна</strong> - ПФР број рачуна Аванс Продаја</li>
+<li><strong>Плаћено авансом износ (ознака пореске стопе)</strong> - укупан износ рачуна Аванс Продаја</li>
+<li><strong>ПДВ на аванс (ознака пореске стопе)</strong> - укупан износ пореза по пореској стопи</li>
+<li><strong>Износ за доплату</strong> - преостали износ за плаћање у авансној трансакцији (износ на рачуну Промет Продаја умањен за суму са рачуна Аванс Рефундација са којим је повезан)</li>
+<li><strong>Дуговани ПДВ по пореској стопи</strong> - разлика између ПДВ-а на рачуну Промет Продаја и ПДВ-а на рачуну Аванс Рефундација. Приказује се у табели као дуговани порез по пореској стопи.</li>
+</ul>
+</li>
+</ul>
+<div style="padding: 3px;background-color: orange;">
+<p><span><strong>Напомена:</strong><br> Само валидне авансне трансакције могу бити приказане кроз рекапитулацију.</span></p>
+</div>
+<br>
+<p>Корисници такође могу да кликну на опцију <strong>Журнал</strong> чиме ће отворити приказ журнала које је послат у базу података Пореске управе. Ова опција им омогућава да упореде журнал са рачуном који им је издат.</p>
+<div style="padding: 3px;background-color: orange;">
+<p><span><strong>Напомена:</strong><br> Журнал је доступан само ако су информације о рачуну већ пристигле у базу података Пореске управе.</span></p>
+</div>
+<br>
+<p><img src="/help/images/image-22861e8f-60e6-4148-bda7-6b9a56e4b7f4.png" class="mw-100" alt="image.png" /></p>
+<p>Преглед за штампу и штампање рачуна је активна опција за све рачуне типа Промет Продаја, без обзира да ли су део авансне трансакције или не.
+У случају да су део валидне авансне трансакције ови рачуни ће поред спецификације рачуна имати и рекапитулацију авансних палћања у приказу за штампу као и у штампаној форми.
+Ова функционалност се активира кликом на <strong>Преглед за штампу</strong>.</p>
+<p><img src="/help/images/image-cbb44d11-c7e6-4fc8-8233-0fe803103828.png" class="mw-100" alt="image.png" /></p>
+<h1 id="како-ово-помаже-пореској-управи">Како ово помаже Пореској управи?</h1>
+<p>Коришћењем Система за проверу фискалних рачуна, такође се бази података Пореске управе аутоматски достављају информације о том рачуну. То значи да ће систем примати све важне податке о том рачуну чак и ако је издат у режиму рада без интернет везе и обвезников Л-ПФР још увек није проследио рачун Пореској управи.</p>
+<p>Тиме се значајно умањује могућност да обвезници манипулишу редовним пријављивањем својих активности.</p>
+<h1 id="подстицаји-за-учествовање-купаца-у-провери-рачуна">Подстицаји за учествовање купаца у провери рачуна</h1>
+<p>Поред помагања Пореској управи, постоје и додатни подстицаји за купце да изврше проверу фискалних рачуна, као што су пријава сумњивих рачуна и учествовање у фискалној лутрији. Пратите везе испод за више инфомација.</p>
+<h1 id="додатне-информације">Додатне информације</h1>
+<ol>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1307279411/%D0%A1%D0%BA%D0%B5%D0%BD%D0%B8%D1%80%D0%B0%D1%9A%D0%B5-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0-%D1%81%D0%B0-JSON-%D0%BE%D0%B4%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%BC" target="_blank">Скенирање рачуна са JSON одговором</a><br />
+Провера исправности рачуна скенирањем QR кода може се извршити коришћењем линка и слањем <em>Accept</em> заглавља са вредношћу <strong>application/json</strong> како би се добио JSON одговор који садржи податке о рачуну.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1307279411/%D0%9F%D1%80%D0%B8%D1%98%D0%B0%D0%B2%D0%B0-%D0%BD%D0%B5%D0%B8%D0%B7%D0%B4%D0%B0%D0%B2%D0%B0%D1%9A%D0%B0-%D1%84%D0%B8%D1%81%D0%BA%D0%B0%D0%BB%D0%BD%D0%BE%D0%B3-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0" target="_blank">Пријава неиздавања фискалног рачуна</a><br />
+Када обвезник не изда (провериви) фискални рачун, купац то може пријавити путем званичне странице Пореске управе (<a href="https://sandbox.suf.purs.gov.rs/CustomerReport/Complain" target="_blank">https://sandbox.suf.purs.gov.rs/CustomerReport/Complain</a>).</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1307279411/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B0-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0-%D0%B1%D0%B5%D0%B7-QR-%D0%BA%D0%BE%D0%B4%D0%B0-%D0%B8%D0%BB%D0%B8-%D0%A3%D0%A0%D0%9B-%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B5" target="_blank">Провера рачуна без QR кода или УРЛ адресе</a><br />
+Уколико опције провере рачуна путем QR кода или УРЛ адресе нису доступне, купац и даље може да провери рачун тако што ће на званичној страници Пореске управе (<a href="https://sandbox.suf.purs.gov.rs/verify" target="_blank">https://sandbox.suf.purs.gov.rs/verify</a>) унети укупан износ рачуна, <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9F%D0%A4%D0%A0-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5" target="_blank">ПФР време</a>, <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%9F%D0%A4%D0%A0-%D0%B1%D1%80%D0%BE%D1%98" target="_blank">ПФР број рачуна</a>, и <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/387096995/%D0%91%D1%80%D0%BE%D1%98%D0%B0%D1%87-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0" target="_blank">Бројач рачуна</a>.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1307279411/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0-%D0%B7%D0%B0-%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0" target="_blank">Страница за приказ провере рачуна</a><br />
+Страница за приказ провере рачуна приказује статус рачуна провереног од стране <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/158067203/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC-%D0%B7%D0%B0-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%83-%D1%84%D0%B8%D1%81%D0%BA%D0%B0%D0%BB%D0%BD%D0%B8%D1%85-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0" target="_blank">Система за проверу фискалних рачуна</a>. То је одредишна страница за инспекторе и ширу јавност који желе проверити интегритет и аутентичност било ког рачуна.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1307279411/%D0%9F%D1%80%D0%B8%D1%98%D0%B0%D0%B2%D0%B0-%D1%81%D1%83%D0%BC%D1%9A%D0%B8%D0%B2%D0%BE%D0%B3-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0" target="_blank">Пријава сумњивог рачуна</a><br />
+Када обављате проверу фискалног рачуна (скенирањем QR кода или кликом на УРЛ адресу за проверу), информације о провери се приказују на <a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1307279411/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0-%D0%B7%D0%B0-%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0" target="_blank">Страници за приказ провере рачуна</a>.</p>
+</li>
+</ol>
+
+== URL: https://tap.sandbox.suf.purs.gov.rs/Help/Home/GetContent?hash=1537511296&file=Промет-без-накнаде
+Fetched: 2026-12-24T20:29Z
+<p>Промет без накнаде који се, у складу са Законом о ПДВ и Правилником о ПДВ, изједначава
+са прометом уз накнаду, посебно се евидентира преко електронског фискалног уређаја. У фискалном рачуну исказују се сви прописани елементи, уз специфичност да се:</p>
+<ul>
+<li>У поље Назив, пре назива артикла, уноси шифра 00: (две нуле и двотачка) и</li>
+<li>У поље Начин плаћања уноси други безготовиски начин плаћања.</li>
+</ul>
+<p>Када је реч о бесплатном давању пословних узорака у уобичајеним количинама, рекламног материјала и других поклона мање вредности, за које се сматра да промет није извршен, не постоји обавеза евидентирања преко фискалног уређаја.</p>
+<p><img src="/help/images/image-fcfaad55-8be2-48fa-bf37-2ff5bdc50c44.png" class="mw-100" alt="image.png" /></p>
+
+== URL: https://tap.sandbox.suf.purs.gov.rs/Help/Home/GetContent?hash=454320695&file=Примери-рачуна-у-специјалним-случајевима
+Fetched: 2026-12-24T20:29Z
+<p>Следећи случајеви издавања рачуна се сматрају специјалним:</p>
+<ol>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%90%D0%B2%D0%B0%D0%BD%D1%81%D0%BD%D0%BE-%D0%BF%D0%BB%D0%B0%D1%9B%D0%B0%D1%9A%D0%B5" target="_blank">Авансно плаћање</a><br />
+Ова секција описује различите случајеве везане за авансно плаћање у систему еФискализације.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%95%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%B0%D1%9A%D0%B5-%D0%B2%D0%B8%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B5-%D1%83%D0%BF%D0%BB%D0%B0%D1%82%D0%B5-%D0%BA%D0%BE%D1%98%D0%B0-%D1%98%D0%B5-%D1%81%D1%82%D0%B0%D1%80%D0%B8%D1%98%D0%B0-%D0%BE%D0%B4-%D0%B8%D0%B7%D0%B4%D0%B0%D0%B2%D0%B0%D1%9A%D0%B0-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0-%D0%90%D0%B2%D0%B0%D0%BD%D1%81-%D0%9F%D1%80%D0%BE%D0%B4%D0%B0%D1%98%D0%B0" target="_blank">Евидентирање вирманске уплате која је старија од издавања рачуна Аванс Продаја</a><br />
+У случајевима када је купац извршио вирманску уплату робе или услуге на банковни рачун обвезника, а обвезник није евидентирао уплату истог тог дана, обвезник фискализације дужан је следећег радног дана издати фискални рачун Аванс Продаја (АП) који садржи датум уплате.</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%9F%D0%BE%D0%BD%D0%B8%D1%88%D1%82%D0%B0%D0%B2%D0%B0%D1%9A%D0%B5-%D1%80%D0%B0%D1%87%D1%83%D0%BD%D0%B0-%D1%83-%D1%81%D0%BB%D1%83%D1%87%D0%B0%D1%98%D1%83-%D0%B3%D1%80%D0%B5%D1%88%D0%BA%D0%B5" target="_blank">Поништавање рачуна у случају грешке</a><br />
+У случају да се уочи грешка на рачуну <strong>након</strong> издавања рачуна (Аванс-Продаја или Промет-Продаја), обвезник фискализације може рачун да поништи тиме што ће издати рачун (Аванс-Рефундација или Промет-Рефундација), при чему уноси:</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%9F%D1%80%D0%BE%D0%B4%D0%B0%D1%98%D0%B0-%D0%B4%D0%BE%D0%B1%D0%B0%D1%80%D0%B0-%D0%B8-%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0-%D0%BF%D1%83%D1%82%D0%B5%D0%BC-%D0%BA%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%86%D0%B8%D1%98%D1%81%D0%BA%D0%B8%D1%85-%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D1%86%D0%B0" target="_blank">Продаја добара и услуга путем корпорацијских картица</a><br />
+Када обвезник фискализације врши промет на мало имаоцу корпорацијске картице издате од обвезника фискализације, за сваки промет добара или услуга издаје фискални рачун и при том уноси:</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%88%D0%B5%D0%B4%D0%BD%D0%BE%D0%BD%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B8-%D0%B2%D0%B0%D1%83%D1%87%D0%B5%D1%80" target="_blank">Једнонаменски ваучер</a><br />
+Обвезник фискализације који продаје једнонаменске ваучере, евидентира промет на електронском фискалном уређају, при чему уноси:</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%9F%D1%80%D0%BE%D0%BC%D0%B5%D1%82-%D0%A0%D0%B5%D1%84%D1%83%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D1%98%D0%B0-%D1%83-%D1%81%D0%BB%D1%83%D1%87%D0%B0%D1%98%D1%83-%D0%BF%D0%BE%D0%B2%D1%80%D0%B0%D1%9B%D0%B0%D1%98%D0%B0-%D0%BD%D0%BE%D0%B2%D1%86%D0%B0-%D0%BA%D1%83%D0%BF%D1%86%D1%83" target="_blank">Промет Рефундација у случају повраћаја новца купцу</a><br />
+Повраћај новца купцу за већ купљену робу или услугу, обвезник фискализације евидентира издавањем фискалног рачуна <strong>Промет Рефундација (ПР)</strong>, при чему уноси:</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%9F%D1%80%D0%BE%D0%BC%D0%B5%D1%82-%D0%B1%D0%B5%D0%B7-%D0%BD%D0%B0%D0%BA%D0%BD%D0%B0%D0%B4%D0%B5" target="_blank">Промет без накнаде</a><br />
+Промет без накнаде који се, у складу са Законом о ПДВ и Правилником о ПДВ, изједначава</p>
+</li>
+<li><p><a href="https://tap.sandbox.suf.purs.gov.rs/help/view/1537511296/%D0%A0%D0%B0%D1%87%D1%83%D0%BD-%D1%81%D0%B0-%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%98%D0%BE%D0%BC-%D0%BA%D1%83%D0%BF%D1%86%D0%B0" target="_blank">Рачун са идентификацијом купца</a><br />
+У е-фискализацији рачун са идентификацијом купца се сматра оним рачуном који садржи идентитет купца. У поље <code>buyerId</code>, тзв. <strong>ИД купца</strong>, касир уписује јединствени идентификациони број, који може бити порески број или број било које друге легитимације према понуђеном шифранику.</p>
+</li>
+</ol>

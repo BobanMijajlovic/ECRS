@@ -1,0 +1,180 @@
+URL: https://www.paragraf.rs/propisi/zakon-o-porezu-na-dodatu-vrednost.html (secondary copy)
+URL: https://www.neobilten.com/pravilnik-o-porezu-na-dodatu-vrednost-18/ (secondary copy of Pravilnik o PDV)
+Fetched: 2026-12-25T21:43Z
+
+== Zakon o PDV (izvodi): cl. 4, 5, 6, 18, 29 ==
+Član 4
+Promet dobara, u smislu ovog zakona, je prenos prava raspolaganja na telesnim stvarima (u daljem tekstu: dobra) licu koje tim dobrima može raspolagati kao vlasnik, ako ovim zakonom nije drukčije određeno.
+Dobrima se smatraju i voda, električna energija, gas i energija za grejanje, odnosno hlađenje.
+Prometom dobara, u smislu ovog zakona, smatra se i:
+1) prenos prava raspolaganja na dobrima uz naknadu na osnovu propisa ili drugog akta državnog organa, organa teritorijalne autonomije ili lokalne samouprave;
+2) predaja dobara na osnovu ugovora o prodaji sa odloženim plaćanjem kojim je ugovoreno da se pravo raspolaganja prenosi najkasnije otplatom poslednje rate;
+2a) predaja dobara na osnovu ugovora o lizingu, odnosno zakupu, zaključenog na određeni period, za pokretne ili nepokretne stvari, kada nijedna od ugovornih strana ne može raskinuti ugovor ako se strane pridržavaju ugovornih obaveza;
+3) prenos dobara od strane vlasnika komisionaru i od strane komisionara primaocu;
+4) isporuka dobara po ugovoru na osnovu kojeg se plaća provizija pri prodaji;
+5) prenos dobara od strane vlasnika konsignateru i od konsignatera primaocu dobara;
+6) isporuka dobara proizvedenih ili sastavljenih po nalogu naručioca, od materijala isporučioca, ako se ne radi samo o dodacima ili drugim sporednim materijalima;
+7) prenos prava raspolaganja na građevinskim objektima ili ekonomski deljivim celinama u okviru tih objekata;
+7a) prenos vlasničkog udela na građevinskim objektima ili ekonomski deljivim celinama u okviru tih objekata;
+8) razmena dobara za druga dobra ili usluge.
+Sa prometom dobara uz naknadu izjednačava se:
+1) uzimanje dobara koja su deo poslovne imovine poreskog obveznika za lične potrebe osnivača, vlasnika, zaposlenih ili drugih lica;
+2) svaki drugi promet dobara bez naknade;
+3) iskazani rashod (kalo, rastur, kvar i lom) iznad količine utvrđene aktom koji donosi Vlada Republike Srbije.
+Uzimanje dobara, odnosno svaki drugi promet dobara iz stava 4. ovog člana smatra se prometom dobara uz naknadu pod uslovom da se PDV obračunat u prethodnoj fazi prometa na ta dobra ili njihove sastavne delove može odbiti u potpunosti ili srazmerno, nezavisno od toga da li je ostvareno pravo na odbitak prethodnog poreza.
+Ako se uz isporuku dobara vrši sporedna isporuka dobara ili sporedno pružanje usluga, smatra se da je izvršena jedna isporuka dobara.
+Sporednom isporukom dobara iz stava 6. ovog člana ne smatra se prenos prava raspolaganja na:
+1) građevinskom objektu ili ekonomski deljivoj celini u okviru građevinskog objekta koja se smatra nepokretnošću u smislu zakona kojim se uređuje promet nepokretnosti;
+2) pokretnim stvarima uz prenos prava raspolaganja na nepokretnosti iz tačke 1) ovog stava.
+Kod prenosa celokupne ili dela imovine, sa ili bez naknade, ili kao ulog, isporuka svakog dobra u imovini koja se prenosi smatra se posebnim prometom.
+Kod isporuke u nizu jednog istog dobra, kod koje prvi isporučilac prenosi pravo raspolaganja neposredno poslednjem primaocu dobra, svaka isporuka dobra u nizu smatra se posebnom isporukom.
+Ministar nadležan za poslove finansija (u daljem tekstu: ministar) bliže uređuje kriterijume na osnovu kojih se određuje kada se predaja dobara na osnovu ugovora o lizingu, odnosno zakupu smatra prometom dobara iz stava 3. tačka 2a) ovog člana, kao i šta se smatra uzimanjem dobara koja su deo poslovne imovine poreskog obveznika i svakim drugim prometom bez naknade iz stava 4. ovog člana.
+Član 5
+Promet usluga, u smislu ovog zakona, su svi poslovi i radnje u okviru obavljanja delatnosti koji nisu promet dobara iz člana 4 ovog zakona.
+Promet usluga je i svako nečinjenje i trpljenje.
+Prometom usluga, u smislu ovog zakona, smatra se i:
+1) prenos, ustupanje i davanje na korišćenje autorskih i srodnih prava, patenata, licenci, zaštitnih znakova, kao i drugih prava intelektualne svojine;
+2) pružanje usluga uz naknadu na osnovu propisa ili drugog akta državnih organa, organa teritorijalne autonomije ili lokalne samouprave;
+3) predaja dobara proizvedenih ili sastavljenih po nalogu naručioca, od materijala naručioca;
+4) razmena usluga za dobra ili usluge;
+5) predaja jela i pića za konzumaciju na licu mesta;
+6) (brisana);
+7) ustupanje udela ili prava.
+Sa prometom usluga uz naknadu izjednačava se:
+1) upotreba dobara koja su deo poslovne imovine poreskog obveznika za lične potrebe osnivača, vlasnika, zaposlenih ili drugih lica, odnosno upotreba dobara u neposlovne svrhe poreskog obveznika;
+2) pružanje usluga koje poreski obveznik izvrši bez naknade za lične potrebe osnivača, vlasnika, zaposlenih ili drugih lica, odnosno drugo pružanje usluga bez naknade u neposlovne svrhe poreskog obveznika.
+Upotreba dobara iz stava 4. tačka 1) ovog člana smatra se prometom usluga uz naknadu pod uslovom da se PDV obračunat u prethodnoj fazi prometa na ta dobra može odbiti u potpunosti ili srazmerno, nezavisno od toga da li je ostvareno pravo na odbitak prethodnog poreza.
+Ako se uz uslugu vrši sporedno pružanje usluga ili sporedna isporuka dobara, smatra se da je pružena jedna usluga.
+Sporednim pružanjem usluga iz stava 6. ovog člana ne smatra se usluga iznajmljivanja, odnosno davanja na korišćenje građevinskog objekta ili ekonomski deljive celine u okviru građevinskog objekta koja se smatra nepokretnošću u smislu zakona kojim se uređuje promet nepokretnosti.
+Kod prenosa celokupne ili dela imovine, sa ili bez naknade, ili kao ulog, svaka usluga koja se pruža prenosom imovine smatra se posebnim prometom.
+Ministar bliže uređuje šta se smatra upotrebom dobara i pružanjem usluga iz stava 4. ovog člana.
+Član 6
+Smatra se da promet dobara i usluga, u smislu ovog zakona, nije izvršen kod:
+1) prenosa celokupne ili dela imovine, sa ili bez naknade, ili kao ulog, ako je sticalac poreski obveznik ili tim prenosom postane poreski obveznik i ako produži da obavlja istu delatnost;
+2) zamene dobara u garantnom roku;
+3) besplatnog davanja poslovnih uzoraka u uobičajenim količinama za tu namenu kupcima ili potencijalnim kupcima, odnosno trećim licima za potrebe analize na osnovu akta nadležnog organa;
+4) davanja reklamnog materijala i drugih poklona manje vrednosti, ako se daju povremeno različitim licima.
+Delom imovine iz stava 1. tačka 1) ovog člana smatra se celina kojom se omogućava samostalno obavljanje delatnosti sticaoca dela imovine.
+Kod prenosa celokupne ili dela imovine iz stava 1. tačka 1) ovog člana smatra se da sticalac stupa na mesto prenosioca.
+Prenosilac imovine ili dela imovine iz stava 1. tačka 1) ovog člana dužan je da sticaocu dostavi sve podatke koji se odnose na dobra i usluge koji čine imovinu ili deo imovine čiji je prenos izvršen.
+Ako u roku od tri godine od dana izvršenog prenosa imovine ili dela imovine u skladu sa stavom 1. tačka 1) ovog člana prestanu uslovi iz stava 1. tačka 1) ovog člana, sticalac imovine ili dela imovine dužan je da obračuna PDV za dobra i usluge koje je stekao tim prenosom, a koja na dan prestanka uslova čine njegovu imovinu, na način na koji bi prenosilac imovine ili dela imovine imao obavezu obračunavanja PDV da pri prenosu imovine ili dela imovine nisu bili ispunjeni uslovi iz stava 1. tačka 1) ovog člana.
+Izuzetno od stava 1. tačka 1) ovog člana, ako je ugovorom, odnosno odlukom na osnovu koje se vrši prenos imovine ili dela imovine predviđeno da će se na promet dobara i usluga koji čine imovinu ili deo imovine koji se prenosi obračunati PDV u skladu sa ovim zakonom, smatra se da je taj promet dobara i usluga izvršen.
+Izuzetno od stava 5. ovog člana, obaveza obračunavanja PDV ne odnosi se na opremu i objekte za vršenje delatnosti i ulaganja u objekte za vršenje delatnosti za koje postoji obaveza ispravke odbitka prethodnog poreza u skladu sa ovim zakonom.
+Ministar bliže uređuje postupak zamene dobara u garantnom roku, šta se smatra prenosom celokupne ili dela imovine, sa ili bez naknade, ili kao ulog, iz stava 1. tačka 1), kao i šta se smatra uobičajenim količinama poslovnih uzoraka, reklamnim materijalom i drugim poklonima manje vrednosti iz stava 1. tač. 3) i 4) ovog člana.
+Član 6a
+Smatra se da, u smislu ovog zakona, promet dobara i usluga koji vrši davalac koncesije koncesionaru, odnosno koncesionar davaocu koncesije u okviru realizacije ugovora o javno-privatnom partnerstvu sa elementima koncesije, zaključenog u skladu sa zakonom kojim se uređuju javno-privatno partnerstvo i koncesije, nije izvršen, ako su davalac koncesije i koncesionar obveznici PDV koji bi, u slučaju kada bi se taj promet smatrao izvršenim, imali u potpunosti pravo na odbitak prethodnog poreza u skladu sa ovim zakonom.
+Uvoz dobara
+Član 7
+Uvoz je svaki unos dobara u carinsko područje Republike.
+Vrednosni vaučeri
+Član 7a
+Vrednosni vaučer, u smislu ovog zakona, je instrument za koji postoji obaveza da se prihvati kao naknada ili deo naknade za isporuku dobara ili pružanje usluga, ako su dobra koja se isporučuju, odnosno usluge koje se pružaju ili identitet potencijalnih isporučilaca tih dobara, odnosno pružalaca tih usluga i uslovi upotrebe vrednosnog vaučera naznačeni na samom vrednosnom vaučeru ili povezanoj dokumentaciji (u daljem tekstu: vrednosni vaučer).
+Vrednosni vaučer može biti jednonamenski i višenamenski.
+Jednonamenskim vrednosnim vaučerom iz stava 2. ovog člana smatra se vrednosni vaučer za koji su mesto isporuke dobara, odnosno mesto pružanja usluga na koje se vrednosni vaučer odnosi i iznos PDV koji se za promet tih dobara, odnosno usluga obračunava i plaća u skladu sa ovim zakonom poznati u trenutku izdavanja vrednosnog vaučera.
+Kod prometa dobara ili usluga, koje čine ulog u privredno društvo, osnovicom se smatra tržišna vrednost tih dobara i usluga na dan njihove isporuke u koju nije uključen PDV.
+Tržišnom vrednošću iz st. 5. i 6. ovog člana, a u smislu ovog zakona, smatra se ukupni iznos koji bi kupac dobara, odnosno primalac usluga platio u trenutku prometa dobara, odnosno usluga nezavisnom dobavljaču za promet u Republici.
+Ako se za konkretna dobra, odnosno usluge ne može utvrditi tržišna vrednost, tržišna vrednost utvrđuje se za slična dobra ili usluge, a ako se tržišna vrednost ne može utvrditi ni za slična dobra, odnosno usluge, tržišnom vrednošću smatra se:
+1) za promet dobara, iznos koji nije niži od nabavne cene tih ili sličnih dobara, a ako je ta cena nepoznata, ukupan iznos utvrđenih troškova u trenutku isporuke;
+2) za promet usluga, iznos koji nije niži od ukupnog iznosa utvrđenih troškova pružanja usluge koje snosi poreski obveznik.
+Ministar bliže uređuje način utvrđivanja poreske osnovice.
+Član 17a
+Osnovica za promet dobara, odnosno usluga u zamenu za višenamenski vrednosni vaučer je naknada plaćena za višenamenski vrednosni vaučer, a ako nema informacija o toj naknadi, osnovica je novčana vrednost navedena na samom višenamenskom vrednosnom vaučeru ili u povezanoj dokumentaciji, bez PDV koji se odnosi na isporučena dobra, odnosno pružene usluge.
+Član 17b
+Kod prometa dobara, odnosno usluga između lica koja se smatraju povezanim licima u smislu ovog zakona, uz naknadu koja je niža od tržišne vrednosti, kod kojeg sticalac nema pravo na odbitak prethodnog poreza u potpunosti, osnovicom se smatra tržišna vrednost tih dobara, odnosno usluga, bez PDV.
+Povezanim licima u smislu ovog zakona smatraju se povezana lica u skladu sa zakonom kojim se uređuje porez na dobit pravnih lica, lica kod kojih postoje porodične ili druge lične veze, upravljačke, vlasničke, članske, finansijske ili pravne veze, uključujući odnos između poslodavca i zaposlenog, odnosno članova porodičnog domaćinstva zaposlenog određenog shodno članu 56a stav 6. ovog zakona.
+Član 17v
+Osnovica za promet električne energije koji vrši obveznik PDV snabdevač kupcu proizvođaču električne energije iz obnovljivih izvora energije je iznos naknade za utrošenu električnu energiju utvrđen u skladu sa zakonom kojim se uređuje korišćenje obnovljivih izvora energije, bez PDV.
+Član 17g
+Kod prometa usluga čija se naknada uračunava u carinsku vrednost uvezenog dobra u skladu sa carinskim propisima, osnovicu čini razlika između ukupnog iznosa naknade za taj promet i iznosa naknade uračunatog u carinsku vrednost uvezenog dobra.
+Član 18
+Osnovicom kod prometa dobara bez naknade smatra se nabavna cena, odnosno cena koštanja tih ili sličnih dobara, u momentu prometa.
+Osnovicom kod prometa usluga bez naknade smatra se cena koštanja tih ili sličnih usluga, u momentu prometa.
+U slučaju iz st. 1. i 2. ovog člana PDV se ne uračunava u osnovicu.
+U slučaju prevoza putnika autobusima, koji vrši lice koje nema mesto stvarne uprave u Republici, osnovicu čini prosečna naknada prevoza za svaki pojedinačni prevoz.
+Način utvrđivanja naknade iz stava 4. ovog člana bliže uređuje ministar.
+Obveznik PDV može da ostvari pravo na odbitak prethodnog poreza u roku od pet godina od isteka godine u kojoj je nastala obaveza obračunavanja PDV, u skladu sa ovim zakonom.
+Izuzimanje od odbitka prethodnog poreza
+Član 29
+Obveznik nema pravo na odbitak prethodnog poreza po osnovu:
+1) nabavke, proizvodnje i uvoza putničkih automobila, motocikala, motocikala sa bočnim sedištem, tricikala, četvorocikala, jahti, čamaca i vazduhoplova, objekata za smeštaj tih dobara, rezervnih delova, goriva i potrošnog materijala za njihove potrebe, iznajmljivanja, održavanja, popravki i drugih usluga, koje su povezane sa korišćenjem ovih prevoznih sredstava, kao i dobara i usluga koji su povezani sa korišćenjem objekata za smeštaj tih dobara;
+2) izdataka za reprezentaciju obveznika;
+3) izdataka za prevoz zaposlenih, odnosno drugih radno angažovanih lica za dolazak na posao, odnosno odlazak s posla, kao i izdataka za ishranu, uključujući i piće, zaposlenih, odnosno drugih radno angažovanih lica, osim izdataka za ishranu, uključujući i piće, tih lica u ugostiteljskim objektima obveznika kada obveznik po tom osnovu naplaćuje naknadu.
+4) (brisana)
+Izuzetno od stava 1. tačka 1) ovog člana, obveznik ima pravo na odbitak prethodnog poreza ako prevozna sredstva i druga dobra koristi isključivo za obavljanje delatnosti:
+1) prometa i iznajmljivanja navedenih prevoznih sredstava i drugih dobara;
+2) prevoza lica i dobara ili obuku vozača za upravljanje navedenim prevoznim sredstvima.
+Izdacima za reprezentaciju iz stava 1. tačka 2) ovog člana smatraju se izdaci za ugostiteljske usluge, pokloni, osim poklona manje vrednosti, izdaci za odmor, sport, razonodu i drugi izdaci učinjeni u korist poslovnih partnera, potencijalnih poslovnih partnera, predstavnika poslovnih partnera i drugih fizičkih lica, a da za to ne postoji pravna obaveza.
+Podela prethodnog poreza i srazmerni poreski odbitak
+
+== Pravilnik o PDV (izvodi): cl. 8-11, 17-21 ==
+8) четири године – за телевизоре, компјутере и другу електронску опрему.
+III. УЗИМАЊЕ И УПОТРЕБА ДОБАРА И ДРУГИ ПРОМЕТ ДОБАРА И УСЛУГА, БЕЗ НАКНАДЕ
+1. Узимање добара и сваки други промет добара без накнаде
+Члан 8.
+Узимањем добара, у смислу члана 4. став 4. тачка 1) Закона, сматра се узимање добара која су део пословне имовине обвезника ПДВ за личне потребе оснивача, власника, запослених или других лица (у даљем тексту: сопствена потрошња).
+Сопственом потрошњом сматра се и мањак добара, осим мањка који се сматра расходом на који се не плаћа ПДВ у складу са Законом и мањка који се може правдати вишом силом или другим оправданим разлогом (елементарна непогода, крађа, саобраћајни удес и др.), који се доказује актом надлежног органа, односно организације.
+Сопственом потрошњом не сматра се узимање добара која су део пословне имовине обвезника ПДВ за пословне сврхе тог обвезника ПДВ.
+Члан 9.
+Сваким другим прометом добара без накнаде, у смислу члана 4. став 4. тачка 2) Закона, сматра се свако друго располагање добрима без накнаде, осим бесплатног давања каталога, брошура, лифлета, флајера и сличних добара намењених информисању купаца или потенцијалних купаца о обављању делатности обвезника ПДВ.
+2. Употреба добара и друго пружање услуга без накнаде
+Члан 10.
+Употребом добара, у смислу члана 5. став 4. тачка 1) Закона, сматра се употреба добара која су део пословне имовине обвезника ПДВ:
+1) за личне потребе оснивача, власника, запослених или других лица;
+2) у непословне сврхе обвезника ПДВ.
+Употребом добара из става 1. тачка 2) овог члана сматра се употреба добара која се не врши у циљу повећања прихода, односно смањења расхода обвезника ПДВ који врши промет те услуге.
+Члан 11.
+Пружањем услуга, у смислу члана 5. став 4. тачка 2) Закона, сматра се пружање услуга без накнаде, осим употребе добара из члана 10. овог правилника, које обвезник ПДВ изврши:
+1) за личне потребе оснивача, власника, запослених или других лица;
+2) у непословне сврхе обвезника ПДВ.
+Пружањем услуга из става 1. тачка 2) овог члана сматра се пружање услуга које се не врши у циљу повећања прихода, односно смањења расхода обвезника ПДВ који врши промет те услуге.
+Члан 11а
+Одредбе чл. 10. и 11. овог правилника не односе се на промет услуга који страно лице које није обвезник ПДВ врши без накнаде у Републици Србији, већ порески дужник на сваки промет услуга без накнаде тог лица обрачунава ПДВ по прописаној пореској стопи и плаћа обрачунати ПДВ у складу са Законом.
+IV. ПРЕНОС ЦЕЛОКУПНЕ ИЛИ ДЕЛА ИМОВИНЕ
+Члан 12.
+Пренос целокупне имовине код којег се, у смислу члана 6. став 1. тачка 1) Закона, сматра да промет добара и услуга није извршен је пренос целокупне имовине код:
+1) статусне промене привредног друштва, у складу са законом којим се уређују привредна друштва;
+2) наставка обављања делатности предузетника у форми привредног друштва, у складу са законом којим се уређују привредна друштва;
+3) продаје, улагања, односно бестеретног давања;
+4) наслеђивања.
+Промена правне форме привредног друштва, у складу са законом којим се уређују привредна друштва, не сматра се преносом целокупне имовине у смислу члана 6. став 1. тачка 1) Закона.
+Члан 13.
+Пренос дела имовине код којег се, у смислу члана 6. став 1. тачка 1) Закона, сматра да промет добара и услуга није извршен је пренос дела имовине као пословне целине код:
+1) статусне промене привредног друштва, у складу са законом којим се уређују привредна друштва;
+2) продаје, улагања, односно бестеретног давања;
+3) наслеђивања.
+Пословном целином, у смислу става 1. овог члана, сматра се целина чијим се преносом стицаоцу омогућава самостално обављање делатности коју је обављао преносилац.
+Члан 14.
+Код преноса целокупне имовине из члана 12. став 1. тачка 3) овог правилника, односно дела имовине из члана 13. став 1. тачка 2) овог правилника продајом, улагањем, односно бестеретним давањем, сматра се да промет добара и услуга није извршен, независно од тога да ли се имовина или њен део преноси у периоду редовног пословања или у току ликвидације, односно стечаја обвезника ПДВ.
+Члан 14а
+Изузетно од члана 6. став 1. тачка 1) Закона, ако је уговором, односно одлуком на основу које се врши пренос имовине или дела имовине предвиђено да ће се на промет добара и услуга који чине имовину или део имовине који се преноси обрачунати ПДВ у складу са Законом, сматра се да је тај промет добара и услуга извршен.
+На промет добара и услуга из става 1. овог члана примењују се одредбе Закона и овог правилника (одређивање да ли за промет постоји обавеза обрачунавања ПДВ или та обавеза не постоји, по којој се пореској стопи опорезује промет и ко се сматра пореским дужником за промет за који постоји обавеза обрачунавања ПДВ и др.).
+V. ЗАМЕНА ДОБАРА У ГАРАНТНОМ РОКУ
+Члан 15.
+Замена добара у гарантном року код које се, у смислу члана 6. став 1. тачка 2) Закона, сматра да промет добара није извршен, јесте замена добара у гарантном року, у складу са условима из гаранције, која се врши без накнаде.
+Заменом добара у гарантном року из става 1. овог члана не сматра се замена резервних делова и слично у оквиру поправке, односно сервиса одређеног добра.
+Члан 16.
+Ако се у складу са условима из гаранције имаоцу гаранције врши замена добара у гарантном року уз обавезу плаћања дела накнаде, обвезник ПДВ дужан је да на тај део накнаде обрачуна ПДВ у складу са Законом.
+VI. УОБИЧАЈЕНА КОЛИЧИНА ПОСЛОВНИХ УЗОРАКА, РЕКЛАМНИ МАТЕРИЈАЛ И ДРУГИ ПОКЛОНИ МАЊЕ ВРЕДНОСТИ
+1. Уобичајена количина пословних узорака
+Члан 17.
+Уобичајеном количином пословних узорака, у смислу члана 6. став 1. тачка 3) Закона, који се без накнаде дају купцима или потенцијалним купцима, сматра се она количина пословних узорака која је потребна да се купци или потенцијални купци упознају са карактеристикама одређеног добра.
+Пословним узорцима из става 1. овог члана сматрају се добра која нису намењена промету, а која су резултат пословања обвезника ПДВ или која су непосредно повезана са обављањем његове делатности, без обзира да ли је на тим добрима утиснут логотип обвезника ПДВ.
+Добра која се дају као пословни узорци морају бити обележена као таква, а ако не могу бити обележена као пословни узорци, морају бити у облику и паковању различитом од облика или паковања тих добара намењених промету.
+Члан 18.
+Уобичајеном количином пословних узорака, у смислу члана 6. став 1. тачка 3) Закона, који се дају за потребе анализе на основу акта надлежног органа, сматра се количина добара одређена актом надлежног органа.
+Пословним узорцима из става 1. овог члана сматрају се добра која су резултат пословања обвезника ПДВ или која су непосредно повезана са обављањем његове делатности, независно од тога да ли су као таква намењена промету.
+2. Рекламни материјал и други поклони мање вредности
+Члан 19.
+Рекламним материјалом, у смислу члана 6. став 1. тачка 4) Закона, сматрају се добра на којима је одштампан или утиснут логотип обвезника ПДВ, односно визуелно испољавање бренда који је у вези са делатношћу обвезника ПДВ, а која тај обвезник ПДВ, непосредно или посредством трећих лица, бесплатно даје различитим лицима.
+Рекламним материјалом из става 1. овог члана сматрају се оловке, роковници, календари, нотеси, привесци, качкети, мајице, комбинезони, кецеље, ранчеви, торбе, упаљачи, отварачи за флаше, подметачи, послужавници, чаше, шоље, бокали, пепељаре, кесе и друга добра чија је појединачна тржишна вредност мања од 2.000 динара, без ПДВ.
+Члан 20.
+Поклоном мање вредности, у смислу члана 6. став 1. тачка 4) Закона, сматра се добро појединачне тржишне вредности мање од 2.000 динара, без ПДВ, осим добра које се сматра рекламним материјалом у складу са чланом 19. овог правилника, које обвезник даје повремено различитим лицима (пословним партнерима, потенцијалним пословним партнерима, представницима пословних партнера и др.), а да за то не постоји правна обавеза.
+Члан 21.
+Укупна вредност рекламног материјала и других поклона мање вредности из чл. 19. и 20. овог правилника у пореском периоду не може бити већа од 0,25% укупног промета обвезника ПДВ у том пореском периоду.
+Укупним прометом из става 1. овог члана сматра се промет добара и услуга са и без права на одбитак претходног пореза, извршен на територији Републике Србије и у иностранству, без ПДВ.
+Члан 164.
+Обвезник ПДВ нема обавезу да изда рачун из члана 42. Закона за:
+1) промет добара и услуга физичким лицима, са изузетком предузетника, која нису обвезници ПДВ, осим за промет за који се издаје фискални рачун у складу са прописима којима се уређује фискализација;
+2) промет добара и услуга за који је у складу са чланом 25. Закона прописано пореско ослобођење без права на одбитак претходног пореза, осим за промет за који постоји обавеза издавања електронске фактуре у складу са законом којим се уређује електронско фактурисање (у даљем тексту: електронска фактура) и промет за који постоји обавеза издавања фискалног рачуна у складу са законом којим се уређује фискализација;
+3) промет добара и услуга без накнаде, осим за промет за који постоји обавеза издавања фискалног рачуна у складу са законом којим се уређује фискализација.
+Изузетно од става 1. тачка 3) овог члана, обвезник ПДВ издаје рачун за промет добара и услуга без накнаде, и то за:

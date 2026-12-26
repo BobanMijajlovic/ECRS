@@ -1,6 +1,6 @@
 # ADR-0027: One line per article, one payment per type
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-04
 - Builds on: ADR-0003 (`qty × PLU`), ADR-0012 (prices and discounts), ADR-0021 (payment screen)
 

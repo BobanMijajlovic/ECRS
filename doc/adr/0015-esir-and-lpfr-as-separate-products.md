@@ -1,6 +1,6 @@
 # ADR-0015: ESIR and L-PFR as separate products, connected only through the PFR protocol
 
-- Status: Proposed. Amended 2026-12-17 (Monitor required, the till's status button, no push
+- Status: Accepted 2026-12-24. Amended 2026-12-17 (Monitor required, the till's status button, no push
   channel; no pairing, `/mgmt/v1` on localhost only). Amended 2026-12-21 (license endpoints
   follow ADR-0018: a key instead of a code, no release, no file import)
 - Date: 2026-11-29

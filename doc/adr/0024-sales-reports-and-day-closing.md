@@ -1,6 +1,6 @@
 # ADR-0024: Sales reports and closing the day
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-12-03
 - Updated: 2026-12-10: Rad kasira moved to the web; Zaključi dan logs out the cashier (ADR-0023)
 - Updated: 2026-12-11: no CSV export on the till, print stays; tabs moved into the header

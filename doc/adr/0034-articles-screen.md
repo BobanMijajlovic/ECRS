@@ -31,6 +31,10 @@ stock or for a per-article price-change flag.
 
 ### The list
 
+- **Two tabs: `Artikli` (default) and `Brzi izbor`** (user's decision, 2026-12-23). Brzi izbor is
+  the editor of the groups and tiles on Prodaja (ADR-0022). The tab changes the content in place,
+  and unsaved changes stay when the user switches tabs. The gear, the warning button and
+  `NOVI ARTIKAL` show only on the Artikli tab, `SAČUVAJ` only on Brzi izbor.
 - Header: the title and the counts, then a **gear button** (68×48: the 48 px icon button plus
   10 px on each side, so it is easy to hit) that opens **Podešavanja artikala**, and
   **`NOVI ARTIKAL`** in capitals. No import button on this screen for now.

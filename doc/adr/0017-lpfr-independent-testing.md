@@ -1,6 +1,6 @@
 # ADR-0017: The L-PFR is fully testable on its own
 
-- Status: Proposed
+- Status: Accepted 2026-12-24
 - Date: 2026-11-29
 
 ## Context

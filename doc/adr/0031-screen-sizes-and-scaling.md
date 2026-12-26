@@ -1,6 +1,6 @@
 # ADR-0031: Screen sizes: three layouts chosen by the CSS viewport, not by inches
 
-- Status: Proposed. Amended 2026-12-21 (only Mali is worked on, see the amendment)
+- Status: Accepted 2026-12-24. Amended 2026-12-21 (only Mali is worked on, see the amendment)
 - Date: 2026-12-07
 - Builds on: ADR-0003 (separate desktop and Android UIs), ADR-0021 (payment screen)
 
@@ -136,8 +136,16 @@ Accepted from the survey (user's decision, 2026-12-07):
   and short (icon only, buttons 64×48 with 4 px padding a side, 72 px; the name as tooltip
   and for screen readers). An icon-only button (« / ») at
   the bottom of the menu switches them, with no visible text (`Skupi meni` / `Proširi meni`
-  only as tooltip and for screen readers), and the till remembers the choice. Prodaja
-  has no side menu.
+  only as tooltip and for screen readers), and the till remembers the choice. Since
+  2026-12-24 (user's decision) the menu has a third state, hidden, and is **one menu, the
+  same on every screen, Prodaja included**: the same eight entries (Prodaja, Avansi,
+  Dokumenti, Artikli, Klijenti, Kasiri, Izveštaji, Podešavanja; `Kartica` is a tab of
+  Podešavanja → L-PFR, ADR-0028, not an entry), the same widths (long 100 px, short 72 px),
+  the same button heights, and long when nothing has been chosen yet. The till remembers the
+  state. Hiding is done on Prodaja, by its title (`Prodaja «`), where the space matters; the
+  other screens do not hide it. While the menu is hidden every screen shows, at the left end
+  of its header, the same icon-only button (») that brings it back (`Prikaži meni` only as
+  tooltip and for screen readers), as Prodaja already does.
 - **Detail panels: total on top, buttons always reachable** (user's decision, 2026-12-10): a
   panel or dialog that shows one record (a receipt in Računi, an advance, a predračun) has
   three parts. Top, fixed: the kind and the number, then the key data (issued, buyer) with
