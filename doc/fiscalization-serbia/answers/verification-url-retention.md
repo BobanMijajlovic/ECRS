@@ -1,31 +1,39 @@
-# Verification URL: content, rebuild, retention
+# Verification URL: content, length, rebuild, retention, check without URL, copy
 
-- Questions: Can a receipt be verified/retrieved at PURS without the URL (manual form, taxpayer portal, API)? What is in verificationUrl, how long, can it be rebuilt from stored fields? Who must store the URL/journal and how long? Does the link expire?
-- Checked: 2026-12-22T10:04Z
+- Questions: Can a receipt be verified/retrieved at PURS without the URL? What is in verificationUrl, how long, can it be rebuilt from stored fields?
+- Questions: Who must keep URL/journal/QR and how long? Does a copy get its own URL and journal? Smallest set of the PFR response to keep?
+- Checked: 2026-12-29T15:40Z
 
-## Rules
-- URL = base from SetVerificationUrl command (`https://<host>/v/?vl=`) + parameter `vl` built by the PFR from receipt data, internal data and signature; "E-SDC generates a verification URL" after signing and journal — taxcore-en/Typical-Process-Flow.txt:32; Set-Verification-URL-Command.txt:1-6; ENDPOINTS.md:100.
-- Content per guide: the QR holds "URL за проверу исправности рачуна, као и интерне податке и дигитални потпис" — guide v1.17 П12, sources/tehnicko-uputstvo-esir-lpfr-v1.17.txt:1160-1170. Values in the URL must match sdcDateTime and the other signed fields — taxcore-en/Submit-Audit-Package.txt:7.
-- Length: official samples are ~858 characters (sandbox base + `vl=` value, URL-encoded) — taxcore-en/Create-Invoice.txt:431 and 1064. Real length varies with items/tax categories; ~500 B assumption is low, plan ~850-900 B.
-- Rebuild: the byte layout is on the TaxCore help page "Create Verification URL", which is not saved locally and was not reachable (JS menu, hash unknown). Visible from the sample: the `vl` value is base64 (URL-encoded) and contains the same material as encryptedInternalData + signature (both ~344-512 base64 chars each in the sample, Create-Invoice.txt:436-437). Only the PFR (secure element, encryption certificate) can create/verify it; encryptedInternalData is opaque to us. Rebuilding later from stored fields is therefore not documented; storing encryptedInternalData + signature + the other signed fields might allow it only if the layout is public (not confirmed).
-- Obligation to store the URL: none found. Only duty: the PFR puts it in the audit package; TaxCore rejects a package without it (status 78) — Submit-Audit-Package.txt:72. Package is deleted from the E-SDC after status 4 — same file:66. PURS therefore holds the URL, journal and invoice data.
-- Taxpayer/ESIR retention: ESIR electronic journal only "Обавезно за последњих 30 дана" (П16) — see esir-journal-retention.md. Law čl. 8 st. 5: after transfer to PURS no duty to keep data in the internal memory — zakon-...:83; obaveze-...:1089-1095, 1120-1135.
-- ESIR manufacturer's backend: no rule in law, pravilnik, uredba, obaveze or guide for it (greps for "чува/архив" only hit EFD internal memory, L-PFR error reports (guide:1443-1459) and audit packages (guide:1547-1556)).
-- The guide's QR rule applies per receipt at issue time (and e-receipts carry the URL as hyperlink, П12). Reprint/copy: КП copy has its own rules, see copy-receipt-kp.md.
+## Check without the URL
+- Public manual form https://suf.purs.gov.rs/verify/ (no login, reCAPTCHA), required fields: ПФР број рачуна, Бројач рачуна (e.g. 123/123), Укупан износ рачуна, ПФР време (server time zone). No PIB, items or URL — sources/web/suf-verify-form.txt (re-fetched 2026-12-29).
+- The pravilnik names only QR and hyperlink as routes; the manual form is not in it — Pravilnik o načinu provere 31/21 čl. 3.
+- On a valid receipt the buyer sees the data and may download a copy electronically (čl. 4); checking is possible 10 years from issue (čl. 5) — sources/web/pravilnik-provera-prijavljenih-racuna-31-21.txt.
+- No API or taxpayer-portal retrieval for ESIRs found.
 
-## Retrieval without the URL (checked 2026-12-22T10:04Z)
-- Public manual check exists: https://suf.purs.gov.rs/verify/ (no login, reCAPTCHA). Fields: ПФР број рачуна (invoice number requestedBy-signedBy-ordinal, max 40), Бројач рачуна (mask 99-9999999, i.e. counter/extension), Укупан износ рачуна, ПФР време (sdcDateTime, server time zone). PIB, items, URL are NOT needed — sources/web/suf-verify-form.txt (live page fetched).
-- Who: anyone (buyer or any holder of the data). Law čl. 10 st. 1 and Pravilnik 31/21 čl. 2-3 name buyers; čl. 3 lists only QR and hyperlink as the official routes, the manual form is not named in the pravilnik — sources/web/pravilnik-provera-prijavljenih-racuna-31-21.txt.
-- Result: valid / invalid / system unavailable; on valid, view of receipt data (čl. 5 st. 2 Zakona), copy download in electronic form (Pravilnik čl. 4). A third-party guide says the page also shows the "Journal" text (not tested by us).
-- Window: "Провера ... је могућа 10 година након датума издавања" — Pravilnik 31/21 čl. 5. Repeatable (čl. 3 st. 3).
-- So after deleting the URL, the receipt stays reachable for 10 years with data we keep: PFR invoice number, counter, total amount, sdcDateTime (exact, to the second, as in the journal). Keep these four exactly.
-- Taxpayer portal (ePorezi / SUF taxpayer portal listing receipts) and any API for ESIR makers to fetch a receipt: not found in local docs; no endpoint in ENDPOINTS.md/taxcore-en does this. Not confirmed either way.
+## URL content and rebuild
+- URL = base from SetVerificationUrl command + URL-encoded base64 of: version 0x03, requestedBy 8, signedBy 8, totalCounter i32 LE, transactionTypeCounter i32 LE, total x 10000 u64 LE, time ms u64 BE, invoiceType 1, transactionType 1, buyerId length 1 + 0-20, encryptedInternalData 256/512, signature 256, MD5 of all previous 16 — sources/web/taxcore-Create-Verification-URL.txt.
+- Length: 572-848 bytes before encoding; about 850 characters with 256-byte internal data (official sample, Create-Invoice.txt:431), about 1200 with 512 (computed). Which the Serbian card uses: not known until a test card.
+- Every input is in the POS request or InvoiceResult (requestedBy, signedBy, sdcDateTime, counters, totalAmount, types, buyerId, encryptedInternalData, signature) — Create-Invoice.txt:374-398. So it can be rebuilt (inference from the layout).
+- Caveat: InvoiceResult sample sdcDateTime has whole seconds while the URL holds milliseconds (Create-Invoice.txt:411; sample URL decodes to .000). Whole seconds are not prescribed: rebuild at receipt time, compare, keep the string if it differs.
+- The URL contains encryptedInternalData and signature, so storing all three is redundant. Internal data is readable only by PURS — taxcore-Internal-Data.txt.
 
-## Practice of other systems (not a rule)
-- Third-party description of the manual form: https://www.fiscal-requirements.com/news/1893-checking-the-fiscal-receipts-in-serbia-if-no-qr-code-is-not-available
+## Retention
+- Law, pravilnik, guide: no duty found for ESIR or its maker to keep URL, QR or journal after issue.
+- ESIR electronic journal: list of all issued receipts with search, last 30 days — guide v1.17 §7.4.2 П16 (txt:878-884). It does not say the journal text or QR must be shown.
+- Internal memory data need not be kept after transfer to PURS — Zakon čl. 8 st. 5 (PFR side).
+- The PFR puts URL and journal into the audit package (status 78 without URL; Create-Invoice.txt:136) — PURS holds them.
+- QR/hyperlink is mandatory when the receipt is issued — Zakon čl. 5 st. 2 tač. 15; guide П12 (txt:1160-1173). Until the original is printed, keep what printing needs (reprint-after-print-failure.md).
+
+## Copy
+- A copy is a new request to the PFR (invoiceType Copy, referentDocumentNumber mandatory, referentDocumentDT optional) and gets its own invoice number, signature, URL and journal — Create-Invoice.txt:105-117, 374-398; Invoice-and-Transaction-Types.txt:39. The original's strings are not inputs.
+
+## Smallest set to keep (inference)
+- To show/check: invoiceNumber, invoiceCounter, totalAmount, exact sdcDateTime.
+- To copy/refund: the request data (items with labels, name, price, quantity; payments; cashier; buyer ID, cost center) + invoiceNumber + sdcDateTime; taxItems (label, rate, amount).
+- To recreate the QR/link of the original: URL, or encryptedInternalData + signature (binary, 512-768 bytes).
 
 ## Open
-- Expiry of the verification link on the PURS side: the check system works 10 years (Pravilnik čl. 5); link-specific expiry not stated in any local document or digest. Ask PURS / test on sandbox (old receipt URL). Not in PURS-QUESTIONS.md.
-- Exact `vl` byte layout (can it be rebuilt): fetch the "Create Verification URL" page of the TaxCore help (not saved).
-- Accounting/tax retention (zakon o računovodstvu) is outside PURS documents; not checked.
-- Manual form untested: does it need exact sdcDateTime seconds, does it return the full journal, amount format (decimal separator)? Test on sandbox/production with a real receipt. Taxpayer portal/API for retrieving receipts by number: not found.
+- Link expiry: not stated beyond the 10-year check window.
+- Manual form untested: exact time format/seconds, amount format, whether it shows the journal. Test on sandbox.
+- Whether the PFR checks a copy's items against the original: not documented.
+- Accounting/tax retention (outside PURS documents): not checked.

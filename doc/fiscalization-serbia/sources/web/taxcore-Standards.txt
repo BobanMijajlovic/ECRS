@@ -1,0 +1,14 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1695495702/Standards/en-US
+Fetched: 2026-12-29T08:50Z
+
+E-SDC device complies with all current local regulations regarding safety usage, electromagnetic compatibility, temperature range and power supply.
+
+Particularly, in terms of electromagnetic compatibility, a product shall comply with the following standards
+
+- EN 55022:2010
+
+- EN 55032:2012
+
+- EN 55024:2010 A1:2015.
+
+A device's operational temperature range shall be 0° - 70° C (Commercial range).

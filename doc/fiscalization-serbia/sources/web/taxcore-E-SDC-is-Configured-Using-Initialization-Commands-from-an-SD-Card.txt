@@ -1,0 +1,25 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/46770570/E%2DSDC-is-Configured-Using-Initialization-Commands-from-an-SD-Card/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Commands File
+
+JSON file containing all pending commands must be stored in the root of the external disk volume and named {UID}.commands (e.g D:\\YJ37C9Z9.commands)
+
+Command file may be generated and downloaded from either Taxpayer Admin Portal (by taxpayers) or the internal back office portal (by tax authority officers).
+
+# Commands File Format
+
+Command file content must be formatted as valid JSON file.
+
+[
+    {
+      "commandId": "GUID",
+      "type": 0,
+      "payload": "Command Specific Json as string",
+      "uid": "string"
+    }
+]
+
+# End Of Line Characters
+
+E-SDC must be able to process commands file using any standard EOL characters.

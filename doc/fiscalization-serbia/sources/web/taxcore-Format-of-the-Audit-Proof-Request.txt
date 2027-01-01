@@ -1,0 +1,26 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/471794819/Format-of-the-Audit%2DProof-Request/en-US
+Fetched: 2026-12-29T08:50Z
+
+The audit-proof request is a textual file in JSON format:
+
+ProofOfAuditRequest {
+auditRequestPayload (string),
+sum (integer) 64bit unsigned,
+limit (integer) 64bit unsigned
+}
+
+ | Field
+ | Type
+ | Description
+
+ | auditRequestPayload
+ | Base64 Encoded String
+ | Byte array obtained from the secure element operation Start Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Audit>, encoded as Base64 string
+
+ | sum
+ | 64bit unsigned integer
+ | Sum of SALE and REFUND of Secure Element, as per Amount Status command in Fiscalization <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Fiscalization>
+
+ | limit
+ | 64bit unsigned integer
+ | The Limit Amount of the Secure Element, as per Amount Status command in Fiscalization <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Fiscalization>

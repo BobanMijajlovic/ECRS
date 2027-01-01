@@ -1,7 +1,8 @@
 # buyerCostCenterId codes 10, 11, 40 (seen in another vendor's ESIR) and 20-33
 
+- Questions: Is the optional buyer field the mechanism for Pravilnik čl. 11 st. 2-3 (number of another, non-fiscal document)?
 - Questions: What do codes 10 (Broj ZPPPDV), 11 (Broj obrasca operatera za refakciju), 40 (Broj jednonamenskog vaucera) refer to, are they official? What do 20, 21, 30-33 mean and when are they used?
-- Checked: 2026-12-15T22:30Z
+- Checked: 2026-12-27T19:22Z
 
 ## Rules
 - Official codebook for buyerCostCenterId (Опционо поље купца) in guide v1.17 §9.8 p.53-54 (txt l.2564-2580) and PURS help "Racun sa identifikacijom kupca" (sources/web/help-racun-sa-identifikacijom-kupca.txt:85-110): 20, 21, 30, 31, 32, 33, 50, 60 only. No 10, 11, 40. No newer source found.
@@ -23,6 +24,14 @@
 - 33 ИППО-ПДВ: letter I not found in any document (no form, no list entry). Not in Pravilnik 120/12 consolidated text; may be a newer form (2023/2024 amendments) - open.
 - Where on the receipt: after "ИД купца" and before "ЕСИР број": "Опционо поље купца: 30:099999999" (guide v1.17 §7.4.2 P4 p.27 l.1036-1042, §9.8 l.2510). Sample P1 "Промет Продаја са идентификацијом" shows ИД купца: 10:512456789 / Опционо поље купца: 20:01234567. Required in the request: buyerCostCenterId only together with buyerId (taxcore-en/Create-Invoice.txt:97); max 50 chars (API) but status table says 15 chars (Status-and-Error-Codes.txt:190, replaced by 2803) - keep code + number <= 15 chars to be safe.
 - Receipt types: documents restrict nothing per type; guide shows it on Промет-Продаја (P1, §7.4.2 P4) and Рефундација copies buyer data; 50/60 are the corporate-card Продаја/Рефундација cases. No source says ПП/ПР/АП/АР/РП allowed or forbidden for 20-33: test on SUF sandbox.
+
+## Optional field vs Pravilnik čl. 11 st. 2-3 (D-26)
+- Help codebook re-fetched 2026-12-27: still 20, 21, 30-33, 50, 60 only; none for a delivery note, invoice or other business document.
+- No PURS text found linking st. 2-3 to this field or naming another field for it. "Обавезе обвезника" (txt l.915-950) restates st. 1 only, not st. 2-3.
+- Test instruction: the field is "за ближе дефинисање документа или образаца ако је то потребно и дефинисано је званичним шифарником идентификација" — sources/web/purs-help-esir-manual-testing.txt:115; values not matching the codebook are a listed defect (l.460).
+- Inference, not a stated rule: the field doesn't cover st. 2-3 (closed codebook; needs buyerId, st. 2 doesn't depend on an identified buyer).
+
+- Receipt types (corrects the scenario note below): the same file lists under common mistakes "Опционо поље купца се појављује на рачунима који нису Промет Продаја" (l.449), although 60: is prescribed on Промет-Рефундација. Affects SANDBOX-TESTS 44.
 
 ## Practice of other systems (not a rule)
 - Another vendor's production ESIR offers 10 ZPPPDV, 11 operator refund form, 40 single-purpose voucher number besides official 20-33 (user's photo). Matches the help text wording (refakcija, voucher), probably a vendor extension or a codebook version not published in v1.17; nothing official found.

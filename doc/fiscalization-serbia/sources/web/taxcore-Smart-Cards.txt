@@ -1,0 +1,26 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/553675817/Smart-Cards/en-US
+Fetched: 2026-12-29T08:50Z
+
+For standard operations, each E-SDC requires a Smart card issued by a tax authority, which consists of two applets:
+
+- 
+Secure element Applet <https://tap.sandbox.suf.purs.gov.rs/help/view/162359223/Secure-Element-Applet> - used to apply a digital signature and maintain a set of fiscal counters in the offline mode
+
+- 
+PKI Applet <https://tap.sandbox.suf.purs.gov.rs/help/view/162359223/PKI-Applet> - used to authenticate and establish a secure connection with the TaxCore.API web service
+
+Both applets share the same PIN code. PIN is chosen during the process of requesting a secure element - see Requesting Additional Certificates <https://tap.sandbox.suf.purs.gov.rs/help/view/592518664/Requesting-additional-certificates>.
+
+PIN cannot be changed after it is selected.
+
+Each smart card is uniquely identified by a UID - Unique Identifier. Each digital certificate issued for E-SDCs has UID embedded in the certificate’s subject field.
+
+- 
+Secure Element Applet <https://tap.sandbox.suf.purs.gov.rs/help/view/162359223/Secure-Element-Applet>
+
+Secure element (SE) is a fiscal component implemented as a special software or a device designed to receive invoice data, perform signing and data processing and generate a response which is sent back to the caller for further actions.
+
+- 
+PKI Applet <https://tap.sandbox.suf.purs.gov.rs/help/view/162359223/PKI-Applet>
+
+PKI Applet contains a digital certificate and a private key used to authenticate E-SDC to TaxCore.API web services.

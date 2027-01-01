@@ -1,0 +1,14 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1721376217/E%2DSDC-Initialization/en-US
+Fetched: 2026-12-29T08:50Z
+
+Prior to the first use, the E-SDC has to be initialized. E-SDC must have access to the Secure Element during the initialization process in order to establish a secure connection with the TaxCore.API to obtain a set of initialization commands. The initialization commands are explained in the section Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/631169302/Commands>.
+
+For instructions on how to download the initialization commands, see Get Initialization Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Get-Initialization-Commands>.
+
+After processing the received initialization commands, the E-SDC must upload configuration commands results to TaxCore.API.
+
+In case of a poor or no internet connection, configuration commands results can be uploaded via file-based communication as explained in section E-SDC Stores a Command Execution Result to the SD Card or USB Drive <https://tap.sandbox.suf.purs.gov.rs/help/view/46770570/E%2DSDC-Stores-a-Command-Execution-Result-to-the-SD-Card-or-USB-Drive>.
+
+⚠️ Warning:
+
+Initialization of E-SDC has to be performed each time a new smart card is inserted into the reader.

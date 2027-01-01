@@ -1,0 +1,60 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/243804437/Mapping-Digital-Certificate-Subject-Parameters-to-Invoice-Fields/en-US
+Fetched: 2026-12-29T08:50Z
+
+Digital certificate exported using the Export Certificate APDU command (in DER format) contains taxpayer TIN and POS location (Shop or HQ Address that shall appear on the textual representation of the invoice).
+
+This example shows the mapping between a subject name/value pairs and invoice fields.
+
+Subject Field parameters with examples:
+
+CN = P22V International Trek Center
+
+SERIALNUMBER = P22VC8VR
+
+G = Albert
+
+SN = Mungin
+
+OU = International Trek Center
+
+O = International Trek Center
+
+STREET = 8844 Garcia
+
+L = West Covina
+
+S = California
+
+C = US
+
+ | Invoice Field
+ | Subject Parameter Name
+ | Note
+
+ | TIN
+ | N/A
+ | obtained by OID as explained in Extracting Taxpayer Identification Number from Digital Certificate-from-Digital-Certificate)
+
+ | Business Name
+ | O
+ | Legal name under which the business operates - see Extracting Taxpayer Information from Digital Certificate <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Extracting-Taxpayer-Information-from-Digital-Certificate>
+
+ | Shop Name
+ | OU
+ | It may be the same as Business Name if the Company HQ and sales location are the same. - see Extracting Taxpayer Information from Digital Certificate <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Extracting-Taxpayer-Information-from-Digital-Certificate>
+
+ | Address
+ | STREET
+ | Street name and number - see Extracting Taxpayer Information from Digital Certificate <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Extracting-Taxpayer-Information-from-Digital-Certificate>
+
+ | Location
+ | L
+ | City or town - see Extracting Taxpayer Information from Digital Certificate <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Extracting-Taxpayer-Information-from-Digital-Certificate>
+
+ | State
+ | S
+ | State, District or Region - see Extracting Taxpayer Information from Digital Certificate <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Extracting-Taxpayer-Information-from-Digital-Certificate>
+
+ | Country
+ | C
+ | ISO 2-letter Country Code. Optional field on the textual representation of the invoice - see Extracting Taxpayer Information from Digital Certificate <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Extracting-Taxpayer-Information-from-Digital-Certificate>

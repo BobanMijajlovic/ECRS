@@ -1,0 +1,104 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1920647237/Create-Verification-URL/en-US
+Fetched: 2026-12-29T08:50Z
+
+Verification URL is created based on values submitted by a POS to an E-SDC and values returned to the E-SDC from APDU commands as follows:
+
+- Byte array is created:
+
+ | Start
+ | Bytes
+ | Invoice Field
+ | Is an invoice field
+ | Description
+
+ | 0
+ | 1
+ | version
+ | Yes
+ | Current version is 0x03
+
+ | 1
+ | 8
+ | requestedBy
+ | Yes
+ | UID, ASCII encoding (e.g. JKGB3K14)
+
+ | 9
+ | 8
+ | signedBy
+ | Yes
+ | UID, ASCII encoding (e.g. JKGB3K14)
+
+ | 17
+ | 4
+ | totalCounter
+ | Yes
+ | Int32 Little Endian
+
+ | 21
+ | 4
+ | transactionTypeCounter
+ | Yes
+ | Int32 Little Endian
+
+ | 25
+ | 8
+ | totalAmount
+ | Yes
+ | totalInvoiceAmount * 10000 as Uint64 bit Little Endian
+
+ | 33
+ | 8
+ | dateAndTime
+ | Yes
+ | Unix Timestamp (number of milliseconds), 64bit unsigned integer Big Endian
+
+ | 41
+ | 1
+ | invoiceType
+ | Yes
+ | 0x00 (Normal), 0x01 (Pro Forma), 0x02 (Copy), 0x03(Training),0x04(Advance)
+
+ | 42
+ | 1
+ | transactionType
+ | Yes
+ | 0x00 (Sale), 0x01 (Refund)
+
+ | 43
+ | 1
+ | N/A
+ | No
+ | Buyer ID length in bytes
+
+ | 44
+ | 0-20
+ | buyerId
+ | Yes
+ | ASCII Encoding
+
+ | 44-64
+ | 256 or 512
+ | encryptedInternalData
+ | Yes
+ | Encrypted Internal Data received from SE after Invoice Sign APDU command, 256 or 512 bytes long
+
+ | 300-320 or 556-576
+ | 256
+ | signature
+ | Yes
+ | Signature received from SE after Invoice Sign APDU command, 256 bytes long
+
+ | 556-576 or 812-832
+ | 16
+ | N/A
+ | No
+ | MD5 hash of all previous bytes
+
+- Created byte array is encoded as base64 string, which is additionally encoded, to comply with the URL standards.
+
+- Encoded string is appended to the verification URL received from the Set Verification URL Command <https://tap.sandbox.suf.purs.gov.rs/help/view/2076877154/Set-Verification-URL-Command>.
+
+⚠️ Warning:
+
+Values for dateAndTime and all other fields must match the values submitted to the Secure Element for digital signing (see Sign Invoice in Fiscalization <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Fiscalization>), as well as the values in the audit package (see Create Invoice <https://tap.sandbox.suf.purs.gov.rs/help/view/148373445/Create-Invoice>).

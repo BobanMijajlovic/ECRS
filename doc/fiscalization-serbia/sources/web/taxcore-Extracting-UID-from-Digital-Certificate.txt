@@ -1,0 +1,8 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/909896509/Extracting-UID-from-Digital-Certificate/en-US
+Fetched: 2026-12-29T08:50Z
+
+Digital certificate exported using the Export Certificate APDU command <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/General-Commands> (in DER format) contains the UID of the taxpayer's secure element.
+
+UID is stored in the digital certificate as an SERIALNUMBER value in the certificate Subject field.
+
+[IMG /help/images/image-ab004202-4e5b-458c-bb18-816d5ce4bb8f.png image.png]

@@ -1,0 +1,78 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1386380691/Required-Drivers/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Introduction
+
+Smart cards are programmed with PKI firmware according to the GIDS (Generic Identity Device Specification) standard. Appropriate drivers will be installed/programmed on an E-SDC in order to enable PKI Applet usage.
+
+# Windows OS Drivers
+
+GIDS driver is an integral part of Windows OS since Windows 7 SP1, enabling the instant use of a smart card. No additional driver installation is required.
+
+# Linux OS Drivers
+
+In order to use PKI Applet on a Linux based OS, a pkcs11 driver from the OpenSC library is required. OpenSC libraries and tools are freely available on https://github.com/OpenSC <https://github.com/OpenSC>.
+
+In the following example, the installation of required drivers, libraries, and tools on Debian / Ubuntu flavor of Linux OS with USB based card reader is shown. It is assumed that OpenSSL is used for TLS/SSL communication.
+
+- Install card reader driver
+
+apt-get install libudev-dev
+wget https://alioth.debian.org/frs/download.php/file/4126/pcsc-lite-x.y.z.tar.bz2
+tar -xf pcsc-lite-x.y.z.tar.bz2
+cd pcsc-lite-x.y.z
+./configure
+make
+make install
+aptitude install libusb-1.0-0-dev
+wget https://alioth.debian.org/frs/download.php/file/4111/ccid-x.y.z.tar.bz2
+tar -xf ccid-x.y.z.tar.bz2
+cd ccid-x.y.z
+./configure
+make
+make install
+copy 92_pcscd_ccid.rules file from src directory to /etc/udev/rules.d/
+# aptitude install libltdl-dev
+wget http://ftp.de.debian.org/debian/pool/main/o/openct/openct_x.y.z.orig.tar.gz
+tar -xf openct_x.y.z.orig.tar.gz
+cd openct_x.y.z
+./configure
+# make
+make all
+
+- Install OpenSSL development library
+
+apt-get install libssl-dev
+
+- Install OpenSC package
+
+wget http://cznic.dl.sourceforge.net/project/opensc/OpenSC/opensc-x.y.z/opensc-x.y.z.tar.gz
+tar -xf opensc-x.y.z.tar.gz
+cd opensc-x.y.z
+./configure
+make
+make install
+
+Run the opensc-tool command from the terminal
+
+If you get the message that libopensc.so.3 cannot be loaded, find it with
+
+find / -name “libopensc.so”
+
+Copy found library to /usr/lib
+
+- Install libp11 library
+
+apt-get install libp11-2
+
+- Install engine_pkcs11 library
+
+- Download source code from https://github.com/OpenSC/engine_pkcs11/releases/ <https://github.com/OpenSC/engine_pkcs11/releases/>
+
+- Build and install library according to instructions found project page
+
+After the above steps are executed, the certificate will be accessible from the appropriate slot/token using a PKCS11 family of functions from the lipb11 library. ENGINE family of functions can be used to load the pkcs11 engine in the OpenSSL.
+
+# Other Platforms and Operating Systems
+
+Please contact OpenSC community (https://github.com/OpenSC <https://github.com/OpenSC>) for further information.

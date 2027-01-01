@@ -1,0 +1,14 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/162359223/Secure-Element-Applet/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Introduction
+
+Secure element (SE) is a fiscal component implemented as a special software or a device designed to receive invoice data, perform signing and data processing and generate a response which is sent back to the caller for further actions.
+
+This response provides the authenticity of invoice data.
+
+Secure Element is issued and controlled by the tax authority. The main purpose of the SE is to sign invoices using a taxpayer’s digital certificate, control audits and maintain a set of fiscal counters.
+
+Each taxpayer is uniquely identified using digital certificates based on the Public Key Infrastructure (PKI).
+
+Secure element will stop issuing invoices if the maximum allowed amount for that particular fiscal device is exceeded – this facilitates the regular audit and forces taxpayers to report back to the tax authority system. Likewise, the SE will continue to produce fiscal invoices once it receives proof from TaxCore.API that audit has been received and stored on the tax authority’s system.

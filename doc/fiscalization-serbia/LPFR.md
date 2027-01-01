@@ -1,12 +1,15 @@
 # How our L-PFR works
 
-This describes how our L-PFR (E-SDC) works, as designed. The design is still **Proposed**
-(ADR-0015, ADR-0016, ADR-0017), and the parts we haven't confirmed are listed in §13.
+This describes how our L-PFR (E-SDC) works, as designed (ADR-0015, ADR-0016, ADR-0017, all
+Accepted). The parts we haven't confirmed are listed in §13.
 
 Sources:
 - the PURS guide v1.17 ([sources/tehnicko-uputstvo-esir-lpfr-v1.17.txt](sources/tehnicko-uputstvo-esir-lpfr-v1.17.txt)),
   cited like "13 П7" (section 13, requirement П7)
 - the TaxCore help pages in [sources/taxcore-en/](sources/taxcore-en/), cited by page name
+- the TaxCore E-SDC pages (card commands, audit package, verification URL, local audit) in
+  `sources/web/taxcore-*.txt`; the exact bytes are collected in
+  [answers/esdc-signing-audit-formats.md](answers/esdc-signing-audit-formats.md)
 
 Related:
 - [FLOW.md](FLOW.md): how the ESIR uses a PFR
@@ -61,15 +64,22 @@ It is **a separate product**, with its own install, version, updates and PURS ap
 **L-PFR Monitor (Windows and Linux):** the L-PFR's own screen.
 - A separate app with its own download (`/download/lpfr-monitor`), installer, version and
   updates.
-- It shows the status, card, PIN, pairing code, activation and update acceptance.
+- It shows the status, card, PIN, activation and update acceptance.
 - It talks to the service only over a local pipe or socket, and closing it never stops
   receipts.
 - On Android, the screen is part of the L-PFR app. See ADR-0015.
 
 **Where it runs:**
-- **On the device (the default):** the L-PFR listens on `127.0.0.1`.
+- **`/api/v3` listens on the device and on its network address** (decided 2026-12-24), port
+  `7711` to start with.
+  - The port is changed on Monitor (field `Port`). A taken port is an error; the L-PFR never
+    picks another one by itself.
+  - `Dostupan na mreži` is on after the install. Monitor lists both addresses (`Na ovom
+    uređaju`, `Na mreži`).
+  - Our ESIR on the same device calls `127.0.0.1:7711`.
 - **Per store:** one L-PFR on the store's LAN serves several ESIRs (guide p. 7). Use it only
   on a separate POS Wi-Fi or VLAN.
+- **`/mgmt/v1` listens only on `127.0.0.1`.**
 
 **First start:**
 1. The L-PFR starts in the environment its build allows (§11).
@@ -95,13 +105,9 @@ It is **a separate product**, with its own install, version, updates and PURS ap
      then gives the license back. The same code then works on the new one.
    - If the old one is broken, the same code moves the license (at most 3 times in 30
      days). The old device gets 7 days of grace, then stops.
-4. **Pairing with our ESIR:**
-   1. The L-PFR's screen shows a 6-digit code. It is valid for 2 minutes and allows 5 tries.
-   2. The manager enters it in the ESIR.
-   3. The ESIR calls `POST /mgmt/v1/pairing` and receives a token.
-   4. The ESIR pins the L-PFR's certificate.
 
-A third-party ESIR doesn't pair. It only uses `/api/v3`.
+There is no pairing (ADR-0015, amendment 2026-12-17). Our ESIR reaches `/mgmt/v1` because it
+is on the same device. A third-party ESIR only uses `/api/v3`.
 
 ## 3. Startup, every time
 
@@ -116,7 +122,12 @@ A third-party ESIR doesn't pair. It only uses `/api/v3`.
    (`POST /api/v3/pin`).
    - The PIN is kept in RAM only.
    - It stays valid until the card is removed or the L-PFR stops.
-5. Sync the clock through NTP. The NTP server comes from SUF command 1.
+5. Sync the clock through NTP, at every start and at least every 48 hours (guide 11). The
+   NTP server comes from SUF command 1.
+   - **A receipt is never signed with a time earlier than the last receipt's** (11 П3, the
+     drift control of a software L-PFR). The time of the last receipt is in `fiscal.db`. If
+     the clock is behind it, the L-PFR signs nothing until the clock is corrected, and shows
+     why on its screen.
 6. If there is internet:
    1. Get a token (`GET /api/v3/sdc/token`, with the card's client certificate).
    2. Pull the initialization commands (`GET /api/v3/sdc/commands`).
@@ -133,13 +144,21 @@ What the ESIR sends and gets back is in [FLOW.md §5](FLOW.md). Inside the L-PFR
    - every tax label exists and is active, or was active at `referentDocumentDT` (2310, 18 П2)
 2. **Taxes:** calculated from the current tax-rate group, rounded half-up to 4 decimals
    (*How SDC Calculates Taxes*).
-3. **Signing:** the card signs the receipt (Sign Invoice APDU) and returns the signature,
-   the counters and the internal data.
+3. **Signing:** the card signs the receipt (Sign Invoice APDU: time, seller TIN, buyer ID,
+   invoice and transaction type, the amount and the tax amount per label, all × 10000) and
+   returns the signature, the counter of that type, the total counter and the encrypted
+   internal data.
 4. **The receipt text and QR code:**
-   - the `journal` text, in the language from `Accept-Language`
-   - the verification URL (base from SUF command 2) and the QR code
-5. **The audit package:** built and encrypted (AES-256, with the key from
-   `/api/v3/encryption-certificate`).
+   - the `journal` text, 40 characters per line, in the language from `Accept-Language`
+     (`sr-Cyrl-RS` is required)
+   - the verification URL (base from SUF command 2; the bytes end with their MD5, then
+     base64 and URL-encoding) and the QR code
+5. **The audit package:** the JSON `{ request, result }`, where `result` also carries the
+   `mrc` (product code and product version code from the signed product file, then the
+   device serial number `L-nnnnnn`; ADR-0015, amendment 2026-12-27).
+   - Encrypted with AES-256-CBC, a new random key and IV per package.
+   - The key and the IV are each encrypted with **the TaxCore public key exported from the
+     card** (Export TaxCore Public Key APDU), not with `/api/v3/encryption-certificate`.
 6. **Saved before answering:** the package, the journal entry and the `RequestId` are
    written in one SQLite transaction with `fsync` (13 П7).
 7. **Answer:** `InvoiceResult` goes to the ESIR.
@@ -165,7 +184,7 @@ Every call goes to the TaxCore URL from the certificate. Every call except `toke
 
 | Status | The L-PFR |
 |---|---|
-| 4 (verified) | Deletes the package at once (*Submit Audit Package*) |
+| 4 (verified) | Marks the package as received and keeps it until the proof of audit (10 П18, П21, 15 П4; decided 2026-12-24). *Submit Audit Package* allows deleting it here; the questionnaire doesn't |
 | 1 (server couldn't store it) | Sends it again later |
 | anything else | Neither deletes nor resends it. It logs the error and shows it on its screen |
 
@@ -174,6 +193,7 @@ Every call goes to the TaxCore URL from the certificate. Every call except `toke
 2. SUF sends command 5 (ForwardProofOfAudit).
 3. The L-PFR passes it to the card with End Audit APDU.
 4. This clears the card's unconfirmed amount, so `1400` and `2210` go away.
+5. Only now the L-PFR deletes the packages marked as received, at once.
 
 ## 6. Working offline
 
@@ -196,15 +216,24 @@ Every call goes to the TaxCore URL from the certificate. Every call except `toke
   - more than 5 days without internet (Teron seems to lock; the law doesn't ask for it)
   - the clock more than 15 minutes off the server
 - **Local audit**, when there is no internet (guide 14):
-  1. On request, the L-PFR writes to a USB drive or SD card:
-     - `\<JID>\Audit\ARP.bin` (result of Begin Audit APDU)
+  1. It starts with `IZVEZI RAČUNE` on the L-PFR's screen (a start command is accepted for a
+     software L-PFR; the manual-testing guide). It works with or without the card.
+  2. **Commands first:** if the drive has a `.commands` file, the L-PFR runs it before the
+     export. It looks in `\<JID>\<JID>.commands` (guide 13 П6) and in the root of the drive
+     (TaxCore, *File Based Communication*).
+  3. It writes the result of every command to `<JID>.results`
+     (`[{ commandId, success, dateAndTime }]`), next to the `.commands` file.
+  4. It writes to the USB drive or SD card:
+     - `\<JID>\Audit\ARP.bin` (result of Start Audit APDU, 260 bytes)
      - `\<JID>\Audit\{JID}-{JID}-{n}.json` (the audit packages)
-  2. It creates the folders if they don't exist (14 П2). It shows a message when the export
+  5. It creates the folders if they don't exist (14 П2). It shows a message when the export
      starts and when it ends (14 П4).
-  3. The taxpayer takes the drive to the TAP portal.
-  4. TAP puts a `\<JID>\<JID>.commands` file on the drive, which includes the end-of-audit
-     command.
-  5. The L-PFR reads and runs those commands (13 П6, 14 П5).
+  6. The taxpayer takes the drive to the TAP portal.
+  7. TAP puts a `.commands` file on the drive, which includes the end-of-audit command. The
+     L-PFR runs it as in step 2 (14 П5).
+  - **The file layout follows the guide.** The manual-testing guide and TaxCore use
+    `\<JID>\{UID}.arp` with the packages beside it. That layout is a switch in the L-PFR's
+    configuration until PURS answers (PURS-QUESTIONS 42).
 
 ## 7. SUF commands
 
@@ -250,7 +279,7 @@ flowchart LR
   subgraph FDB["fiscal.db (SQLite, full fsync)"]
     direction TB
     subgraph FIS["Fiscal data (guide) — emptied by a reset"]
-      AP["Audit packages<br/>until SUF confirms"]
+      AP["Audit packages<br/>until the proof of audit"]
       JR["Journal + verification URL + InvoiceResult<br/>by RequestId, 30 days"]
       TR["Tax-rate groups<br/>forever"]
       CM["SUF commands<br/>+ executed IDs"]
@@ -258,7 +287,6 @@ flowchart LR
     end
     subgraph OUR["Our data — kept through a reset"]
       LI["License file<br/>last license check"]
-      PA["Paired ESIRs<br/>token hashes"]
       VE["Last version, update result<br/>last server time"]
     end
   end
@@ -270,12 +298,12 @@ flowchart LR
 
 | Store | Contents | Kept |
 |---|---|---|
-| `fiscal.db` | Audit packages | Until status 4, then deleted at once |
+| `fiscal.db` | Audit packages | Until the proof of audit, then deleted at once (§5) |
 | | Journal, verification URL and `InvoiceResult`, by `RequestId` (for recovery) | 30 days, separate from the packages, never before the package is confirmed |
 | | Tax-rate groups | Forever, including old ones (18 П2) |
 | | Executed command IDs | Until confirmed, then a while longer, so no command runs twice |
 | | Settings from SUF commands, time of the last receipt | Current value only |
-| | Ours: license file, last license check, last server time, paired ESIRs (token hashes), last version and update result | Current value only, kept through a reset |
+| | Ours: license file, last license check, last server time, last version and update result | Current value only, kept through a reset |
 | `log/` (one file per day) | Error log in local time, exportable to USB or SD in a readable format | 90 days or 50 MB, whichever comes first, rolling. The guide's 30 days is optional (12 П4) |
 
 - The log is kept apart so it can never take space from `fiscal.db`, and is cut first when space is low.
@@ -316,7 +344,8 @@ acceptance (ADR-0015, ADR-0016).
 4. **Ready:** the package waits next to the current one. `GET /mgmt/v1/update` shows `ready`,
    and that is the flag the ESIR reads.
 5. **Accept:**
-   - A manager accepts in our ESIR or on the L-PFR's screen, now or tonight.
+   - A manager accepts in our ESIR or on the L-PFR's screen (`AŽURIRAJ`). There is no
+     "tonight" and no "later"; closing the dialog is later.
    - The install takes about 30 seconds without receipts.
 6. **Backup and rollback:**
    - The previous version is always kept.
@@ -333,9 +362,10 @@ full list is in ADR-0015.
 
 - **`/api/v3`:**
   - It has no client authentication, by the official design, so access is limited by where
-    it runs: `127.0.0.1`, dedicated POS devices, and an MDM allowlist on Android.
+    it runs: dedicated POS devices, a separate POS network, and an MDM allowlist on Android.
   - It exposes only the six official endpoints.
-- **`/mgmt/v1`:** separate port, always HTTPS, a pairing token on every call except pairing.
+- **`/mgmt/v1`:** separate port, always HTTPS, only on `127.0.0.1`. No pairing and no token;
+  `apply`, `rollback` and `reset` carry the manager's acceptance.
 - **The card:**
   - Only the L-PFR talks to it. There are no endpoints for it.
   - After too many wrong PINs, the card locks permanently (`2110`) and goes back to the
@@ -343,7 +373,7 @@ full list is in ADR-0015.
 - **Updates:**
   - Signed with our update key, which is separate from the Android APK key.
   - The L-PFR has two public keys built in, the current one and an offline backup.
-- **Secrets:** the pairing token and the certificate pin are kept in the OS key store.
+- **Secrets:** the license key and the renewal token are kept in the OS key store.
 
 ## 11. Environments and testing
 
@@ -386,28 +416,32 @@ The full list is in [FLOW.md §11](FLOW.md). The ones the L-PFR itself produces 
 | `2210` | Card locked until an audit completes |
 | `2220` / `2230` | Card communication failed / protocol mismatch |
 | `2310` | Unknown or inactive tax label |
-| `2400` | L-PFR not configured |
+| `2400` | L-PFR not configured; also not activated, or the license isn't valid (the reason is on `/mgmt/v1`) |
 | `2809` | Card certificate expired |
 
 ## 13. Not confirmed yet
 
-- **Docs we haven't saved:**
-  - the card commands (APDU) and the PKI applet
-  - the audit package format and encryption
-  - the verification URL and QR code formats
-
-  §4–§6 can't be implemented exactly without them.
-- **Offline limits:** the 5 days are in the law, per receipt (§6). The 15 minutes of clock
-  drift we only have from Teron, not from an official source.
-- **The internal-memory rulebook** (Sl. glasnik RS 31/21, 99/21) may add rules for §8.
+- **Known only with a PURS test card:**
+  - the applet version on the cards (it decides the PIN encoding and the CRC variant)
+  - the content of `ARP.bin`: raw 260 bytes is our assumption
+  - the internal data and the card's signature algorithm. They are opaque to the L-PFR, so
+    only `se-sim` guesses them
+- **The certificate for `sdc/token` on Android.** TaxCore describes only PKCS#11 (Windows,
+  Linux). On Android we read the PKI applet (GIDS) with our own APDU code, and the same code
+  can run on Windows. Reading the certificate is shown in DTI's public Secure Element Reader;
+  the signing for mutual TLS follows the OpenSC GIDS driver. To check on the test card: which
+  TLS version and signature the card supports
+  ([answers/arp-file-error-format-log-android-pki.md](answers/arp-file-error-format-log-android-pki.md)).
+- **Which code `/api/v3` returns when the clock is behind the last receipt** (§3).
+- **The 15 minutes of clock drift** we only have from Teron, not from an official source.
 - **The user documentation must state** how many receipts the L-PFR can store offline
-  (10 П6).
-- **When audit packages are deleted:** *Submit Audit Package* says at status 4, but
-  [FLOW.md §10](FLOW.md) says "only after a proof of audit". Confirm on the sandbox and fix
-  the one that is wrong.
-- **Questions for PURS:**
-  - whether an external Bluetooth reader is accepted
-  - whether PURS cards break out to SIM size
-  - whether a fix that changes nothing visible needs re-approval
+  (10 П6). Not measured yet.
+- **Questions for PURS** ([PURS-QUESTIONS.md](PURS-QUESTIONS.md)):
+  - 13: deleting packages only after the proof of audit (we follow the questionnaire)
+  - 42: the name, the folder and the encoding of the ARP file
+  - 43: errors to the ESIR as `text/plain` or JSON. The L-PFR can answer either way, and our
+    `pfr-client` reads both
+  - whether an external Bluetooth reader is accepted, and whether PURS cards break out to
+    SIM size
 - **Checked against the real thing only once we have sandbox access and the SDC-Analyzer**
   (ADR-0017).

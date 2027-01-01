@@ -1,0 +1,4 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/162359223/PKI-Applet/en-US
+Fetched: 2026-12-29T08:50Z
+
+PKI Applet contains a digital certificate and a private key used to authenticate E-SDC to TaxCore.API web services.

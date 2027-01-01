@@ -1,0 +1,348 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1060897340/Audit/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Export TaxCore Public Key
+
+Returns 259 bytes data structure represents public card key (256 bytes modulus and 3 bytes exponent). This key is used to encrypt Audit packages.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 2.0.0
+ | Case2Extended
+ | 0x88
+ | 0x07
+ | 0x0400
+ | none
+ | none
+ | 0x000000
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0
+ | 259 bytes data
+ | 0x0900
+
+Example:
+
+Request:    88070400000000
+
+Response: 256 bytes modulus + 3 bytes exponent + 9000
+
+# Export Audit Data
+
+Exports encrypted audit data.
+
+ℹ️ Note:
+
+From the SE version 3.2.5, optionally, CRC can be calculated and used for data verification. If CRC is not used, the command is the same as in the previous applet version.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 2.0.0 (no CRC)
+ | Case2Extended
+ | 0x88
+ | 0x12
+ | 0x0400
+ | none
+ | none
+ | 0x000000
+
+ | >= 3.2.5 (with CRC)
+ | Case2Extended
+ | 0x88
+ | 0x12
+ | 0x0102
+ | none
+ | none
+ | 0x000000
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0 (no CRC)
+ | 565 or 821 bytes data
+ | 0x9000
+
+ | >= 3.2.5 (with CRC)
+ | 569 or 825 bytes data
+ | 0x9000
+
+⚠️ Warning:
+
+Depending on the Internal Data, the total length of the structure is 565 or 821 bytes. For versions 3.2.5 or later if CRC is used, the total length can be 569 or 825 if CRC is added.
+
+Exported audit data has the following structure, without CRC:
+
+ | Offset
+ | Length
+ | Data
+ | Note
+
+ | 0
+ | 4
+ | TaxCore Key Version
+ | 
+
+ | 4
+ | 256
+ | Crypted Internal Data
+ | The length of Crypted Internal Data can be 256 or 512 bytes
+
+ | 260 or 516
+ | 20
+ | Taxpayer Identification Number (TIN)
+ | 
+
+ | 280 or 536
+ | 20
+ | Buyer ID
+ | 
+
+ | 300 or 556
+ | 1
+ | Invoice type
+ | 
+
+ | 301 or 557
+ | 1
+ | Transaction type
+ | 
+
+ | 302 or 558
+ | 7
+ | Invoice amount
+ | 
+
+ | 309 or 565
+ | 256
+ | Digital signature of the above structure
+ | 
+
+Exported audit data has the following structure, with CRC:
+
+ | Offset
+ | Length
+ | Data
+ | Note
+
+ | 0
+ | 4
+ | TaxCore Key Version
+ | 
+
+ | 4
+ | 256
+ | Crypted Internal Data
+ | The length of Crypted Internal Data can be 256 or 512 bytes
+
+ | 260 or 516
+ | 20
+ | Taxpayer Identification Number (TIN)
+ | 
+
+ | 280 or 536
+ | 20
+ | Buyer ID
+ | 
+
+ | 300 or 556
+ | 1
+ | Invoice type
+ | 
+
+ | 301 or 557
+ | 1
+ | Transaction type
+ | 
+
+ | 302 or 558
+ | 7
+ | Invoice amount
+ | 
+
+ | 309 or 565
+ | 256
+ | Digital signature of the above structure
+ | 
+
+ | 565 or 821
+ | 4
+ | CRC
+ | CRC is calculated from 0 to 565 or 821 bytes.
+
+Example 1 (without CRC):
+
+Request:	88120400000000
+
+Response:	565 or 821 bytes + 9000
+
+Example 2 (with CRC):
+
+Request:	88120102000000
+
+Response:	569 or 825 bytes + 9000
+
+# Start Audit
+
+Notifies the Secure element that the audit process has been initialized by E-SDC.
+
+Secure element returns an encrypted message that shall be submitted to TaxCore as the content of the field auditRequestPayload of audit-proof request <https://tap.sandbox.suf.purs.gov.rs/help/view/471794819/Format-of-the-Audit%2DProof-Request>.
+
+ℹ️ Note:
+
+From the SE version 3.2.5, optionally, CRC can be calculated and used for data verification. If CRC is not used, the command is the same as in the previous applet version.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 2.0.0 (no CRC)
+ | Case2Extended
+ | 0x88
+ | 0x21
+ | 0x0400
+ | none
+ | none
+ | 0x000000
+
+ | >= 3.2.5 (with CRC)
+ | Case2Extended
+ | 0x88
+ | 0x21
+ | 0x0102
+ | none
+ | none
+ | 0x000000
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0 (no CRC)
+ | 260 bytes data
+ | 0x9000
+
+ | >= 3.2.5 (with CRC)
+ | 264 bytes data
+ | 0x9000
+
+Example 1 (without CRC):
+
+Request:	88210400000000
+
+Response: 260 bytes data + 9000
+
+Example 2 (with CRC):
+
+Request:	88210102000000
+
+Response: 260 bytes data + 4 bytes CRC data + 9000
+
+# End Audit
+
+Notifies the Secure element that the audit process has been finalized by TaxCore.
+If APDU Command status is OK (0x90 0x00) consider the audit operation is completed.
+
+ℹ️ Note:
+
+From the SE version 3.2.5, optionally, CRC can be calculated and used for data verification. If CRC is not used, the command is the same as in the previous applet version.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 2.0.0 (no CRC)
+ | Case3Extended
+ | 0x88
+ | 0x20
+ | 0x0400
+ | 0x000100
+ | 256 bytes received from TaxCore
+ | none
+
+ | >= 3.2.5 (with CRC)
+ | Case3Extended
+ | 0x88
+ | 0x20
+ | 0x0102
+ | 0x000104
+ | 256 bytes received from TaxCore 
++ 4 bytes for CRC
+ | none
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0 (no CRC)
+ | none
+ | 0x9000
+
+ | >= 3.2.5 (with CRC)
+ | none
+ | 0x9000
+
+Example 1 (without CRC):
+
+Command Data:	253AB91A21859A06813E8A880E10BA0C67A09DDBED0B7E001F638CA015D2E414744E0C5C2E0F5F827DFCB0B14144FBB14E96C6A1C31E9163725FAA59D0A2D4CDDDBDDA30BA0E4EA2CAE2C4D2D77371C11E00A943CFE4666112E152B477972FED9516F551E73CA8E86C2ED371DDC06D5CC96A07D1AC25C028356AC4F07FF7B0034BF53187A9BF6284F6E633207F46BCFC1A030F3DBA4A77DFF154EE8DCDEE4920080CC23C8DF65C19B7150A786E2EB7C24A5C9103FFCF5B68348C23538FDDB115734DB6CF58F6A1C0558C2D32A4AA68BFCE33AB6F377329D01D9C2EA6F9626465A2C2FF065F6B330CC48893B1DEE561DD860599EC91996E4CAC6A91173421DE89
+
+Request:	88200400000100253AB91A21859A06813E8A880E10BA0C67A09DDBED0B7E001F638CA015D2E414744E0C5C2E0F5F827DFCB0B14144FBB14E96C6A1C31E9163725FAA59D0A2D4CDDDBDDA30BA0E4EA2CAE2C4D2D77371C11E00A943CFE4666112E152B477972FED9516F551E73CA8E86C2ED371DDC06D5CC96A07D1AC25C028356AC4F07FF7B0034BF53187A9BF6284F6E633207F46BCFC1A030F3DBA4A77DFF154EE8DCDEE4920080CC23C8DF65C19B7150A786E2EB7C24A5C9103FFCF5B68348C23538FDDB115734DB6CF58F6A1C0558C2D32A4AA68BFCE33AB6F377329D01D9C2EA6F9626465A2C2FF065F6B330CC48893B1DEE561DD860599EC91996E4CAC6A91173421DE89 9000
+
+Example 2 (with CRC):
+
+Command Data:	253AB91A21859A06813E8A880E10BA0C67A09DDBED0B7E001F638CA015D2E414744E0C5C2E0F5F827DFCB0B14144FBB14E96C6A1C31E9163725FAA59D0A2D4CDDDBDDA30BA0E4EA2CAE2C4D2D77371C11E00A943CFE4666112E152B477972FED9516F551E73CA8E86C2ED371DDC06D5CC96A07D1AC25C028356AC4F07FF7B0034BF53187A9BF6284F6E633207F46BCFC1A030F3DBA4A77DFF154EE8DCDEE4920080CC23C8DF65C19B7150A786E2EB7C24A5C9103FFCF5B68348C23538FDDB115734DB6CF58F6A1C0558C2D32A4AA68BFCE33AB6F377329D01D9C2EA6F9626465A2C2FF065F6B330CC48893B1DEE561DD860599EC91996E4CAC6A91173421DE89
+
+Command Data CRC:	CEE700A0
+
+Request:	88200102000104253AB91A21859A06813E8A880E10BA0C67A09DDBED0B7E001F638CA015D2E414744E0C5C2E0F5F827DFCB0B14144FBB14E96C6A1C31E9163725FAA59D0A2D4CDDDBDDA30BA0E4EA2CAE2C4D2D77371C11E00A943CFE4666112E152B477972FED9516F551E73CA8E86C2ED371DDC06D5CC96A07D1AC25C028356AC4F07FF7B0034BF53187A9BF6284F6E633207F46BCFC1A030F3DBA4A77DFF154EE8DCDEE4920080CC23C8DF65C19B7150A786E2EB7C24A5C9103FFCF5B68348C23538FDDB115734DB6CF58F6A1C0558C2D32A4AA68BFCE33AB6F377329D01D9C2EA6F9626465A2C2FF065F6B330CC48893B1DEE561DD860599EC91996E4CAC6A91173421DE89CEE700A0 9000

@@ -1,0 +1,213 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1620534349/Anatomy-of-a-Fiscal-Receipt/en-US
+Fetched: 2026-12-29T08:50Z
+
+A receipt records the sale of goods or the provision of a service. The table below explains the structure of a fiscal receipt <https://tap.sandbox.suf.purs.gov.rs/help/view/378903316/Mapping>. All elements are mandatory unless specified otherwise in the detailed explanation below. POS can print any content (coupons, logos, etc.) before the beginning and after the ending mark of the fiscal invoice.
+
+# Elements of a fiscal receipt
+
+- Title line – marks the beginning of the fiscal part of a receipt
+
+============ FISCAL INVOICE ============
+
+- Header data is provided by the E-SDC during fiscalization of the invoice and returned to the POS as part of the InvoiceFiscalizationResult object (explained in the section Create Invoice <https://tap.sandbox.suf.purs.gov.rs/help/view/148373445/Create-Invoice>). Values are extracted from the subject field of the digital certificate stored in the Secure Element Applet.
+
+              502579006
+               Golf V
+              Sun Store
+             7 Someplace
+                Suva
+
+- Cashier identification is mandatory only in tax jurisdictions where local regulations mandate the POS to send particular data, such as Employee ID or some other information that uniquely identifies the POS cashier. Otherwise, it is optional information.
+
+Cashier:                  1234567890
+
+- 
+Buyer (TIN) is mandatory only if there is a legal obligation for buyer identification.
+
+- 
+Buyer Cost center is mandatory only if there is a legal obligation for invoice-purpose identification. Make sure you are familiar with the legal requirements in each tax jurisdiction.
+
+ℹ️ Note:
+
+In some jurisdictions, the Buyer Cost center field can be localized differently on the printed invoice/receipt.
+
+For more information, consult the relevant jurisdiction's Technical Guideline for the Accreditation of EFD Products, whose list can be found here <https://tap.sandbox.suf.purs.gov.rs/help/view/148373445/Create-Invoice>.
+
+- POS Number and POS Time are optional fields. POS number must be included on invoices as per tax legislation in certain jurisdictions. As for POS time, tax legislation in certain jurisdictions might mandate including it on invoices. Make sure you are familiar with the requirements in each jurisdiction.
+
+Buyer:                        5123456789
+Buyer Cost center:                   123
+POS Number:                     80/2.0.0
+POS Time:            15/6/2017 8:56:23AM
+
+ℹ️ Note:
+
+For more information about POS numbers, see POS number <https://tap.sandbox.suf.purs.gov.rs/help/view/1043467581/POS-number>.
+
+- Reference Number is always mandatory for Refund or Copy transactions, and some Normal Sale and Advance Sale transactions. Ref No is printed on the receipt, containing the SDC Invoice No of the document referenced in the format of RequestedBy-SignedBy-Integer.
+
+ℹ️ Note:
+
+For more information about mandatory and optional reference combinations, see Reference Number <https://tap.sandbox.suf.purs.gov.rs/help/view/1043467581/Reference-Number>.
+
+Optional reference may be mandatory if requested by a Tax Authority (obligation may apply to certain business activities).
+
+All Reference Numbers are created for connected transactions, and if a Ref No is sent to an SDC, it must be displayed on the receipt journal.
+
+If a Copy or Refund is issued for the transaction that was recorded before the introduction of fiscalization, POS should send XXXXXXXX-XXXXXXXX-1 as the value of Ref No field.
+
+Ref No:         P22VC8VR-JTJC5V65-114906
+
+- Reference Time is always optional information. It contains the SDC Time of the document (invoice) that is being referenced.
+
+Ref DT:              03/09/2021 21:45:48
+
+ℹ️ Note:
+
+For more information about reference combinations, see Reference Time <https://tap.sandbox.suf.purs.gov.rs/help/view/1043467581/Reference-Time>.
+
+- 
+Project Name is optional information. It is the name of the project/program that the invoice is connected to.
+
+- 
+Invoice and transaction type description. Normal Sale and Normal Refund are the most common types.
+
+--------------NORMAL SALE---------------
+
+ℹ️ Note:
+
+Other types of transactions and invoices are defined in the section Invoice and Transaction Types <https://tap.sandbox.suf.purs.gov.rs/help/view/1043467581/Invoice-and-Transaction-Types>.
+
+- The contents of the Items section can differ depending on the POS-SDC protocol version <https://tap.sandbox.suf.purs.gov.rs/help/view/10567463/POS-to-SDC-Protocol>:
+
+Click here to see the Items sections for v3 version
+
+List of items with name (with tax labels),  unit price, quantity, and gross price.
+
+Items
+=======================================
+Name       Price         Qty.     Total
+Sport-100 Helmet, Blue (E)
+           34.99          10     349.90   
+Mountain Bike Socks, M (A)
+            9.03           4      36.12
+HL Road Frame - Red, 58 (F, A)
+         1431.50           2    2863.00
+Plastic bag (P)
+            0.10           5       0.50
+
+Click here to see the Items sections for v4 version
+
+In v4, the Items section can also include:
+
+- Product/service code is an optional field that represents the unique product/service code of the item;
+
+- Unit is an optional field that is the designation of the item's unit of measure.
+
+Items
+=======================================================================================
+Product/service code       Name           Price         Qty.        Unit       Total
+235687                  
+                        Sport-100         
+                        Helmet,Blue (E)   
+                                          34.99.        10          pcs        349.90 
+452356                  
+                        Mountain Bike     
+                        Socks, M (A)  
+                                          9.03          4           pcs        36.12
+754214                  
+                        HL Road Frame -   
+                        Red, 58 (F, A)
+                                          1431.50.      2           pcs        2863.00
+862578                  
+                        Plastic bag (P)   
+                                          0.10          5           pcs        0.50
+
+⚠️ Warning:
+
+Tax Labels and their validity dates are published by the Tax Authority and they are mandatory for each item, even when the price is 0.00.
+
+ℹ️ Note:
+
+When applying discounts, Unit price of the line item displayed on the journal (Price column) shows the discounted price after all discounts have been applied. The displayed total price for an item is also calculated considering the unit price with the discount already applied.
+
+- Total Purchase, Tax items, and Total Tax are calculated by SDC during fiscalization of the invoice and are returned to POS as a part of the response. The taxpayer's tax liability is based on these tax amounts, calculated by SDC (explained in the section Calculate Taxes <https://tap.sandbox.suf.purs.gov.rs/help/view/1920647237/Calculate-Taxes>).
+
+ℹ️ Note:
+
+Discount amount (if it exists) is a mandatory field for the Republic of Srpska, while Total amount paid and Total change (if it exists) are mandatory fields for both Serbia and the Republic of Srpska.
+
+In case of Refund receipts, Total Refund should be printed instead of Total Purchase.
+
+- Payment Method: Cash, Card, Check, Wire Transfer, Voucher, Mobile Money, or Other.
+
+Click here to see the Total Purchase/Taxes/Payment section for v3 version
+
+---------------------------------------
+Total Purchase:                 3249.52
+Cash:                           3249.52
+=======================================
+Label      Name       Rate          Tax
+E           STT      6.00%        19.81
+A           VAT      9.00%       219.51
+F          ECAL     10.00%       240.59
+P            PB      0.10%         0.50
+---------------------------------------
+Total Tax:                       480.41
+
+Click here to see the Total Purchase/Taxes/Payment section for v4 POS-SDC protocol version
+
+In v4, the taxes section also includes the optional field Taxable amount, which is the sum of taxable amounts attached to a tax label.
+
+---------------------------------------------------
+Total Purchase:                             3100.00
+Card:                                       2000.00
+Cash:                                       1100.00
+===================================================
+Label      Name      Taxable      Rate          Tax
+                     amount       
+
+D          STT       1391.30      15.00%     208.70
+Z          VAT       1500.00       0.00%       0.00
+---------------------------------------------------
+Total Tax:                                   208.70
+
+Fiscal metadata is added to the invoice through fiscalization:
+
+- SDC Invoice No - Combination of Requested By (7AF4D923), Signed By (E3B30A31), and Ordinal Invoice Number (234) is a system-wide unique identification of fiscal invoice. It may be used instead of the current receipt/invoice number generated by POS.
+
+- SDC Time is the official date and time relevant to the tax calculation and reporting.
+
+- Invoice Counter is generated by V-SDC or E-SDC and explained in section Invoice Response <https://tap.sandbox.suf.purs.gov.rs/help/view/1043467581/Invoice-Counter>, field IC.
+
+========================================
+SDC Time:            2017-06-15 08:56:25
+SDC Invoice No:    7AF4D923-E3B30A31-234
+Invoice Counter:               230/234NS
+========================================
+
+- The QR Code contains the Invoice verification URL. The QR Code also contains Internal data and the digital signature used for invoice verification. The invoice is verifiable by the customer immediately after fiscalization. In case an invoice/receipt is delivered as an electronic document (email), the QR Code shall be substituted with a verification URL in (clickable) hyperlink format.
+
+ℹ️ Note:
+
+This is just a sample QR code image, not an actual URL.
+
+[IMG /help/images/image-e37bf076-6b15-4cb9-a909-56474f5ad75f.png image.png]
+
+- Title line – marks the end of the fiscal part of a receipt
+
+======= END OF FISCAL INVOICE ========
+
+- Custom message returned from E-SDC.
+
+ This is a custom message.
+
+# Examples
+
+This is an example of a finalized fiscal receipt (note that different values are used and that not all of the above-mentioned fields are included in this receipt) using the v3 POS-SDC protocol.
+
+[IMG /help/images/anatomy%20of%20a%20fiscal%20invoice-3c2351ea-b2d1-48d4-a6ac-b8b8fb9763dd.png anatomy of a fiscal invoice.png]
+
+This is an example of a finalized fiscal receipt using the v4 POS-SDC protocol.
+
+[IMG /help/images/Fiscal%20recipe%20Normal%20Sale%20for%20mapping%20with%20response-c317507e-bf03-429f-a1af-4479e9fbe9d8.png Fiscal recipe Normal Sale for mapping with response.png]

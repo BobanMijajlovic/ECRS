@@ -1,0 +1,12 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/909896509/Switching-Smart-Cards-During-Operation/en-US
+Fetched: 2026-12-29T08:50Z
+
+During normal operation, taxpayers/cashiers might switch the smart card they are using for issuing fiscal invoices.
+
+In that case, the E-SDC must perform the following activities:
+
+- if the new smart card is for the same environment - the E-SDC will first submit the unsubmitted invoices that were created with the previously used smart card
+
+- if the new smart card is for a different environment - the E-SDC will keep the unsubmitted invoices (created with the previously used smart card) in its internal memory until they can be submitted (old smart card is returned)
+
+For more information about different environments, see Identification of Environments and Important Endpoints <https://tap.sandbox.suf.purs.gov.rs/help/view/1432535267/Identification-of-Environments-and-Important-Endpoints>.

@@ -1,0 +1,30 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/471794819/Format-of-the-Audit-Package/en-US
+Fetched: 2026-12-29T08:50Z
+
+A file containing encrypted audit data <https://tap.sandbox.suf.purs.gov.rs/help/view/471794819/Format-of-Audit-Data> is called an Audit Package. Encryption of audit data prevents access to sales data by unauthorized persons.
+
+Only the Tax Authority’s system software running on the premise, and used by authorized personnel, can decrypt audit packages. A one-time symmetric key is newly created for each audit package.
+
+The Audit Package is a textual file in JSON format:
+
+AuditPackage {
+key (string),
+iv (string), 
+payload (string),
+}
+
+ | Field
+ | Type
+ | Description
+
+ | key
+ | Base64 Encoded String
+ | One-time symmetric key (256Bit long) encrypted using RSA with TaxCore public key, obtained from a secure element using APDU command Export TaxCore Public Key <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Audit>
+
+ | iv
+ | Base64 Encoded String
+ | Initialization vector Key encrypted using RSA and TaxCore public key, obtained from a secure element using APDU command Export TaxCore Public Key <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Audit>
+
+ | payload
+ | Base64 Encoded String
+ | Audit data encrypted with key and iv using AES256 algorithm (CBC CypherMode and PKCS7 PaddingScheme). It is a Base64Encoded JSON format of an invoice, as described in section Format of the Audit Data <https://tap.sandbox.suf.purs.gov.rs/help/view/471794819/Format-of-Audit-Data>.

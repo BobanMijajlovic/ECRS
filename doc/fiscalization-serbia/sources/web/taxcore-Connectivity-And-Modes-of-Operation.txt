@@ -1,0 +1,28 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1998225918/Connectivity-And-Modes-of-Operation/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Introduction
+
+External Sales Data Controller (E-SDC) device exposes HTTP  protocol for communication with an Accredited POS via a UTP cable, Wi-Fi and similar.
+
+E-SDC uses a Secure Element to digitally sign invoices received from the Accredited POS and to produce audit data. The audit data is stored on the E-SDC’s internal non-volatile memory, which enables a local and remote audit.
+
+Multiple POSs can be connected to a single E-SDC. However, this should be avoided as multiple devices could send the data simultaneously, and since every smart card has its own limitations (resources, processing speed), that could slow down the overall process at sale point.
+
+# Use an online mode whenever possible
+
+Taxpayers are encouraged to use an online mode whenever it's possible - V-SDC service will be widely available and accessible for a variety of Accredited POS devices and software solutions. But, in order to rollout, a fiscalization system needs to have the ability to close any possible gap in the fiscal discipline due to poor network coverage or the Internet unavailability.
+
+# Semi-Connected mode
+
+E-SDC must be able to work in the Semi-offline mode.
+
+In the semi-offline mode, the E-SDC can work both online (if the Internet is available) and offline (if the Internet is not available).
+
+In the semi-offline mode, the Secure Element signs an invoice and the E-SDC device immediately tries to contact the tax authority's system and perform a remote audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Remote-Audit> by invoking Submit Audit Package <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Package> web method.
+
+If the tax authority's system is not accessible (for example, the internet connection is interrupted), the E-SDC automatically switches to the offline operation. In the offline operation, the Secure Element signs an invoice and the E-SDC device stores an audit package locally in a secure manner.
+
+When the connection with the tax authority system is re-established, the E-SDC will send the locally stored audit packages.
+
+If the connection is interrupted for a prolonged period, the audit packages will be retrieved through a local audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Local-Audit> process.

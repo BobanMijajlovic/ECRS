@@ -1,0 +1,32 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1920647237/Create-a-QR-Code/en-US
+Fetched: 2026-12-29T08:50Z
+
+QR code contains a Verification URL that is described created in the section Create Verification URL <https://tap.sandbox.suf.purs.gov.rs/help/view/1920647237/Create-Verification-URL>.
+
+It is the most convenient way of exposing the Verification URL because it enables customers to easily scan their fiscal invoices using a QR code reader.
+
+## How to create a QR code
+
+Base64 encoded string is created from GIF image bytes and attached to the Invoice Response
+
+Important parameters for creating a QR code:
+
+- 
+Minimal size = 40x40mm
+
+- 
+ErrorCorrectionLevel = L
+
+- 
+FixedModuleSize = 4
+
+- 
+QuietZoneModules = Zero
+
+- 
+BlackAndWhite
+
+- 
+ImageFormat = Gif
+
+For more information about using QR codes in the TaxCore system, see QR Code <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/QR-Code>.

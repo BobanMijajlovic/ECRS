@@ -1,0 +1,21 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/592047775/Architecture/en-US
+Fetched: 2026-12-29T08:50Z
+
+This figure shows the components of a fiscalization system and their mutual relationship.
+
+[IMG /help/images/Picture3600-410552da-6e8e-4376-bf16-cd85d0a0935e.png Picture3600.png]
+
+- 
+E SDC Implementation <https://tap.sandbox.suf.purs.gov.rs/help/view/553675817/E%2DSDC-Implementation>
+
+E-SDC can be implemented as a hardware device or a software service depending on the E-SDC manufacturer’s decision and clients’ infrastructure. E-SDC can also be implemented as an integral part of a POS.
+
+- 
+Smart Cards <https://tap.sandbox.suf.purs.gov.rs/help/view/553675817/Smart-Cards>
+
+For standard operations, each E-SDC requires a Smart card issued by a tax authority, which consists of two applets:
+
+- 
+E SDC States <https://tap.sandbox.suf.purs.gov.rs/help/view/553675817/E%2DSDC-States>
+
+The diagram below shows the basic E-SDC states and transitions.

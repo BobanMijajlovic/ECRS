@@ -1,0 +1,73 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1794034914/What-is-Secure-Element%3F/en-US
+Fetched: 2026-12-29T08:50Z
+
+Secure Element (SE) is a fiscal component, implemented as a special software or device, designed to perform a specific set of functions:
+
+- identify the taxpayer to different services (V-SDC <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/What-is-a-Sales-Data-Controller?>, Taxpayer Administration Portal <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Taxpayer-Administration-Portal>...)
+
+- sign invoices using the taxpayer’s digital certificate
+
+- control audits (remote <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Remote-Audit> or local <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Local-Audit>)
+
+- maintain a set of fiscal counters (to prevent any invoices from "disappearing" after they were created)
+
+NOTE:
+ Secure element is always issued for a specific business location. If a taxpayer changes the address of the location, all secure elements connected to that location must be replaced. If a taxpayer officially reregisters a business location, all secure elements connected to that location must be revoked.
+
+# Secure element options
+
+The above functions can be performed:
+
+- locally - a secure element is issued to a taxpayer on a smart card <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Smart-Card>. Two applets are installed on the card to perform all of the above functions.
+
+- via the Internet - taxpayers use a smart card or a digital file certificate to identify themselves to a V-SDC service. The rest of the secure element functions are performed by software installed on that V-SDC.
+
+[IMG /help/images/Smart%20Card%20and%20Tax%20Core-665348a7-0a77-42cb-91a1-994da63928fc.png Smart Card and Tax Core.png]
+
+# Secure element medium
+
+Secure Elements are issued in two forms - smart card or a digital file certificate. The table below shows the basic information in differences in usage.
+
+ | 
+ | Smart Card
+ | Digital file
+
+ | Issued upon taxpayer's request
+ | Yes
+ | Yes
+
+ | Issued for a specific business location
+ | Yes
+ | Yes
+
+ | SDC compatibility
+ | E-SDC and V-SDC
+ | only V-SDC
+
+ | Internet connection when issuing invoices
+ | Optional
+ | Mandatory
+
+ | Gives access to Taxpayer Administration Portal
+ | Yes
+ | No
+
+# Secure element's data protection
+
+Secure Element communicates only with SDC <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/What-is-a-Sales-Data-Controller?> services. It receives specific invoice data from an SDC and performs invoice signing and data processing. When that is finished, it sends back response data to the SDC (this provides the authenticity of invoice data). The SDC then forwards all this back to the POS together with a QR code.
+
+All Secure Elements are controlled by the tax authority. Taxpayers cannot access or alter data even on the smart cards issued to them.
+
+# Secure Element identification
+
+Each Secure Element is uniquely identified by a Unique Identifier (UID) combination:
+
+- If a taxpayer uses E-SDC, the combination contains two same UIDs;
+
+- If a taxpayer uses V-SDC, the combination contains two different UIDs.
+
+# Secure Element audit control
+
+A  smart card SE stops issuing invoices if the maximum allowed number is exceeded since the last audit for that particular SE (the limit is preset by the tax authority for each case). This encourages regular audit and forces taxpayers to report back to the tax authority system.
+
+Likewise, the SE will continue to produce fiscal invoices once it receives a confirmation from the tax authority (Proof-of-Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Proof-of-Audit-%2D-POA>) that audit has been received and stored in its system.

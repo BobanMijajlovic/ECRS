@@ -1,0 +1,21 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/553675817/E%2DSDC-Implementation/en-US
+Fetched: 2026-12-29T08:50Z
+
+E-SDC can be implemented as a hardware device or a software service depending on the E-SDC manufacturer’s decision and clients’ infrastructure. E-SDC can also be implemented as an integral part of a POS.
+
+In any of those cases, the E-SDC component has to pass the same accreditation process and prove that E-SDC is implemented according to the instructions described in this document.
+
+- 
+Ports <https://tap.sandbox.suf.purs.gov.rs/help/view/1695495702/Ports>
+
+Each E-SDC must provide ports or connectivity for the following purposes
+
+- 
+Standards <https://tap.sandbox.suf.purs.gov.rs/help/view/1695495702/Standards>
+
+E-SDC device complies with all current local regulations regarding safety usage, electromagnetic compatibility, temperature range and power supply.
+
+- 
+Power Supply <https://tap.sandbox.suf.purs.gov.rs/help/view/1695495702/Power-Supply>
+
+It is allowed to use both AC and DC voltage for power supply. In the case of the AC voltage, a device shall work with the frequency range 50-60 Hz. The power supply circuit used by the E-SDC shall be protected with an automatic circuit breaker, suitable for electronic devices (type I).

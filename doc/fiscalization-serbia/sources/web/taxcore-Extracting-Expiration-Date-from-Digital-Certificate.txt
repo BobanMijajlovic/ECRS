@@ -1,0 +1,10 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/909896509/Extracting-Expiration-Date-from-Digital-Certificate/en-US
+Fetched: 2026-12-29T08:50Z
+
+Digital certificate exported using the Export Certificate APDU command <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/General-Commands> (in DER format) contains the certificate (secure element) expiration date.
+
+Once the expiration date is extracted, it should be saved in E-SDC's volatile memory, until the smart card is removed/replaced or E-SDC is reset.
+
+The date can be extracted from the certificate property Valid to.
+
+[IMG /help/images/image%20(13)-61d4b16f-520d-4c3a-9383-741e35985c5b.png image (13).png]

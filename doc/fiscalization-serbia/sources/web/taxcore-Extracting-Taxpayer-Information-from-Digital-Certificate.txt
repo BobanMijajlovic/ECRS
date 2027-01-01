@@ -1,0 +1,28 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/909896509/Extracting-Taxpayer-Information-from-Digital-Certificate/en-US
+Fetched: 2026-12-29T08:50Z
+
+Digital certificate exported using the Export Certificate APDU command <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/General-Commands> (in DER format) contains taxpayer TIN, Business Name, Shop Name and POS location (Shop or HQ Address that will appear on the textual representation of the invoice).
+
+Subject Field of the certificate contains the following information:
+
+CN = Certificate Common Name - first 4 characters of the secure element UID and the Shop name
+
+SERIALNUMBER = UID if the taxpayer's secure element
+
+G = Authorized Person first name
+
+SN = Authorized Person first name
+
+OU = Shop name
+
+O = Business name
+
+STREET = Physical street address
+
+L = City/town
+
+S = State, District or Region
+
+C = Country
+
+[IMG /help/images/image-ff34ba6b-cec1-4bd9-aa63-62c83c3ecd36.png image.png]

@@ -1,0 +1,16 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/46770570/E%2DSDC-Stores-a-Command-Execution-Result-to-the-SD-Card-or-USB-Drive/en-US
+Fetched: 2026-12-29T08:50Z
+
+After commands have been executed, E-SDC must generate a JSON file named {UID}.results. The result must be in format described in paragraph Commands Execution Results in Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/631169302/Commands>. It is stored in the root folder on the SD Card/USB drive.
+
+Example: G:\BJ3PN1S9.results
+
+where G is the root of the SD card/USB drive and BJ3PN1S9 is an example UID of the smart card in use
+
+If file with the same name exists on the SD Card/USB drive, it must be overwritten.
+
+File structure for this transfer should look like this:
+
+Removable memory root
+
+- UID.results

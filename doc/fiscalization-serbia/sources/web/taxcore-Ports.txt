@@ -1,0 +1,53 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1695495702/Ports/en-US
+Fetched: 2026-12-29T08:50Z
+
+Each E-SDC must provide ports or connectivity for the following purposes
+
+# Secure Element </Concepts/What-is-Secure-Element?>
+
+E-SDC has a smart card reader in compliance with ISO/IEC 7810 and ISO/IEC 7816 standard. Smart Card reader may be internal to the E-SDC device or external usually connected via USB port with computer running E-SDC software.
+
+The supported Smart Card sizes are 1FF (credit card size) and 2FF (mini SIM card size).
+
+ | SIM card
+ | Standard reference
+ | Length (mm)
+ | Width (mm)
+ | Thickness (mm)
+ | Volume (mm3)
+
+ | Full-size (1FF)
+ | ISO/IEC 7810:2003, ID-1
+ | 85.60
+ | 53.98
+ | 0.76
+ | 3511.72
+
+ | Mini-SIM (2FF)
+ | ISO/IEC 7810:2003, ID-000
+ | 25.00
+ | 15.00
+ | 0.76
+ | 285.00
+
+# Audit </Concepts/Audit>
+
+If the E-SDC device uses a USB flash drive for a Local Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Local-Audit>, USB connectors "USB Type B female" must be used.
+
+Applied USB communication protocol shall be “USB 2.0” or higher.
+
+For situations when an SD Flash memory card is used for a Local audit, a device must have an easily accessible Micro SD card connector.
+
+For a Remote Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Remote-Audit>, these Instructions do not limit a manufacturer in choosing a communication port as long as the invoice signing is not interrupted.
+
+# POS Connectivity
+
+POS must be able to connect to the E-SDC using at least one of the following ports:
+
+Ethernet
+
+Ethernet port in compliance with IEEE 802.3 standard, present on an E-SDC device. The minimum speed of the Ethernet port is at least 10 Mb/s.
+
+Wireless
+
+Wireless connection in compliance with IEEE 802.11 (Wi-Fi/Bluetooth) to a POS device and a local network.

@@ -1,0 +1,30 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1620534349/JSON-Request-Property-Types/en-US
+Fetched: 2026-12-29T08:50Z
+
+In JSON invoice request and invoice response, values must be one of the following data types:
+
+- a string
+
+- a number
+
+- an object (JSON object)
+
+- an array
+
+- a boolean
+
+- null
+
+Please refer to the below document:
+
+https://tools.ietf.org/html/rfc7159 <https://tools.ietf.org/html/rfc7159>
+
+Examples:
+
+- "buyerId" : ""
+
+API will see this as an empty string and an error message (code) will be returned (FieldTooShort = 2802 or FieldLengthInvalid = 2803)
+
+- "totalAmount" : "10.25"
+
+API will see this as a string and  an error message (code) will be returned (FieldValueInvalid = 2805)

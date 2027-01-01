@@ -1,0 +1,16 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1794034914/QR-Code/en-US
+Fetched: 2026-12-29T08:50Z
+
+QR code is a machine-readable, barcode representation of the verification URL <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Verification-URL>. In the TaxCore solution, it is used to verify printed invoices.
+
+A QR code contains information about the invoice's internal data <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Internal-Data> and digital signature, making it a reliable method of checking the invoice authenticity immediately after fiscalization. A customer or a Tax Authority officer can simply scan a QR code on an issued invoice to check its authenticity.
+
+However, a valid invoice does not necessarily require a QR code. If an invoice is delivered as an electronic document (email), a QR code is substituted with an Invoice verification URL in a (clickable) hyperlink format.
+
+ℹ️ Note:
+
+A QR code and an Invoice verification URL are not the same thing. The invoice verification process is actually always performed via the verification URL. The QR code is just the most practical way of displaying and a verification URL on a printed invoice.
+
+A printed QR code is sometimes hard to scan. For that reason, the minimum QR code size is 40x40mm.
+
+![QR Code.png](/.attachments/QR%20Code-1715097f-8064-4a79-91d8-c63b5db2027e.png)

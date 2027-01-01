@@ -1,10 +1,10 @@
 URL: https://suf.purs.gov.rs/verify/
-Fetched: 2026-12-22T10:04Z
+Fetched: 2026-12-29T15:40Z
 
-Public page "Провера рачуна - TaxCore" (Data Tech International, TaxCore web 3.5.37.0), no login, reCAPTCHA. Form fields (HTML labels):
-- ПФР број рачуна (InvoiceNumberSe, max 40 chars)
-- Бројач рачуна (InvoiceCounter, mask 99-9999999)
-- Укупан износ рачуна (TotalAmount)
+Public page "Провера рачуна - TaxCore" (Data Tech International), no login, reCAPTCHA Enterprise. Form fields (HTML labels), all required:
+- ПФР број рачуна (InvoiceNumberSe, 19-40 chars, placeholder xxxxxxxx-xxxxxxxx-123)
+- Бројач рачуна (InvoiceCounter, mask 99-9999999, 3-30 chars, placeholder 123/123)
+- Укупан износ рачуна (TotalAmount, number)
 - ПФР време (временска зона сервера) (SdcDateTime)
 - button "Пошаљи"
 Result per third-party guide (https://www.fiscal-requirements.com/news/1893-checking-the-fiscal-receipts-in-serbia-if-no-qr-code-is-not-available): same data as QR/URL check, including the "Journal" section. Result not tested by us (reCAPTCHA).

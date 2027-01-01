@@ -1,0 +1,10 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/46770570/SD-Cards-or-Flash-Memory-Drives-Format/en-US
+Fetched: 2026-12-29T08:50Z
+
+Each E-SDC shall work with the following file system formats of SD Cards and USB Flash drives:
+
+- FAT
+
+- FAT32
+
+- NTFS

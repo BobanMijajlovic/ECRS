@@ -1,0 +1,42 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/268555310/Proof-of-Audit-%2D-POA/en-US
+Fetched: 2026-12-29T08:50Z
+
+Proof-of-Audit is a confirmation from the Tax Authority's system that all the invoices issued with a particular secure element <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/What-is-Secure-Element?> have been stored in its database.
+
+ℹ️ Note:
+
+This article describes the default operation mode of the Proof of Audit Service. However, upon the Tax Authority's decision, the service can use different strategies for issuing a proof-of-audit. For the currently applicable non-standard issuance strategies, see the Currently Applicable Non-Standard Strategies section of this article.
+
+[IMG /help/images/image-7b3aad9b-6acc-4a1f-b6ac-212323c6b15e.png image.png]
+
+A Proof-of-Audit can be issued after each fiscal invoice (remote audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Remote-Audit>) or after a group of delayed invoices reaches the database (remote audit facing technical issues or local audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Local-Audit>). It also confirms that the same data entered in the taxpayer's POS was transferred to the Tax Authority's database.
+
+However, not receiving a Proof-of-Audit does not immediately prevent the taxpayer from issuing new fiscal invoices. The taxpayer can continue issuing fiscal invoices without a Proof-of-Audit but there is always a preset limit until when a Proof-of-Audit can be delayed.
+
+This setup forces taxpayers to report regularly.
+
+Even if the internet failure prevents normal invoice transmission to the database, the taxpayer will be informed that the preset limit is approaching. The taxpayer can then perform a local audit in order to obtain a Proof-of-Audit from the Tax Authority.
+
+Let's suppose that due to the failure of the EFD component, or some other reason, the taxpayer is unable to send data on one or more issued invoices. In that case, the Tax Authority still has the option to issue a Proof-of-Audit if it can determine the tax liability for that secure element.
+
+## Technical Details
+
+Since the SUF uses blockchain methodology to link all fiscal invoices issued with a particular secure element, it will immediately notice if a gap occurs in the invoice submission sequence. The gap means that one or more invoices from that secure element's chain are missing i.e. they did not reach the SUF database.
+
+When that happens, a Proof-of-Audit will not be sent back to the taxpayer's secure element. Instead, the system will wait for all invoices - issued with that secure element - to arrive at its database before it sends a Proof-of Audit (sometimes the reason might be just a temporary internet failure).
+
+As mentioned above, the taxpayer can continue issuing fiscal invoices without a Proof-of-Audit but there is always a preset limit until when a Proof-of-Audit can be delayed. The limit is set by the Enrollment Officer when approving the taxpayer's enrollment request.
+
+If the taxpayer issues fiscal invoices in the total amount that crosses the preset limit, the system will block the taxpayer from issuing any new fiscal invoices.
+
+ℹ️ Note:
+
+Configuration options allow a Proof-of-Audit to be generated after each valid request - no matter whether all invoices issued with a particular secure element have been stored and whether its tax liability can be determined.
+
+## Currently Applicable Non-Standard Strategies
+
+In this article, you can read a description of the currently applicable strategies for issuing Proof-of-Audit (POA), if it deviates from the standard mode of operation of the Proof of Audit Service. Entries are divided by tax jurisdiction:
+
+### Serbia (PURS)
+
+According to the decision of the Serbian Tax Authority (PURS), the eFiscalization system, on its production environment, currently implements a strategy of issuing POA after each valid request that the system receives from the taxpayer's E-SDC. In other words, the condition that, prior to the POA issuance, all invoices issued by that security element must be stored in the system's database does not apply.

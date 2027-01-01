@@ -1,0 +1,38 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/909896509/E%2DSDC-Logging/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Introduction
+
+E-SDC must keep a log about all required error events. It must log every error chronologically by local date and time (exact hour and minute).
+
+E-SDC log must be available for easy export (download, USB flash drive...) and presented in a human-readable format.
+
+# Required Logging
+
+The following error events must be logged:
+
+- 
+Any Invoice Request sent by POS that E-SDC failed to process
+
+- 
+Any APDU error <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Secure-Element-Specific-APDU-Error-Codes> returned by SE
+
+- 
+Any error returned by TaxCore
+
+- 
+Any error caused by internal E-SDC operations
+
+- 
+Any error during the E-SDC Initialization <https://tap.sandbox.suf.purs.gov.rs/help/view/1721376217/E%2DSDC-Initialization> process (Enter PIN and Command processing).
+
+- 
+Any error during the Invoice Fiscalization <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Fiscalization-of-an-Invoice> process
+
+- 
+Any error during the Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Audit-Process> process (Local and Remote).
+
+- 
+Any error during the process of Date and Time Synchronization <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Sync-Date-and-Time>
+
+The above errors are the minimum requirements, but E-SDC can also keep a log of other events.

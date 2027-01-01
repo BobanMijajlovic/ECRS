@@ -29,7 +29,7 @@ Don't hardcode these. The TaxCore.API URL is stored in the secure-element certif
 |---|---|---|---|---|
 | GET | `/api/v3/attention` | ✅ | ✅ | – → HTTP 200 (liveness check; call before `pin` / `invoices`) |
 | GET | `/api/v3/status` | ✅ | ✅ | – → `isPinRequired`, `auditRequired`, `sdcDateTime`, `lastInvoiceNumber`, `gsc[]`, `mssc[]`, `uid`, `supportedLanguages`, `taxCoreApi`, `currentTaxRates`, `allTaxRates`, device info |
-| POST | `/api/v3/pin` | ✅ | ❌ | `"1234"` (4 digits) → `"0100"` OK, `"2100"` wrong PIN, `"2110"` card locked, `"1300"` no card, … |
+| POST | `/api/v3/pin` | ✅ | ❌ | `"1234"` (4 digits) → `"0100"` OK (HTTP 200), `"2100"` wrong PIN (HTTP 423), `"2110"` card locked, `"1300"` no card (HTTP 200), … |
 | GET | `/api/v3/environment-parameters` | ✅ | ✅ | – → `organizationName`, `serverTimeZone`, `endpoints{taxpayerAdminPortal, taxCoreApi, vsdc, root}`, `environmentName`, `ntpServer`, `supportedLanguages` |
 | POST | `/api/v3/invoices` | ✅ | ✅ | `InvoiceRequest` → `InvoiceResult` (see [FLOW.md §5](FLOW.md)) |
 | GET | `/api/v3/invoices/{requestId}` | ✅ | ✅ | – → the same `InvoiceResult`, or `null` (recovery after a timeout) |
@@ -132,5 +132,5 @@ The docs recommend that ESIRs get this data from the PFR (`/status`, `/environme
 
 ## Not covered here
 
-- **E-SDC ↔ secure element:** APDU commands (Sign Invoice, PIN Verify, Start/End Audit, Amount Status, Export Certificate, …). The docs are on the sandbox help under *Secure Element Applet API*. They matter only if we build the L-PFR.
+- **E-SDC ↔ secure element:** APDU commands (Sign Invoice, PIN Verify, Start/End Audit, Amount Status, Export Certificate, …). Collected in [answers/esdc-signing-audit-formats.md](answers/esdc-signing-audit-formats.md); the pages are in `sources/web/taxcore-*.txt`.
 - **Invoice verification (public):** the verification URL from the receipt (`…/v/?vl=…`), which also has a JSON response mode. See the pages *Verify invoice via verification URL with JSON response* and *Invoice Verification Endpoints* on the help.

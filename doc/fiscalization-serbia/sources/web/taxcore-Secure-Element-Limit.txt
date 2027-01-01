@@ -1,0 +1,10 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1556210256/Secure-Element-Limit/en-US
+Fetched: 2026-12-29T08:50Z
+
+The secure element limit is the highest total amount from all receipts that a secure element can sign without performing an audit (i.e. reporting to the tax authority). It is set only on smart card secure elements.
+
+Sale amounts are accumulated on the secure element until an audit is performed and this represents its current unaudited amount. After a successful audit, the secure element receives a confirmation from the tax authority (proof-of-audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Proof-of-Audit-%2D-POA>) which resets the current unaudited amount back to zero.
+
+If an audit has not been performed by the time a secure element's unaudited amount reaches the limit, the secure element will stop signing new receipts. In this case, the secure element will continue signing invoices only after it receives a proof-of-audit for all unaudited invoices.
+
+The limit is set by the tax authority during the process of secure element personalization. It can be different for a category of business or company depending on certain risk factors.

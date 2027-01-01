@@ -1,0 +1,21 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/592047775/Protocols/en-US
+Fetched: 2026-12-29T08:50Z
+
+This section describes Application Programming Interfaces (API) and protocols exposed by an E-SDC or used by an E-SDC to communicate with the other components (TaxCore.API, Secure element Applet, PKI Applet or SD Card/USB Flash Drive) required to fulfill its primary role – to safeguard a transaction and to transfer the audit packages to the tax authority’s system.
+
+Accredited POS systems can communicate with the E-SDC using the POS to SDC Protocol <https://tap.sandbox.suf.purs.gov.rs/help/view/10567463/POS-to-SDC-Protocol>.
+
+- 
+TaxCore.API for E SDC <https://tap.sandbox.suf.purs.gov.rs/help/view/2132588413/TaxCore.API-for-E%2DSDC>
+
+TaxCore.API for E-SDCs is a REST API exposed by a tax authority’s system to E-SDC devices. It provides services used by the E-SDCs to submit Audit Packages, to notify TaxCore if the online status has been changed, and to receive configuration commands.
+
+- 
+Secure Element Applet API <https://tap.sandbox.suf.purs.gov.rs/help/view/2132588413/Secure-Element-Applet-API>
+
+Communication with a Secure element Applet API is performed through standard APDU commands.
+
+- 
+File Based Communication <https://tap.sandbox.suf.purs.gov.rs/help/view/2132588413/File%2DBased-Communication>
+
+This section contains the description of the File-based communication with E-SDC.

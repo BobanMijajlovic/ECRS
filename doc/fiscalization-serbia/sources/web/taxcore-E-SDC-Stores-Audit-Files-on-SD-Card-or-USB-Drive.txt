@@ -1,0 +1,32 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/46770570/E%2DSDC-Stores-Audit-Files-on-SD-Card-or-USB-Drive/en-US
+Fetched: 2026-12-29T08:50Z
+
+An E-SDC shall perform an audit automatically once an SD Card or USB drive is inserted. If any commands are received on the same medium, they shall be executed before the proceeding with the Local audit.
+
+⚠️ Warning:
+
+Audit files must remain stored in E-SDC's local memory until it receives a Proof-of-Audit command from TaxCore.API.
+
+All files shall be stored in the folder(s) named after the UID(s) of the secure element(s) which created them.
+
+Example: G:\BJ3PN1S9\, where G is the root of the SD card/USB drive and contains audit packages created by the secure element with the UID BJ3PN1S9.
+
+If the folder(s) do not exist, an E-SDC shall create new one(s) - one for each UID.
+
+All audit package files stored in E-SDC's local memory, no matter which secure element was used to create them shall be copied to the appropriate folder(s). Audit package files must be named using the following convention: {UID}-{UID}-{Ordinal_Number}.json.
+
+Depending on whether the smart card secure element is connected to the E-SDC, the folder named after its UID may contain one {UID}.arp file. The content of the {UID}.arp file is described in Submit Audit Request Payload - ARP <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Request-Payload-%2D-ARP>.
+
+File structure for this transfer should look like this:
+
+Removable memory root
+
+- UID folder
+
+- audit package files
+
+- UID.arp
+
+⚠️ Warning:
+
+Dumped audit package files must be created by secure element(s) from the appropriate target environment, e.g. if the Local Audit is performed for the production environment, only audit package files created by the production environment secure elements can be dumped on an SD Card or USB Drive. This is done in order to avoid uploading audit packages to environments which do not recognize the UIDs created for different environments.

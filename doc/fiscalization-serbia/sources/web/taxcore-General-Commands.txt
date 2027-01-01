@@ -1,0 +1,563 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1060897340/General-Commands/en-US
+Fetched: 2026-12-29T08:50Z
+
+Secure Element Applet <https://tap.sandbox.suf.purs.gov.rs/help/view/162359223/Secure-Element-Applet>  is installed as a non-default applet on a smart card. Before any APDU command is invoked, the applet is selected using the standard Select command.
+
+ℹ️ Note:
+
+The availability of specific commands, as well as their content, depends on the secure element (SE) version. You can use the Get Secure Element Version command (see below) to check the version of the SE you are using.
+
+# Select SE Applet
+
+As previously mentioned, a Smart Card has two applets installed. This command selects the Secure Element Applet and routes subsequent APDU commands to it.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 2.0.0
+ | Case3Short
+ | 0x00
+ | 0xA4
+ | 0x0400
+ | 0x10
+ | 0xA000000748464A492D546178436F7265
+ | 0x00
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0
+ | none
+ | 0x9000
+
+Example:
+
+Request:	00A4040010A000000748464A492D546178436F726500
+
+Response:	9000
+
+# Get Secure Element Version
+
+This command returns the version information about the current API version. The response contains 12 bytes, where each 4 bytes represent unsigned integer of one version segment, making total of 3 version segments: major, minor, and patch.
+
+## APDU Request
+
+ | SE CAP Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 2.0.0
+ | Case2Short
+ | 0x88
+ | 0x08
+ | 0x0000
+ | none
+ | none
+ | 0x00
+
+## APDU Response
+
+ | SE CAP Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0
+ | 12 bytes
+ | 0x9000
+
+Example 1:
+
+Request:	8808040000
+
+Response: 000000020000000000000000 9000
+
+Example 2:
+
+Request:	8808000000
+
+Response: 000000030000000100000001 9000
+
+Example 3:
+
+Request:	8808000000
+
+Response: 000000030000000200000005 9000
+
+# Forward Secure Element Directive
+
+This command is used by E-SDC to forward instructions received from TaxCore.Api to Secure Element Applet via Secure Element APDU Command <https://tap.sandbox.suf.purs.gov.rs/help/view/2076877154/Forward-Secure-Element-Directive-Command>.
+
+If APDU Command status (SW1SW2) is OK (0x9000), consider that forward instructions operation is completed.
+
+ℹ️ Note:
+
+From the SE version 3.2.5, optionally, CRC can be calculated and used for data verification. If CRC is not used, the command is the same as in the previous applet version.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 2.0.0 (no CRC)
+ | Case3Extended
+ | 0x88
+ | 0x40
+ | 0x0400
+ | 0x000200
+ | 512 bytes received from TaxCore
+ | none
+
+ | >= 3.2.5 (with CRC)
+ | Case3Extended
+ | 0x88
+ | 0x40
+ | 0x0102
+ | 0x000204
+ | 512 bytes received from TaxCore 
++ 4 bytes for CRC
+ | none
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0 (no CRC)
+ | none
+ | 0x9000
+
+ | >= 3.2.5 (with CRC)
+ | none
+ | 0x9000
+
+Example 1 (without CRC):
+
+Command Data: 5DBFC9CD04AF9DC76C50FA3FF54D32D1910B0D2E1EC5AF97EAE3E71A7423CCE066D6E264255838C1DBADE6189CAA6C2FF362DAC6EBBD3A2BA768FA4433B47D68FF656670D0F511693D76E4AD59C60D9489D7EB419970ED19A964AFD26AF09BC4C3D870D6FE9FD135C35818E02F9F3DD94C1C571946F1BC466FDE1DF6A84194D767767F5DB02C9C8E20EE0F7DC9A1C4D53FE82C6565C858440B3666B84D852432C05C3D56C4D9AB8ADC692A2565B463D6DAC1EA4BB4023494A7C8A322B3899E9D0B1C0B4A1656249915CDCD8C582DFA6E3FA75ED108FB0DA83045837E6908E2431AA44B2EB84BF4EDEC6C3B0D2D8C923713AAD06B87ADC3E8219B5B4C7E6123B25B4D4498A0BF8083FBA69C29B0AE1D2F0C0FB56129FEF6D4B9FE21B5EE416F88BE2FBE5EC66E967D73F3FE33F44F40B3359793F3027B6909A70FDE2455596727D302F393B59ACB9FEEB15C5F69564F8D25F8C0AEC6765B2B470F0C230EC0E9E89724CB4A984061DC601A6386EB03D9F5D1D8E8D4DBDC14FDF37F991577B06EF8D59062061A92D35D582327A2AC159984D60BA6C3C3B42480BD9E0EB596FA704B5784E27C5A255321C4947B93E6B64198D8B19AF9A09C089C2B6BB6CA6376A90F2577813F8AB5000840C07D90B4AF5FC6C727286757B70B8F32158D03FD3226A649C0553DA4819F4CC523EEA6D2D88590A2E68A6C435E925F11E73DCCF585C784
+
+Request: 884004000002005DBFC9CD04AF9DC76C50FA3FF54D32D1910B0D2E1EC5AF97EAE3E71A7423CCE066D6E264255838C1DBADE6189CAA6C2FF362DAC6EBBD3A2BA768FA4433B47D68FF656670D0F511693D76E4AD59C60D9489D7EB419970ED19A964AFD26AF09BC4C3D870D6FE9FD135C35818E02F9F3DD94C1C571946F1BC466FDE1DF6A84194D767767F5DB02C9C8E20EE0F7DC9A1C4D53FE82C6565C858440B3666B84D852432C05C3D56C4D9AB8ADC692A2565B463D6DAC1EA4BB4023494A7C8A322B3899E9D0B1C0B4A1656249915CDCD8C582DFA6E3FA75ED108FB0DA83045837E6908E2431AA44B2EB84BF4EDEC6C3B0D2D8C923713AAD06B87ADC3E8219B5B4C7E6123B25B4D4498A0BF8083FBA69C29B0AE1D2F0C0FB56129FEF6D4B9FE21B5EE416F88BE2FBE5EC66E967D73F3FE33F44F40B3359793F3027B6909A70FDE2455596727D302F393B59ACB9FEEB15C5F69564F8D25F8C0AEC6765B2B470F0C230EC0E9E89724CB4A984061DC601A6386EB03D9F5D1D8E8D4DBDC14FDF37F991577B06EF8D59062061A92D35D582327A2AC159984D60BA6C3C3B42480BD9E0EB596FA704B5784E27C5A255321C4947B93E6B64198D8B19AF9A09C089C2B6BB6CA6376A90F2577813F8AB5000840C07D90B4AF5FC6C727286757B70B8F32158D03FD3226A649C0553DA4819F4CC523EEA6D2D88590A2E68A6C435E925F11E73DCCF585C7840000
+
+Response:	9000
+
+Example 2 (with CRC):
+
+Command Data witout CRC: 5DBFC9CD04AF9DC76C50FA3FF54D32D1910B0D2E1EC5AF97EAE3E71A7423CCE066D6E264255838C1DBADE6189CAA6C2FF362DAC6EBBD3A2BA768FA4433B47D68FF656670D0F511693D76E4AD59C60D9489D7EB419970ED19A964AFD26AF09BC4C3D870D6FE9FD135C35818E02F9F3DD94C1C571946F1BC466FDE1DF6A84194D767767F5DB02C9C8E20EE0F7DC9A1C4D53FE82C6565C858440B3666B84D852432C05C3D56C4D9AB8ADC692A2565B463D6DAC1EA4BB4023494A7C8A322B3899E9D0B1C0B4A1656249915CDCD8C582DFA6E3FA75ED108FB0DA83045837E6908E2431AA44B2EB84BF4EDEC6C3B0D2D8C923713AAD06B87ADC3E8219B5B4C7E6123B25B4D4498A0BF8083FBA69C29B0AE1D2F0C0FB56129FEF6D4B9FE21B5EE416F88BE2FBE5EC66E967D73F3FE33F44F40B3359793F3027B6909A70FDE2455596727D302F393B59ACB9FEEB15C5F69564F8D25F8C0AEC6765B2B470F0C230EC0E9E89724CB4A984061DC601A6386EB03D9F5D1D8E8D4DBDC14FDF37F991577B06EF8D59062061A92D35D582327A2AC159984D60BA6C3C3B42480BD9E0EB596FA704B5784E27C5A255321C4947B93E6B64198D8B19AF9A09C089C2B6BB6CA6376A90F2577813F8AB5000840C07D90B4AF5FC6C727286757B70B8F32158D03FD3226A649C0553DA4819F4CC523EEA6D2D88590A2E68A6C435E925F11E73DCCF585C784
+
+Command Data CRC:	F50CFF4B
+
+Command Data:	5DBFC9CD04AF9DC76C50FA3FF54D32D1910B0D2E1EC5AF97EAE3E71A7423CCE066D6E264255838C1DBADE6189CAA6C2FF362DAC6EBBD3A2BA768FA4433B47D68FF656670D0F511693D76E4AD59C60D9489D7EB419970ED19A964AFD26AF09BC4C3D870D6FE9FD135C35818E02F9F3DD94C1C571946F1BC466FDE1DF6A84194D767767F5DB02C9C8E20EE0F7DC9A1C4D53FE82C6565C858440B3666B84D852432C05C3D56C4D9AB8ADC692A2565B463D6DAC1EA4BB4023494A7C8A322B3899E9D0B1C0B4A1656249915CDCD8C582DFA6E3FA75ED108FB0DA83045837E6908E2431AA44B2EB84BF4EDEC6C3B0D2D8C923713AAD06B87ADC3E8219B5B4C7E6123B25B4D4498A0BF8083FBA69C29B0AE1D2F0C0FB56129FEF6D4B9FE21B5EE416F88BE2FBE5EC66E967D73F3FE33F44F40B3359793F3027B6909A70FDE2455596727D302F393B59ACB9FEEB15C5F69564F8D25F8C0AEC6765B2B470F0C230EC0E9E89724CB4A984061DC601A6386EB03D9F5D1D8E8D4DBDC14FDF37F991577B06EF8D59062061A92D35D582327A2AC159984D60BA6C3C3B42480BD9E0EB596FA704B5784E27C5A255321C4947B93E6B64198D8B19AF9A09C089C2B6BB6CA6376A90F2577813F8AB5000840C07D90B4AF5FC6C727286757B70B8F32158D03FD3226A649C0553DA4819F4CC523EEA6D2D88590A2E68A6C435E925F11E73DCCF585C784F50CFF4B
+
+Request: 884004000002045DBFC9CD04AF9DC76C50FA3FF54D32D1910B0D2E1EC5AF97EAE3E71A7423CCE066D6E264255838C1DBADE6189CAA6C2FF362DAC6EBBD3A2BA768FA4433B47D68FF656670D0F511693D76E4AD59C60D9489D7EB419970ED19A964AFD26AF09BC4C3D870D6FE9FD135C35818E02F9F3DD94C1C571946F1BC466FDE1DF6A84194D767767F5DB02C9C8E20EE0F7DC9A1C4D53FE82C6565C858440B3666B84D852432C05C3D56C4D9AB8ADC692A2565B463D6DAC1EA4BB4023494A7C8A322B3899E9D0B1C0B4A1656249915CDCD8C582DFA6E3FA75ED108FB0DA83045837E6908E2431AA44B2EB84BF4EDEC6C3B0D2D8C923713AAD06B87ADC3E8219B5B4C7E6123B25B4D4498A0BF8083FBA69C29B0AE1D2F0C0FB56129FEF6D4B9FE21B5EE416F88BE2FBE5EC66E967D73F3FE33F44F40B3359793F3027B6909A70FDE2455596727D302F393B59ACB9FEEB15C5F69564F8D25F8C0AEC6765B2B470F0C230EC0E9E89724CB4A984061DC601A6386EB03D9F5D1D8E8D4DBDC14FDF37F991577B06EF8D59062061A92D35D582327A2AC159984D60BA6C3C3B42480BD9E0EB596FA704B5784E27C5A255321C4947B93E6B64198D8B19AF9A09C089C2B6BB6CA6376A90F2577813F8AB5000840C07D90B4AF5FC6C727286757B70B8F32158D03FD3226A649C0553DA4819F4CC523EEA6D2D88590A2E68A6C435E925F11E73DCCF585C784F50CFF4B0000
+
+Response:	9000
+
+# Export Certificate
+
+This command exports the taxpayer certificate in a DER format. This certificate contains location data that is present on the textual representation of an invoice.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 2.0.0
+ | Case2Extended
+ | 0x88
+ | 0x04
+ | 0x0400
+ | none
+ | none
+ | 0x000000
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0
+ | raw bytes random length
+ | 0x9000
+
+Example:
+
+Request:	88040400000000
+
+Response: raw bytes of x509 certificate public key + 9000
+
+# Get Last Signed Invoice
+
+This command returns information about the last singed invoice. The structure of the data received is the same as the response in the Sign Invoice command is.
+
+ℹ️ Note:
+
+From the SE version 3.2.5, optionally, CRC can be calculated and used for data verification. If CRC is not used, the command is the same as in the previous applet version.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 3.1.1 (no CRC)
+ | Case2Extended
+ | 0x88
+ | 0x15
+ | 0x0400
+ | none
+ | none
+ | 0x000000
+
+ | >= 3.2.5 (with CRC)
+ | Case2Extended
+ | 0x88
+ | 0x15
+ | 0x0102
+ | none
+ | none
+ | 0x000000
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 3.1.1 (no CRC)
+ | 577 or 833 bytes
+ | 0x9000
+
+ | >= 3.2.5 (with CRC)
+ | 581 or 837 bytes
+ | 0x9000
+
+Example 1 (without CRC):
+
+Request:	88150400000000
+
+Response: 577 or 833 bytes + 9000
+
+Response Data
+
+ | Start   (byte)
+ | Length   (bytes)
+ | Field
+ | Description
+
+ | 0
+ | 8
+ | Date/time
+ | Same as data sent from E-SDC to SE
+
+ | 8
+ | 20
+ | Taxpayer ID
+ | Same as data sent from E-SDC to SE
+
+ | 28
+ | 20
+ | Buyer ID
+ | Same as data sent from E-SDC to SE
+
+ | 48
+ | 1
+ | Invoice type
+ | Same as data sent from E-SDC to SE
+
+ | 49
+ | 1
+ | Transaction type
+ | Same as data sent from E-SDC to SE
+
+ | 50
+ | 7
+ | Invoice amount
+ | Same as data sent from E-SDC to SE
+
+ | 57
+ | 4
+ | Sale or refund counter value
+ | Depends on request's Tax type field
+
+ | 61
+ | 4
+ | Total counter value (sale+refund)
+ | Unsigned int 32bit big endian,
+
+ | 65
+ | 256 or 512
+ | Encrypted Internal Data
+ | Encrypted Internal Data length depends on the number of   available tax rates programmed during personalization. It may be 256 or 512   bytes long.
+
+ | 321 or 577
+ | 256
+ | Digital signature
+ | 
+
+Example 2 (with CRC):
+
+Request:	8815010200
+
+Response: 581 or 837 + 9000
+
+Response Data
+
+ | Start   (byte)
+ | Length   (bytes)
+ | Field
+ | Description
+
+ | 0
+ | 8
+ | Date/time
+ | Same as data sent from E-SDC to SE
+
+ | 8
+ | 20
+ | Taxpayer ID
+ | Same as data sent from E-SDC to SE
+
+ | 28
+ | 20
+ | Buyer ID
+ | Same as data sent from E-SDC to SE
+
+ | 48
+ | 1
+ | Invoice type
+ | Same as data sent from E-SDC to SE
+
+ | 49
+ | 1
+ | Transaction type
+ | Same as data sent from E-SDC to SE
+
+ | 50
+ | 7
+ | Invoice amount
+ | Same as data sent from E-SDC to SE
+
+ | 57
+ | 4
+ | Sale or refund counter value
+ | Depends on request's Tax type field
+
+ | 61
+ | 4
+ | Total counter value (sale+refund)
+ | Unsigned int 32bit big endian,
+
+ | 65
+ | 256 or 512
+ | Encrypted Internal Data
+ | Encrypted Internal Data length depends on the number of   available tax rates programmed during personalization. It may be 256 or 512   bytes long.
+
+ | 321 or 577
+ | 256
+ | Digital signature
+ | 
+
+ | 577 or 833
+ | 4
+ | CRC
+ | CRC is calculated from 0 to 577 or 833 bytes.
+
+# Get PIN tries left from SE Applet
+
+This command returns how many PIN tries are left before the card is locked.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 3.1.1
+ | Case2Short
+ | 0x00
+ | 0x16
+ | 0x0400
+ | none
+ | none
+ | 0x00
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 3.1.1
+ | 05 if 5 tries are left, 00 if the card is blocked
+ | 0x9000
+
+Example:
+
+Request:	8816040000
+
+Response:	05 9000
+
+# Get CertParams
+
+This command returns UID, SE Certificate NotBefore, and SE Certificate NotAfter. NotBefore and NotAfter are in UTC time in Unix Timestamp format.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | >= 3.2.8
+ | Case2Short
+ | 0x00
+ | 0x33
+ | 0x0000
+ | none
+ | none
+ | 0x00
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 3.2.8
+ | 24 bytes
+ | 0x9000
+
+Example:
+
+Request:	8833000000
+
+Response:	445337584C535245000001968743CA28000001AC9386D1E8 9000
+
+ | CertParam
+ | Hex
+ | Transform Value
+
+ | UID
+ | 445337584C535245
+ | DS7XLSRE
+
+ | NotBefore
+ | 000001968743CA28
+ | 04/30/2025 15:14:49
+
+ | NotAfter
+ | 000001AC9386D1E8
+ | 04/30/2028 15:24:49
+
+# Select PKI Applet
+
+As previously mentioned, the Smart Card has two applets installed. This command selects the PKI applet and routes subsequent APDU commands to it.
+
+## APDU Request
+
+ | SE Version
+ | IsoCase
+ | Class
+ | Instruction
+ | P1-P2
+ | Command Length 
+(Lc)
+ | Command Data
+ | Expected Length 
+(Le)
+
+ | <  3.1.1
+ | Case3Short
+ | 0x00
+ | 0xA4
+ | 0x0400
+ | 0x0B
+ | 0xA000000397425446590201
+ | none
+
+ | >= 3.1.1
+ | Case3Short
+ | 0x00
+ | 0xA4
+ | 0x0400
+ | 0x0B
+ | 0xA000000397425446590009
+ | none
+
+## APDU Response
+
+ | SE Version
+ | Response Data
+ | SW1SW2
+
+ | >= 2.0.0
+ | none
+ | 0x9000
+
+Example:
+
+Request:	00A404000BA000000397425446590201
+
+Response:	9000
+
+Example:
+
+Request:	00A404000BA000000397425446590009
+
+Response:	9000

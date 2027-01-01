@@ -1,0 +1,214 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/131140990/Developing-an-ESDC/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Introduction
+
+E-SDCs are software applications or hardware devices whose main function is to:
+
+- fiscalize invoices;
+
+- enable issuing invoices with or without internet connection (by safeguarding invoices in its memory);
+
+- deliver fiscalized audit packages to the tax authority; and
+
+- enable the audit of fiscalized invoices.
+
+From the technical point of view, an E-SDC is a middleware component that connects an accredited invoicing system <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Invoicing-System> (POS) to a secure element <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/What-is-Secure-Element?> and enables standardized communication with TaxCore.API.
+
+This article offers E-SDC vendors who are interested in accrediting an E-SDC solution the following insights:
+
+- quick guide for E-SDC accreditation;
+
+- desired/needed professional experience for developing an E-SDC product;
+
+- how an E-SDC solution fits in with other EFD components; and
+
+- how an E-SDC communicates with other actors.
+
+ℹ️ Note:
+
+Before reading the rest of this article, make sure you have read EFD vendors <https://tap.sandbox.suf.purs.gov.rs/help/view/995039336/EFD-Vendors>, as well as Essential Information for All Developers <https://tap.sandbox.suf.purs.gov.rs/help/view/131140990/Essential-Information-for-All-Developers> for all vendors.
+
+## Quick step-by-step guide for E-SDC accreditation
+
+In order to go through the entire accreditation process <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Accreditation>, you need to follow the steps below:
+
+Click here to see the accreditation process steps
+
+1. Accreditation and Setup
+
+- Register <https://tap.sandbox.suf.purs.gov.rs/help/view/1807186150/Registration-to-Developer-Portal> as an invoicing solution provider on the designated Sandbox environment by visiting https://tap.sandbox.suf.purs.gov.rs <https://tap.sandbox.suf.purs.gov.rs>
+
+- Obtain and install digital certificates <https://tap.sandbox.suf.purs.gov.rs/help/view/1807186150/Installing-Certificates> from TaxCore to access the Developer Portal <https://tap.sandbox.suf.purs.gov.rs/help/view/1807186150/Logging-in-to-Developer-Portal>
+
+- Use the Developer Portal to request additional certificates <https://tap.sandbox.suf.purs.gov.rs/help/view/592518664/Requesting-additional-certificates> (smart cards) for testing purposes (if needed)
+
+- Consult all the sections in these technical instructions to understand all the requirements and how they should be implemented
+
+2. Security Requirements
+
+- Ensure the E-SDC meets security standards (tamper-proof, secure storage, etc.)
+
+3. Implement TaxCore communication protocols
+
+- Implement POS → E-SDC → TaxCore workflow for invoice signing and submission
+
+- Implement POS → E-SDC protocol <https://tap.sandbox.suf.purs.gov.rs/help/view/10567463/POS-to-SDC-Protocol>
+
+- Implement E-SDC to TaxCore protocol as explained here <https://tap.sandbox.suf.purs.gov.rs/help/view/2132588413/TaxCore.API-for-E%2DSDC> and here <https://tap.sandbox.suf.purs.gov.rs/help/view/10567463/TaxCore.API-for-both-POS-and-E%2DSDC>
+
+- Implement E-SDC to Smart Card protocol <https://tap.sandbox.suf.purs.gov.rs/help/view/2132588413/Secure-Element-Applet-API>
+
+- Validate responses and handle error codes from Secure Element <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Secure-Element-Specific-APDU-Error-Codes> and TaxCore.API <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Package>
+
+4. Online and Offline Modes
+
+- Enable performing both regular remote audit <https://tap.sandbox.suf.purs.gov.rs/help/view/728408636/Remote-Audit> with internet connectivity and local audit <https://tap.sandbox.suf.purs.gov.rs/help/view/728408636/Local-Audit> in the offline mode
+
+- Provide support for offline signing when the Internet is unavailable
+
+5. Compliance Features
+
+- Generate a verification URL <https://tap.sandbox.suf.purs.gov.rs/help/view/1920647237/Create-Verification-URL> for each fiscal invoice
+
+- Include mandatory fiscal fields <https://tap.sandbox.suf.purs.gov.rs/help/view/1620534349/Anatomy-of-a-Fiscal-Receipt> in required formats
+
+6. Security and Monitoring
+
+- Enable logging <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/E%2DSDC-Logging> for all transactions
+
+- Implement periodic updates and security patches
+
+7. Testing and Certification
+
+- Validate operations against the testing tools <https://tap.sandbox.suf.purs.gov.rs/help/view/1128760983/ESDC-Developers-Apps> available on the Sandbox environment
+
+- Complete accreditation with the tax authority
+
+- Apply for the Technical review <https://tap.sandbox.suf.purs.gov.rs/help/view/1878412059/Technical-Part> and successfully pass it
+
+- Select a tax jurisdiction and complete the Administrative review <https://tap.sandbox.suf.purs.gov.rs/help/view/1878412059/Administrative-Part>
+
+8. Deployment and Support
+
+- Provide installation guidelines <https://tap.sandbox.suf.purs.gov.rs/help/view/592047775/Manuals> for taxpayers
+
+- Offer technical support and maintenance plans
+
+- Enable the E-SDC to automatically operate in the production environment <https://tap.sandbox.suf.purs.gov.rs/help/view/1432535267/Identification-of-Environments-and-Important-Endpoints>.
+
+## What professional experience do I need for developing an E-SDC?
+
+Be mindful that developing E-SDCs is much more challenging than developing POS solutions.
+
+For that reason, we have compiled a list of relevant professional experiences in order to prepare developers for the challenges that an E-SDC development puts forward:
+
+Click here to see what skills are highly desirable
+
+- a clear understanding of the multi-environment development concept - E-SDCs are developed in the development Sandbox environment and used by taxpayers in the official Production environment;
+
+- using APDU commands for communication with secure elements;
+
+- using Client Certificate (certificate store, pkcs12, pkcs11) authentication via HTTP protocol;
+
+- calling Web API;
+
+- using RSA and AES algorithms for encryption;
+
+- parsing X.509 certificates and using the obtained data.
+
+## Integration with other EFD components
+
+Click here to see how E-SDC is integrated with other EFD components
+
+The E-SDC is one of three components of any EFD setup.
+
+The graph below shows the communication pattern that an E-SDC establishes with other EFD components.
+
+[IMG /help/images/image-339732c3-51c4-41e0-9d59-60674cc8e74f.png image.png]
+
+ℹ️ Note:
+
+For an overview of all EFD components and how they communicate with each other, see Electronic Fiscal Device <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Electronic-Fiscal-Device-%2D-EFD>. For an overview of how EFD components interact to create a fiscal invoice, see Fiscal Invoice <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Fiscal-Invoice>.
+
+## Typical process flow of E-SDC operations
+
+Click here to read about the process flow
+
+All E-SDC solutions must follow the basic steps in the process of configuration and creating fiscal invoices (although some might have additional, manufacturer-specific steps).
+
+For a detailed step-by-step explanation of all standard E-SDC operations, see Processes <https://tap.sandbox.suf.purs.gov.rs/help/view/592047775/Processes>.
+
+⚠️ Warning:
+
+Be mindful that the E-SDC must be initialized every time when a new smart card is used. For more details, see E-SDC Initialization <https://tap.sandbox.suf.purs.gov.rs/help/view/1721376217/E%2DSDC-Initialization>.
+
+## Communication between E-SDC and other actors
+
+Click here to read about different types of communication
+
+### Communication with an accredited invoicing system (POS)
+
+E-SDC communicates with an accredited invoicing system (POS) to receive invoice requests and return invoice responses - as part of fiscalizing each invoice.
+
+Communication between a POS solution and E-SDC is established through JSON formatted messages using the POS to SDC Protocol <https://tap.sandbox.suf.purs.gov.rs/help/view/10567463/POS-to-SDC-Protocol>.
+
+### Communication with a secure element
+
+An E-SDC communicates with a secure element (issued to taxpayers a smart card) to:
+
+- perform fiscalization of data submitted as an invoice request from POS
+
+- enable the audit <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/Audit-Process> of invoices fiscalized by that secure element
+
+- enable transmission of other messages exchanged between the secure element and the tax authority (e.g. transferring new tax rates to the secure element)
+
+Communication between an E-SDC and a secure element is established using APDU Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/2132588413/Secure-Element-Applet-API>.
+
+For authentication purposes, an E-SDC also must be able to communicate with the PKI Applet installed on each smart card secure element. For more information, see PKI Applet <https://tap.sandbox.suf.purs.gov.rs/help/view/162359223/PKI-Applet>.
+
+### Communication with the TaxCore.API (tax authority system)
+
+E-SDC communicates with TaxCore.API to:
+
+- submit fiscalized audit packages <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Audit-Package> to the TaxCore database
+
+- receive commands from TaxCore (which it then forwards to the secure element)
+
+Communication between E-SDC and tax authority is established via TaxCore.API <https://tap.sandbox.suf.purs.gov.rs/help/view/10567463/TaxCore.API-for-both-POS-and-E%2DSDC>.
+
+### File-based communication
+
+In case of prolonged internet failure, E-SDC must allow file-based communication with the tax authority's system for the purpose of configuration and performing local audits <https://tap.sandbox.suf.purs.gov.rs/help/view/728408636/Local-Audit>.
+
+## Read more
+
+- 
+High Level Requirements <https://tap.sandbox.suf.purs.gov.rs/help/view/592047775/High%2DLevel-Requirements>
+
+This section describes high-level requirements to consider when
+
+- 
+Architecture <https://tap.sandbox.suf.purs.gov.rs/help/view/592047775/Architecture>
+
+This figure shows the components of a fiscalization system and their mutual relationship.
+
+- 
+Data Structures <https://tap.sandbox.suf.purs.gov.rs/help/view/592047775/Data-Structures>
+
+This section contains descriptions of the main data structures used during the fiscalization and audit processes.
+
+- 
+Processes <https://tap.sandbox.suf.purs.gov.rs/help/view/592047775/Processes>
+
+This section describes processes performed by an E-SDC.
+
+- 
+Protocols <https://tap.sandbox.suf.purs.gov.rs/help/view/592047775/Protocols>
+
+This section describes Application Programming Interfaces (API) and protocols exposed by an E-SDC or used by an E-SDC to communicate with the other components (TaxCore.API, Secure element Applet, PKI Applet or SD Card/USB Flash Drive) required to fulfill its primary role – to safeguard a transaction and to transfer the audit packages to the tax authority’s system.
+
+- 
+Manuals <https://tap.sandbox.suf.purs.gov.rs/help/view/592047775/Manuals>
+
+E-SDC must have a user manual that explains the following topics in detail:

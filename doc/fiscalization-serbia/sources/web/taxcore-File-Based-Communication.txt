@@ -1,0 +1,51 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/2132588413/File%2DBased-Communication/en-US
+Fetched: 2026-12-29T08:50Z
+
+This section contains the description of the File-based communication with E-SDC.
+
+File-based communication between TaxCore.API and E-SDC is foundation of Local Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Local-Audit> process.
+
+General structure for storing files on removable memory units:
+
+Removable memory root
+
+- UID (folder)
+
+- audit packages (file)
+
+- UID.arp (file)
+
+- UID.commands (file)
+
+- UID.results (file)
+
+ℹ️ Note:
+
+The above structure displays files for all individual file transfers (copy audit files from E-SDC, upload commands to E-SDC, and transfer commands result from E-SDC). It is used here for explanatory purposes. Each individual file transfer includes only the files specific for that transfer.
+
+# Content
+
+- 
+SD Cards or Flash Memory Drives Format <https://tap.sandbox.suf.purs.gov.rs/help/view/46770570/SD-Cards-or-Flash-Memory-Drives-Format>
+
+Each E-SDC shall work with the following file system formats of SD Cards and USB Flash drives:
+
+- 
+E SDC is Configured Using Initialization Commands from an SD Card <https://tap.sandbox.suf.purs.gov.rs/help/view/46770570/E%2DSDC-is-Configured-Using-Initialization-Commands-from-an-SD-Card>
+
+JSON file containing all pending commands must be stored in the root of the external disk volume and named {UID}.commands (e.g D:\\YJ37C9Z9.commands)
+
+- 
+E SDC Stores Audit Files on SD Card or USB Drive <https://tap.sandbox.suf.purs.gov.rs/help/view/46770570/E%2DSDC-Stores-Audit-Files-on-SD-Card-or-USB-Drive>
+
+An E-SDC shall perform an audit automatically once an SD Card or USB drive is inserted. If any commands are received on the same medium, they shall be executed before the proceeding with the Local audit.
+
+- 
+E SDC Executes Commands Received via SD Card or USB Drive <https://tap.sandbox.suf.purs.gov.rs/help/view/46770570/E%2DSDC-Executes-Commands-Received-via-SD-Card-or-USB-Drive>
+
+An E-SDC shall process commands automatically upon insertion of SD Card or USB Flash drive. Command execution takes precedence over a Local audit.
+
+- 
+E SDC Stores a Command Execution Result to the SD Card or USB Drive <https://tap.sandbox.suf.purs.gov.rs/help/view/46770570/E%2DSDC-Stores-a-Command-Execution-Result-to-the-SD-Card-or-USB-Drive>
+
+After commands have been executed, E-SDC must generate a JSON file named {UID}.results. The result must be in format described in paragraph Commands Execution Results in Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/631169302/Commands>. It is stored in the root folder on the SD Card/USB drive.

@@ -1,0 +1,6 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/553675817/E%2DSDC-States/en-US
+Fetched: 2026-12-29T08:50Z
+
+The diagram below shows the basic E-SDC states and transitions.
+
+[IMG /help/images/Picture1600-e76b4c4b-ae79-4886-81e8-65c3fead7c21.png Picture1600.png]

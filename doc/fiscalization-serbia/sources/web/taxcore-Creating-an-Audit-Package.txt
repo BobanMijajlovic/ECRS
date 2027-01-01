@@ -1,0 +1,57 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1920647237/Creating-an-Audit-Package/en-US
+Fetched: 2026-12-29T08:50Z
+
+Once an invoice is created (InvoiceRequest and InvoiceResult), the E-SDC is ready to create an audit package and store it in the non-volatile memory. In order to achieve that, follow these steps:
+
+- 
+Convert sdcDateTime data to UTC;
+
+- 
+Generate a random one-time symmetric key for AES256;
+
+- KeySize = 256
+
+- Padding = PaddingMode.PKCS7
+
+- Mode = CBC
+
+- BlockSize = 128
+
+- IV = 16bytes
+
+- Key =32bytes
+
+- 
+Encrypt Audit Data <https://tap.sandbox.suf.purs.gov.rs/help/view/471794819/Format-of-Audit-Data> as JSON string using the one-time key;
+
+- 
+Convert the encrypted invoice to base64 string and store it in the Payload field of Audit package <https://tap.sandbox.suf.purs.gov.rs/help/view/471794819/Format-of-the-Audit-Package>;
+
+- 
+Get the TaxCore Public key using Export TaxCore Public Key APDU command <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Audit>);
+
+- 
+Encrypt the one-time key, using RSA encryption (padding PKCS1 (fOAEP: false)), with TaxCore public key, convert it to base64 string, and store it in the Key field;
+
+- 
+Encrypt Initialization Vector (IV), using RSA encryption (padding PKCS1 (fOAEP: false)),  with TaxCore public key, convert it to base64 string, and store it in the IV field;
+
+- 
+Save the Audits as an Audit Package file, named as {UID}-{UID}-{Ordinal_Number}.json;
+
+- 
+(Optionally) Generate a QR code, and attach it to InvoiceResult (make sure that the QR code is not stored in the Audit Package);
+
+- 
+Return InvoiceResult to the POS;
+
+- 
+If the internet connection is available, try to send the Audit Data to TaxCore.API as explained in the section Remote Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/268555310/Remote-Audit>;
+
+⚠️ Warning:
+
+After submitting an audit package to TaxCore.API, if status 4 is received back (see Submit Audit package <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Package>), the E-SDC should immediately delete that audit package from the its local storage.
+
+If the TaxCore.API returns status 1, the E-SDC should try to resubmit an audit package.
+
+If any other status is received (other that 1 or 4), the audit package must not be deleted, and the E-SDC should not try to resubmit that audit package to TaxCore.API.

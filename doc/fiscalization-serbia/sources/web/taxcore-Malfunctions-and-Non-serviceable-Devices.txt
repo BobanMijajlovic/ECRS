@@ -1,0 +1,6 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1721376217/Malfunctions-and-Non%2Dserviceable-Devices/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Dump Audit Packages Kept on E-SDC when Secure element is damaged
+
+If the Secure Element is damaged and its data cannot be restored from the card, but the E-SDC is operational, the tax authority system shall be able to dump data from the E-SDC device and upload the audit packages using the same application used to upload audit packages submitted by a taxpayer.

@@ -1,0 +1,10 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1794034914/Audit-Package/en-US
+Fetched: 2026-12-29T08:50Z
+
+Audit Package is encrypted Audit Data <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Audit-Data> ready to be sent to the SUF database for storage and analysis.
+
+An Audit Package is a file containing audit data of one fiscal invoice. It is not a collection of more invoices.
+
+Audit Data for one fiscal invoice is encrypted as a JSON format file and saved in SDC memory until transfer to the database.
+
+Audit Packages are submitted to the database in a piecemeal fashion, starting from the oldest unaudited file.

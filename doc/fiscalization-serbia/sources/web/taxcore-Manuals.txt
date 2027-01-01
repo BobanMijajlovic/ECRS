@@ -1,0 +1,43 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/592047775/Manuals/en-US
+Fetched: 2026-12-29T08:50Z
+
+E-SDC must have a user manual that explains the following topics in detail:
+
+- 
+System requirements
+
+- 
+Installation instructions for the technicians performing the installation and integration of an E-SDC device or software at a sales point
+
+- 
+Properly connecting the E-SDC to a POS
+
+- 
+User instructions for the operator (cashier or shopkeeper) explaining normal operations in detail
+
+- 
+Information about the supported card readers or integrated card reader
+
+- 
+How commands are received and executed via USB drive or SD card
+
+- 
+How to obtain help/support regarding the product
+
+- 
+Steps for troubleshooting
+
+- 
+How the product license is activated
+
+- 
+Local and/or remote audit instructions
+
+- 
+How to properly shut down or uninstall the product
+
+- 
+A detailed explanation (with visuals) for each product notification
+
+- 
+Explanation of each custom error (manufacturer-specific)

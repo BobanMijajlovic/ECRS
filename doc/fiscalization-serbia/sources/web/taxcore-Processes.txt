@@ -1,0 +1,21 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/592047775/Processes/en-US
+Fetched: 2026-12-29T08:50Z
+
+This section describes processes performed by an E-SDC.
+
+It contains the following sections:
+
+- 
+E SDC Initialization <https://tap.sandbox.suf.purs.gov.rs/help/view/1721376217/E%2DSDC-Initialization>
+
+Prior to the first use, the E-SDC has to be initialized. E-SDC must have access to the Secure Element during the initialization process in order to establish a secure connection with the TaxCore.API to obtain a set of initialization commands. The initialization commands are explained in the section Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/631169302/Commands>.
+
+- 
+Standard Operation <https://tap.sandbox.suf.purs.gov.rs/help/view/1721376217/Standard-Operation>
+
+This section contains a description of standard E-SDC operations.
+
+- 
+Malfunctions and Non serviceable Devices <https://tap.sandbox.suf.purs.gov.rs/help/view/1721376217/Malfunctions-and-Non%2Dserviceable-Devices>
+
+If the Secure Element is damaged and its data cannot be restored from the card, but the E-SDC is operational, the tax authority system shall be able to dump data from the E-SDC device and upload the audit packages using the same application used to upload audit packages submitted by a taxpayer.

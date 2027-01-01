@@ -1,0 +1,16 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/46770570/E%2DSDC-Executes-Commands-Received-via-SD-Card-or-USB-Drive/en-US
+Fetched: 2026-12-29T08:50Z
+
+An E-SDC shall process commands automatically upon insertion of SD Card or USB Flash drive. Command execution takes precedence over a Local audit.
+
+JSON file containing all pending commands must be stored in the root of the external disk volume and named {UID}.commands (e.g D:\\YJ37C9Z9.commands).
+
+File structure for this transfer should look like this:
+
+Removable memory root
+
+- UID.commands
+
+E-SDC shall execute only those commands with the same UID as UID assigned to the digital certificate of the Secure Element (stored in the SerialNumber field of the certificate subject).
+
+Command types and the structure are explained in section Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/631169302/Commands>.

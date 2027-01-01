@@ -1,0 +1,8 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/909896509/Sync-Date-and-Time/en-US
+Fetched: 2026-12-29T08:50Z
+
+As an E-SDC is the source of date and time for the invoices, it is of the utmost importance to keep the device clock in sync.
+
+If the internet connection is available, the E-SDC shall sync time with the recommended NTP service at least once every 48h.
+
+If the E-SDC does not support online or semi-connected operation modes, the manufacturer shall provide and document a simple way to check, set and keep date and time in sync on the E-SDC.

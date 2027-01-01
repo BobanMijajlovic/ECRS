@@ -1,0 +1,50 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/728408636/Remote-Audit/en-US
+Fetched: 2026-12-29T08:50Z
+
+Remote audit is the process of transferring data to the tax authority’s system using Internet connection. It is the most common way to perform audits for any device with stable Internet connection.
+
+An E-SDC checks if TaxCore.API is reachable. If it is, the E-SDC authenticates the tax authority’s system by using a server-side certificate installed on the TaxCore.API endpoint, enabling HTTPS protocol. The tax authority’s system authenticates the E-SDC using a digital certificate issued on the Secure Element and issues a token for that session.
+
+The E-SDC starts sending audit packages, performing a series of audits until all the data stored on its non-volatile memory is audited.
+
+Remote audit step-by-step:
+
+- E-SDC submits an audit package by invoking TaxCore.API service Submit Audit Package <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Package>
+
+- The tax authority's system verifies the data and returns a response containing:
+
+- the audit package status
+
+- a set of Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/631169302/Commands> (including the Proof of Audit command <https://tap.sandbox.suf.purs.gov.rs/help/view/2076877154/Forward-Proof-of-Audit-Command>).
+
+There are two scenarios for obtaining a POA:
+
+- As part of the Local Audit process <https://tap.sandbox.suf.purs.gov.rs/help/view/728408636/Local-Audit> (see Proof of Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/728408636/Proof-of-Audit> for more information);
+
+- Via direct communication with TaxCore.API as described below
+
+Click here to see more details
+
+- E-SDC signals the beginning of the audit to the Secure Element (invokes Start Audit APDU command <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Audit>);
+
+- The Secure Element returns ARP (260 bytes) to the E-SDC;
+
+- E-SDC starts the audit by sending audit data (over HTTPS). ARP is submitted to the tax authority’s system using the same communication channel;
+
+- If the request is correct, the system returns the HTTP status code 200 (OK);
+
+- Tax authority's system generates a set of Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/631169302/Commands> (including the POA command <https://tap.sandbox.suf.purs.gov.rs/help/view/2076877154/Forward-Proof-of-Audit-Command>);
+
+- E-SDC submits a commands request to the tax authority's system via one of the following channels:
+
+- by invoking TaxCore.API service Notify Online Status <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Notify-Online-Status>
+
+- by invoking TaxCore.API service Submit Audit Package <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Package>
+
+- Tax authority's system returns the commands to the E-SDC as a response;
+
+- E-SDC processes the commands as described in E-SDC Executes Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/909896509/E%2DSDC-Executes-Commands>, i.e. passes the payload to the End Audit APDU command <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Audit>;
+
+- The Secure Element resets its current unaudited amount to 0.00 and returns an OK message to the E-SDC;
+
+- E-SDC reports the results of the commands' execution to TaxCore.API as described in Notify Commands Processed <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Notify-Command-Processed>.

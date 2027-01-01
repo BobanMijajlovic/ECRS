@@ -1,0 +1,22 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/2132588413/TaxCore.API-for-E%2DSDC/en-US
+Fetched: 2026-12-29T08:50Z
+
+TaxCore.API for E-SDCs is a REST API exposed by a tax authority’s system to E-SDC devices. It provides services used by the E-SDCs to submit Audit Packages, to notify TaxCore if the online status has been changed, and to receive configuration commands.
+
+An E-SDC is authenticated by TaxCore.API using a client digital certificate and an authentication token.
+
+ℹ️ Note:
+
+For more information about TaxCore.API that applies to both E-SDCs and POS's, refer to the documents in this section <https://tap.sandbox.suf.purs.gov.rs/help/view/10567463/TaxCore.API-for-both-POS-and-E%2DSDC>.
+
+## Read more
+
+- 
+Authentication <https://tap.sandbox.suf.purs.gov.rs/help/view/441009491/Authentication>
+
+Communication between a Client and TaxCore.API is carried out via the HTTPS protocol.
+
+- 
+SDC to TaxCore.API Protocol <https://tap.sandbox.suf.purs.gov.rs/help/view/441009491/SDC-to-TaxCore.API-Protocol>
+
+This section describes TaxCore.API endpoints used by any SDCs to perform the following activities:

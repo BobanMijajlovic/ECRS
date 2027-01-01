@@ -1,0 +1,12 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/909896509/E%2DSDC-Executes-Commands/en-US
+Fetched: 2026-12-29T08:50Z
+
+E-SDC can receive Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/631169302/Commands> in two ways:
+
+- as a response to some TaxCore.API service calls (Notify Online Status <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Notify-Online-Status> and Submit Audit Package <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Package>)
+
+- via a external storage units
+
+Processing commands depends on the command type. The process of execution for each command is explained in the Commands section.
+
+After the execution of the commands, in case the E-SDC is online, it notifies TaxCore.API about the execution success as explained in Notify Command Processed <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Notify-Command-Processed>.

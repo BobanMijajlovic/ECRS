@@ -193,9 +193,14 @@ paths:
                 enum: ["0100", "2100", "2110", "1300", "2210", "2220", "2230", "2400", "2806", "1999"]
               examples:
                 ok: { summary: PIN OK, value: "0100" }
-                wrong: { summary: Wrong PIN, value: "2100" }
                 locked: { summary: Card locked, value: "2110" }
                 noCard: { summary: No smart card, value: "1300" }
+        "423":
+          description: Wrong PIN (PURS manual-testing guide for the L-PFR). Read the code from the body, not from the HTTP status.
+          content:
+            application/json:
+              schema: { type: string, enum: ["2100"] }
+              example: "2100"
 
   /api/v3/environment-parameters:
     get:

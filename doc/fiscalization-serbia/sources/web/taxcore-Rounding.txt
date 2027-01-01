@@ -1,0 +1,22 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1421765504/Rounding/en-US
+Fetched: 2026-12-29T08:50Z
+
+E-SDC shall round all amounts to 4 decimal places using the half-round-up method.
+
+Examples:
+
+3.44445555666 → 3.4445
+
+3.4440012345 → 3.4440
+
+3.44466012345 → 3.4447
+
+3.444116012345 → 3.4441
+
+All amounts calculated by an SDC are rounded to four decimal places for internal SDC storage and in the response returned to the POS.
+
+ℹ️ Note:
+
+Amounts in the response returned to the POS are also provided with four decimal places.
+
+However, in the journal, which is part of the response returned to the POS, amounts are rounded to two decimal places.

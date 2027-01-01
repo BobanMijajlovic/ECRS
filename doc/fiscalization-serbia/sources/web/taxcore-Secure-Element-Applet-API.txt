@@ -1,0 +1,84 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/2132588413/Secure-Element-Applet-API/en-US
+Fetched: 2026-12-29T08:50Z
+
+Communication with a Secure element Applet API is performed through standard APDU commands.
+
+For a detailed description of APDU communication, APDU commands data structure, and particular bytes meaning, please refer to ISO/IEC 7816-4 standard.
+
+Commands are grouped into three categories based on the type of usage:
+
+- General
+
+- Fiscalization
+
+- Audit
+
+# Important Notes
+
+- From SE applet version 2.0.0
+
+- All APDU commands are sent to the Smart Card using T1 communication protocol
+
+- All amounts or counter values are submitted to/received from the Secure element using Big-endian. Big-endian is an order in which the "big end" (most significant value in the sequence) is stored first (at the lowest storage address)
+
+- P1 and P2 values are considered in the request processing when,
+
+- Select Applet Command
+
+- Force using CRC for Data in APDU transmission
+
+- From SE applet version 3.1.1, Get Last Signed Invoice was introduced, replay of last signed invoce data
+
+- From SE applet version 3.2.2, PIN improvements were introduced
+
+- PIN is sent in the ASCII hex format
+
+- Same PIN object (value) is used for SE and PKI applet,
+
+- From SE applet version 3.2.5, ISO/IEC 3309 compliant 32-bit CRC (Cyclic Redundancy Check) algorithm - CRC-32/ISO-HDLC - is avaliable, and it is optional to use,
+
+- Algorithm:
+
+- Initialize with 0xFFFFFFFF,
+
+- The input data is reversed (reflected),
+
+- The ISO 3309 algorithm is used with the polynomial value 0x04C11DB7,
+
+- The resulting 32 bit FCS is reversed (reflected),
+
+- The reversed 32 bit FCS is xor'd with OxFFFFFFFF,
+
+- Example: for input 0x01020304, it will produce CRC-32 0xB63CFBCD,
+
+- P1 and P2 values are used to force CRC for Data in APDU transmission,
+
+- From SE applet version 3.2.8, get CertParams was introduced, to get UID and Certificate NotBefore and NotAfter,
+
+- From SE applet version 3.2.9, PIN can be sent in both ASCII and decimal hex formats as backward compatibility. ASCII hex format is considered the default behavior,
+
+- From SE applet version 3.2.10, if the SDC Time on an invoice is outside of the secure element's certificate validity period (i.e., before the NotBefore limit or after the NotAfter limit), the secure element returns error code 0x6308,
+
+- From SE applet version 3.2.12, the enforcement to check whether the SDC Time on an invoice is outside the secure element's certificate validity period (i.e., before the NotBefore limit or after the NotAfter limit) can be disabled/enabled.
+
+# Content
+
+- 
+General Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/General-Commands>
+
+As previously mentioned, a Smart Card has two applets installed. This command selects the Secure Element Applet and routes subsequent APDU commands to it.
+
+- 
+Fiscalization <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Fiscalization>
+
+PIN verification is a method that “unlocks” a card for invoice signing and other operations protected by PIN code. Depending on the SE applet version, PIN is sent in decimal or hex format with ASCII encoding, and it is sent as an array of byte digits.
+
+- 
+Audit <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Audit>
+
+Returns 259 bytes data structure represents public card key (256 bytes modulus and 3 bytes exponent). This key is used to encrypt Audit packages.
+
+- 
+Secure Element Specific APDU Error Codes <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Secure-Element-Specific-APDU-Error-Codes>
+
+This table contains the expected error codes and descriptions that a caller may encounter while working with the Secure Element Applet.

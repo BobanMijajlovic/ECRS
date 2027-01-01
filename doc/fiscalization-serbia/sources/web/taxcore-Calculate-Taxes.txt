@@ -1,0 +1,108 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1920647237/Calculate-Taxes/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Introduction
+
+Taxes are calculated by an E-SDC after a POS has sent a valid request. The tax amount for particular items on an invoice is defined by the tax labels associated with an item.
+
+Process of a tax calculation depends on:
+
+- Invoice and Transaction Type
+
+- the tax rates for each label associated with an item on an invoice
+
+- the Type value of tax category to which the label belongs
+
+A POS sends an invoice fiscalization request with the line items. Items are sent with the total amounts (taxes included) and zero or more tax labels associated with them, which participated in the total price calculation.
+
+# How To Determine Which Tax Rate Group to Use
+
+By default, E-SDC must use current TaxRateGroup based on current date and time of its clock to calculate taxes for each invoice.
+
+In case of Copies and Refunds following rules are applied:
+
+- 
+If referentDocumentNumber is specified and referentDocumentDT is ommited or blank applicable TaxRateGroup must be determined based on current date and time of its clock and used to calculate taxes
+
+- 
+If both referentDocumentDT and referentDocumentNumber are specified, TaxRateGroup shall be determined based on value of referentDocumentDT
+
+# Algorithm
+
+In order to calculate a tax, the following algorithm shall be implemented:
+
+- 
+Determine which Tax Rate Group to use (see above).
+
+- 
+Make an array of distinct tax labels associated with the items in the POS request (e.g. A, B, C, F, …).
+
+- 
+Calculate the tax amount for each individual label in the array:
+
+- 
+Iterate through all items in the POS request
+
+- 
+For each item, calculate tax amounts. One item has one or more tax labels, and each label represents a tax amount. Each tax amount is a part of an item’s total price. These tax amounts are calculated as follows:
+
+- 
+If an item has a label from the amount-on-quantity category applied, subtract the tax rate amount for that label, multiplied with quantity, from the item total price. The resulting amount (the remainder), is used in all further calculation steps instead of item total amount.
+
+- 
+If none of the labels’ tax category type is tax-on-total (category 1):
+
+- Tax amount for one label is:
+
+[IMG /help/images/image-00313d29-9ecd-4921-9b51-5f4c00c9cd4e.png image.png]
+
+Example 1: An item has a total price of $10 and applied labels: A(5%) and B(6%).
+
+[IMG /help/images/image-a49d16d2-4e69-4009-bbac-960d4b428666.png image.png]
+
+Tax amount for label A=$0.4505 and for label B=$0.5405.
+
+- 
+If any of the labels’ tax category is tax-on-total (category 1):
+
+- Tax amount for every label whose category type is tax-on-total (category 1) is:
+
+[IMG /help/images/image-d9dade9e-ae90-4f51-b6bb-8a6b4bf0b440.png image.png]
+
+- Tax amount for every other label from category 0 is:
+
+[IMG /help/images/image-7124daf8-4fa4-48b1-a60c-e2d8aed323b1.png image.png]
+
+Example 2: Item has a total price $10 and applied labels: A(5% tax-on-net), B(6% tax-on-net), C(3%  tax-on-total) and F(4% tax-on-total).
+
+[IMG /help/images/image-9bded315-7db2-4353-bf09-665a9ca99548.png image.png]
+[IMG /help/images/image-ead89265-34e7-459e-9519-1bf2dd62b4d6.png image.png]
+[IMG /help/images/image-4d44c83a-6efc-403c-9b91-58ce0df11631.png image.png]
+[IMG /help/images/image-8150605f-4e35-45fe-b2cb-2722f794365d.png image.png]
+
+Tax amount for label A=$0.4210 , for label B=$0.5052 , for label C=$0.2804 and for label F=$0.3738.
+
+- 
+Summarize calculated tax amounts per label for items as the total amount sum for that label.
+
+Example 3: the request contains two items from Example 1 and Example 2, the total sums for labels are: A=$0.8715 , B=$1.0457 , C=$0.2804 and F=$0.3738.
+
+- 
+Summarize fixed tax amounts per label for items (each multiplied with quantity) as the respective total amount sum for that label.
+
+Example 4: An item has quantity 2 with a total price of $10 and applied labels: A(5% tax-on-net) and E($0.10 fixed tax). The total sums for labels are: A=$0.4667 and E=$0.2000
+
+Example 5: An item has quantity 2 with total price 10$ and applied labels: A(5% tax-on-net), C(3% tax-on-total) and E(0.10$ fixed tax). The total sums for labels are: A=$0.4531, C=$0.2854 and E=$0.2000.
+
+Example 6: the request contains two items: one with a total price of $5 and quantity 1, and another with a price of $10 and quantity 2. Both have applied label E(0.10$ fixed tax). The total sum for label E=$0.3000.
+
+- 
+Each of these summarized amounts per label represents one tax item in the array taxItems in Invoice Response <https://tap.sandbox.suf.purs.gov.rs/help/view/148373445/Create-Invoice>, along with other properties related to the category for this label.
+
+- 
+After all of the items have been processed, calculate the tax amount for all tax categories found in the request.  One tax category can consist of one or more tax labels (e.g. A, B…). The tax amount for a tax category is a sum of all label tax amounts related to the category. These tax amounts for the category are displayed on the invoice journal.
+
+Example 7: The request contains two items from Example 1 and Example 2. Labels A and B are VAT category, C is STT category and F is ET category. Total VAT=$1.9172, STT=$0.2804 and ET=$0.3738.
+
+- 
+Once the Tax calculation is completed, assign GroupId of the tax rate group to the field TaxGroupRevision of InvoiceResult.

@@ -1,0 +1,8 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1794034914/Internal-Data/en-US
+Fetched: 2026-12-29T08:50Z
+
+When information about an issued fiscal invoice is transferred to the tax authority's database, part of the message contains some confidential fiscal data that must be protected from any outside attempts to access it.
+
+This set of information is called internal data. It is protected by encryption applied by the taxpayer's secure element. This protection can be decrypted only by the SUF system.
+
+In other words, the content of the internal data is readable only to ПУРС staff.

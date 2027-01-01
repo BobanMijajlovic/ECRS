@@ -1,0 +1,10 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1695495702/Power-Supply/en-US
+Fetched: 2026-12-29T08:50Z
+
+It is allowed to use both AC and DC voltage for power supply. In the case of the AC voltage, a device shall work with the frequency range 50-60 Hz. The power supply circuit used by the E-SDC shall be protected with an automatic circuit breaker, suitable for electronic devices (type I).
+
+In order to protect sensitive electronic components, the smart card and data stored on non-volatile memory, besides the mandatory basic protection, it is recommended that device is equipped with the additional fast overcurrent protection in the form of a fast fuse, e-fuse or similar device with the short time of operation.
+
+When the DC voltage is used, protection against the reverse polarity shall be applied.
+
+If the power supply voltages are higher than 75 Vdc or 50 Vac, a manufacturer shall obtain the appropriate certificate from a local authority, or represent a certificate valid in the country of use.

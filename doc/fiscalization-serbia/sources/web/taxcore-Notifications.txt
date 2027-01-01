@@ -1,0 +1,42 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/909896509/Notifications/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Introduction
+
+E-SDC device shall have an appropriate way to show the status of the device, information about the smart card and processes running on the E-SDC.
+
+A cashier could get the device notifications by receiving an onscreen message, by observing the colors from the light-emitting diodes (LED) or any other similar component set for displaying visual notifications.
+
+# Required Notification
+
+The following visual notifications shall be available to a cashier:
+
+- 
+Smartcard is inserted but the E-SDC is not yet configured with the tax rates, verification URL or NTP service address. This is a common situation before initialization commands are executed by E-SDC;
+
+- 
+Enter PIN Code for the Secure element – Smart card is inserted but E-SDC has not received the PIN Code from POS;
+
+- 
+E-SDC is ready to sign an invoice;
+
+- 
+Smart card is missing or unavailable;
+
+- 
+Audit package transfer is in progress (Local audit on an SD card or USB flash drive, or an online audit);
+
+- 
+Firmware update is in progress (if applicable);
+
+- 
+Audit data storage is almost full;
+
+- 
+Audit data storage is full;
+
+- 
+Time for audit;
+
+- 
+Commands in progress (currently running)

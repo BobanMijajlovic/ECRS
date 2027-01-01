@@ -1,0 +1,12 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/1794034914/Audit-Data/en-US
+Fetched: 2026-12-29T08:50Z
+
+Audit Data is a textual and machine-readable representation of a fiscal invoice (with associated metadata) submitted to the SUF database.
+
+When an invoice's transaction data gets fiscalized by an SDC <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/What-is-a-Sales-Data-Controller?>, it becomes Audit Data.
+
+Taxpayer’s POS/invoicing system <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Invoicing-System> submits information about the transaction (transaction data) to an SDC service.  The SDC then fiscalizes this transaction data and turns it into Audit Data.
+
+Audit data is encrypted and saved as a JSON format file in SDC’s memory. SDC then transfers encrypted Audit Data to the SUF database where it is decrypted and analyzed.
+
+These encrypted files containing Audit Data for one fiscal receipt, are called Audit Packages <https://tap.sandbox.suf.purs.gov.rs/help/view/1794034914/Audit-Package>.

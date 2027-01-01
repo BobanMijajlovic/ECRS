@@ -1,0 +1,61 @@
+URL: https://tap.sandbox.suf.purs.gov.rs/Help/view/441009491/SDC-to-TaxCore.API-Protocol/en-US
+Fetched: 2026-12-29T08:50Z
+
+# Introduction
+
+This section describes TaxCore.API endpoints used by any SDCs to perform the following activities:
+
+- 
+Get initialization and configuration information required for normal operation;
+
+- 
+Submit prepared audit packages;
+
+- 
+Notify backend of online/offline status;
+
+- 
+Pull pending commands from backend;
+
+- 
+Notify backend of command execution results.
+
+Currently, two protocol versions are supported: v3 and v4. The implementation of either protocol version depends on the invoice content requirements from different Tax Authorities.
+
+⚠️ Important:
+
+For the purpose of accrediting and operating POS and E-SDC products, v4 protocol is currently deployed only in the Eswatini tax jurisdiction.
+
+Each jurisdiction publishes official Technical Guideline for the Accreditation of EFD Solutions outlining these requirements - you can find the links to these documents here <https://tap.sandbox.suf.purs.gov.rs/help/view/995039336/EFD-Vendors>.
+
+# Content
+
+- 
+Request Authentication Token <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Request-Authentication-Token>
+
+When requesting the authentication token, a Client authenticates themselves with a valid Digital Certificate (stored in the PKI applet). If the token is successfully created, it is returned to the Client as a string. In order to receive an authentication token, each Client must establish a secure connection to the endpoint below on TaxCore.API and authenticate using the client digital certificate.
+
+- 
+Get Initialization Commands <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Get-Initialization-Commands>
+
+For each new smart card issued by a tax authority, a set of commands is generated, which contain information necessary for invoice signing (Tax Rates, Verification URL, NTP server, etc.).
+
+- 
+Notify Online Status <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Notify-Online-Status>
+
+If an E-SDC is online, it will periodically (once every 1 – 5 minutes) invoke the “Notify Online Status” operation on TaxCore.API.
+
+- 
+Notify Command Processed <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Notify-Command-Processed>
+
+After an E-SDC processes commands received from TaxCore.API, it will report the results of execution to TaxCore.API.
+
+- 
+Submit Audit Package <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Package>
+
+After the invoice audit package is created (explained in the section Creating an Audit Package <https://tap.sandbox.suf.purs.gov.rs/help/view/1920647237/Creating-an-Audit-Package>), it will be transferred to TaxCore.API the next time an Internet connection is available.
+
+- 
+Submit Audit Request Payload   ARP <https://tap.sandbox.suf.purs.gov.rs/help/view/245342553/Submit-Audit-Request-Payload-%2D-ARP>
+
+The E-SDC invokes the Start Audit APDU command <https://tap.sandbox.suf.purs.gov.rs/help/view/1060897340/Audit> and receives 260 bytes of data that represent the Audit Request Payload (ARP). ARP has to be converted to a string using Base64 encoding.
