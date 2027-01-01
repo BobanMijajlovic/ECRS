@@ -1,0 +1,4 @@
+#!/bin/sh
+# ADR-0014, amendment 2027-01-01: the checks run locally, before each commit.
+# Switched on once per clone: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"

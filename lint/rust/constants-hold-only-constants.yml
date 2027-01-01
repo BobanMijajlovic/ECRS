@@ -1,0 +1,15 @@
+id: constants-hold-only-constants
+language: Rust
+severity: error
+message: "A file in `src/constants/` holds nothing but `pub(crate) const`."
+note: "ecrs-rust, section 5."
+files:
+  - "crates/**/src/constants/*.rs"
+rule:
+  any:
+    - kind: function_item
+    - kind: struct_item
+    - kind: enum_item
+    - kind: impl_item
+    - kind: trait_item
+    - kind: static_item

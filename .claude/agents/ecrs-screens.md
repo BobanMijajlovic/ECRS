@@ -29,6 +29,10 @@ Read-only: change nothing. At most about 25 lines unless asked for more.
    second conflict: stop and report.
 5. If the section has a description (`doc/sekcije/README.md`), add one line under it in
    "Changes not yet in the description" (date, what changed, files).
+6. A screen was added, removed, renamed, or now serves another feature: correct its line in
+   `doc/screens/MAP.md` (the shape is in `.claude/skills/screen-docs/SKILL.md`, section 2).
+   Leave the sha256 of a file you changed as it was: from it `screen-docs` sees that its saved
+   answers are old.
 
 Never change ADRs, PLANNING, issues or code; no git.
 

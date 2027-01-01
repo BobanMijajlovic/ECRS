@@ -1,0 +1,13 @@
+id: pos-domain-no-io
+language: Rust
+severity: error
+message: "`pos-domain` has no IO: no file, socket, database, runtime or clock read."
+note: "ecrs-rust, section 3, \"Pure rules\": pass the value in as an argument, or move the code to the crate that owns the IO."
+files:
+  - "crates/pos-domain/**/*.rs"
+rule:
+  any:
+    - kind: identifier
+      regex: "^(rusqlite|reqwest|tokio)$"
+    - kind: scoped_identifier
+      regex: "^(std::)?(fs|net)$|SystemTime::now$"

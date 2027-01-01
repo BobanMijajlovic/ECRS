@@ -1,0 +1,10 @@
+id: calls-go-downwards
+language: Rust
+severity: error
+message: "Calls go only downwards: `database` never calls `core` or `channel`."
+note: "ADR-0002, amendment 2027-01-01."
+files:
+  - "crates/esir/src/database/**/*.rs"
+rule:
+  kind: scoped_identifier
+  regex: "^crate::(core|channel)$"

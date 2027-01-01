@@ -1,0 +1,28 @@
+# The libraries a crate under crates/ may depend on: the tables of ADR-0040, with its amendments.
+# A new line here comes after the amendment to ADR-0040, never before (ecrs-rust, section 1).
+# Dev-dependencies are not checked.
+
+# ESIR core and L-PFR
+tokio
+serde
+serde_json
+rustls
+reqwest
+rusqlite
+rusqlite_migration
+rust_decimal
+thiserror
+tracing
+windows-service
+
+# only the ESIR core
+typeshare
+qrcode
+
+# only the L-PFR
+axum
+pcsc
+aes
+cbc
+rsa
+md-5

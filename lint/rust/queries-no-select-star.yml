@@ -1,0 +1,12 @@
+id: queries-no-select-star
+language: Rust
+severity: error
+message: "No `SELECT *`: every column is named."
+note: "ecrs-rust, section 6, `<table>_queries.rs`, point 3."
+files:
+  - "crates/**/*.rs"
+rule:
+  any:
+    - kind: string_literal
+    - kind: raw_string_literal
+  regex: "(?i)\\bselect\\s+(\\w+\\.)?\\*"

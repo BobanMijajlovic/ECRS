@@ -1,0 +1,3 @@
+# Our own Rust rules, the ones clippy has no lint for. Run by scripts/check.sh.
+ruleDirs:
+  - lint/rust

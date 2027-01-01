@@ -1,0 +1,2 @@
+# Read with [workspace.lints] of the root Cargo.toml (ecrs-rust, section 8).
+allow-unwrap-in-tests = true

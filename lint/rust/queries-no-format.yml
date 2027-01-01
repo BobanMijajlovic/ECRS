@@ -1,0 +1,10 @@
+id: queries-no-format
+language: Rust
+severity: error
+message: "No `format!` in a `_queries.rs` file: the SQL is a constant string with bound parameters."
+note: "ecrs-rust, section 6, `<table>_queries.rs`, point 3."
+files:
+  - "crates/**/database/**/*_queries.rs"
+rule:
+  kind: macro_invocation
+  regex: "^format!"

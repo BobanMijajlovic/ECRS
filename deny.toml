@@ -1,0 +1,16 @@
+# cargo-deny: what may not be in the dependency tree of the certified parts (ADR-0040).
+# Run by scripts/check.sh as `cargo deny check bans sources`.
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+deny = [
+    { crate = "anyhow", reason = "ADR-0040: every crate has `thiserror` enums" },
+    { crate = "native-tls", reason = "ADR-0040: TLS is `rustls`, not the system's library" },
+    { crate = "sqlx", reason = "ADR-0040: the till's database is `rusqlite`" },
+    { crate = "sea-orm", reason = "ADR-0040: the till's database is `rusqlite`" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

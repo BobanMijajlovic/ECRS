@@ -1,0 +1,10 @@
+id: row-is-not-a-boundary-type
+language: Rust
+severity: error
+message: "A row struct is not a boundary type: no `Serialize`, `Deserialize` or `typeshare` in a `_row.rs` file."
+note: "ecrs-rust, section 7: convert at the edge with `From` / `TryFrom`."
+files:
+  - "crates/**/database/**/*_row.rs"
+rule:
+  kind: attribute_item
+  regex: "Serialize|Deserialize|typeshare"

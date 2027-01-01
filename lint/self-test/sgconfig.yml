@@ -1,0 +1,3 @@
+# Used only by scripts/check_selftest.sh: the real rules, run on the samples beside this file.
+ruleDirs:
+  - ../rust

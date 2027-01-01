@@ -1,0 +1,17 @@
+id: database-only-in-database-folder
+language: Rust
+severity: error
+message: "`rusqlite` and SQL live only in a `database` folder."
+note: "ecrs-rust, section 3, \"One place talks to the database\": add a named function in the table's `_queries.rs` and call it."
+files:
+  - "crates/**/*.rs"
+ignores:
+  - "crates/**/database/**"
+rule:
+  any:
+    - kind: identifier
+      regex: "^rusqlite$"
+    - any:
+        - kind: string_literal
+        - kind: raw_string_literal
+      regex: "(?i)^r?#*\"\\s*(select\\s[^\"]*\\sfrom\\s|insert\\s+(or\\s+\\w+\\s+)?into\\s|update\\s+\\w+\\s+set\\s|delete\\s+from\\s|create\\s+(table|index|trigger)\\s)"

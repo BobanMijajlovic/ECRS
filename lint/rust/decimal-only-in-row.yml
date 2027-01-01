@@ -1,0 +1,14 @@
+id: decimal-only-in-row
+language: Rust
+severity: error
+message: "In a `database` folder `rust_decimal` appears only in a `_row.rs` file."
+note: "ecrs-rust, section 6, `<table>_row.rs`, point 5."
+files:
+  - "crates/**/database/**/*.rs"
+ignores:
+  - "crates/**/database/**/*_row.rs"
+rule:
+  any:
+    - kind: identifier
+    - kind: type_identifier
+  regex: "^(rust_decimal|Decimal)$"

@@ -1,0 +1,15 @@
+id: rounding-only-in-pos-domain
+language: Rust
+severity: error
+message: "Money is rounded in one function in `pos-domain`: call it."
+note: "ecrs-rust, section 3, \"One place rounds\" (ADR-0012)."
+files:
+  - "crates/**/*.rs"
+ignores:
+  - "crates/pos-domain/**"
+rule:
+  kind: field_identifier
+  regex: "^(round|round_dp|round_dp_with_strategy)$"
+  inside:
+    kind: call_expression
+    stopBy: end

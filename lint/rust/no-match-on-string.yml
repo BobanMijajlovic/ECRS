@@ -1,0 +1,12 @@
+id: no-match-on-string
+language: Rust
+severity: error
+message: "A string is never matched on: this is a missing enum."
+note: "ecrs-rust, section 5: parse it into the enum at the edge, match on the enum."
+files:
+  - "crates/**/*.rs"
+rule:
+  kind: string_literal
+  inside:
+    kind: match_pattern
+    stopBy: end

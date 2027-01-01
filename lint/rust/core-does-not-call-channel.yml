@@ -1,0 +1,10 @@
+id: core-does-not-call-channel
+language: Rust
+severity: error
+message: "Calls go only downwards: `core` never calls `channel`."
+note: "ADR-0002, amendment 2027-01-01."
+files:
+  - "crates/esir/src/core/**/*.rs"
+rule:
+  kind: scoped_identifier
+  regex: "^crate::channel$"
