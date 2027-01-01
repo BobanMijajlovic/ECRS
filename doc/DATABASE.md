@@ -9,6 +9,10 @@ their date; the rest is a proposal or an estimate.
 - Builds on: ADR-0005 (SQLite + SQLCipher, local first), ADR-0006 (outbox push, delta pull,
   `synced_at`), ADR-0011 (PFR requests and the stored response), ADR-0012 (money and
   quantities), ADR-0020 (who may touch which file), ADR-0024 (which reports are on the till).
+- How tables are written (names, the smallest type, indexes, the sync flag): the
+  `ecrs-database` skill, decided 2026-12-29. It replaces the types of the 2026-12-04 schema:
+  ids are running numbers (ADR-0006, amendment 2026-12-29), times are integer seconds,
+  choices are numbers.
 - The schema itself: https://claude.ai/artifact/UdfBovNXgRNvBCQSzWtXVA (proposal of
   2026-12-04, 31 tables in five groups: catalog, sale, journal, cashiers and devices, system).
 
@@ -143,11 +147,89 @@ below is required for v1.
   weak PC. If the user asks for yearly totals on the till and it is slow, a small per-day
   summary (date, tax label, payment type, amount; ~300 rows a year) solves it. Not planned
   for v1.
+- **Daily reports are written to the database** (user, 2026-12-27; ADR-0024 "Amendment
+  2026-12-27"). `ZAKLJUČI DAN SA RESETOM` saves the report as it is printed, with everything
+  the slip shows:
+  - its number (the row's own, printed as `Broj dokumenta`), the date and time of closing,
+    the number of receipts, and from which moment it counts (the previous closing);
+  - per tax label: the label, its rate at that moment, the turnover and the tax, counted on
+    turnover receipts only (no advance receipts); every label the PFR had, also with 0,00;
+  - per payment type, the net amount of the turnover and, separately, of the advances (may be
+    negative). `Promet + Avans` and the totals are sums of these and are not stored.
+  A saved report is never changed. A reprint and the period report read these rows; they do
+  not recompute from receipts, so a reprint always equals the first print. Presek stanja and
+  the period report are not saved. Size: about 20 rows a day, nothing against the receipts.
+  The tables are not yet in the schema. **Decided 2026-12-27 (user):** daily reports
+  stay on the till a year and more, by the receipts' rule (the current and the previous
+  calendar year, deleted only once the server confirmed them), and all of them are synced to
+  our server.
 - **The journal screen (Računi, ADR-0033)** lists and searches receipts by period, number and
   buyer; indexes on `sdc_time`, `invoice_number` and `buyer_id` keep it instant at 600,000
   rows.
 
-## 6. Where we are
+## 6. Sync register
+
+Which table goes where. Every table of `esir.db` gets a row here when it is designed
+(`ecrs-database` skill); a table or column missing from the register is not done. The message
+in `sync-protocol` carries exactly the travelling columns.
+
+**The three kinds** (ADR-0006, amendment 2026-12-04):
+
+| Kind | Direction | Has `synced_at` | Tables (to be confirmed one by one) |
+|---|---|---|---|
+| Server's | pull; changes made on the till are pushed | yes | articles, categories, units, quick-select tiles, cashiers, clients, settings, devices, PFR connections |
+| Till's | push | yes | receipts (with lines, payments, taxes), cashier sessions, daily reports, the audit log, cards |
+| Local only | none | no | open carts, PFR requests, the print queue, the local change log, sync state, `outbox` |
+
+**Columns that stay on the till** (user, 2026-12-29): the PFR's text of a receipt (the
+journal text, the raw response with the signature) is kept only on the till. The server gets
+the receipt as data: header, lines, payments, taxes, the PFR number and time. Why: the text is
+about 4 KB of the 5–6 KB a receipt takes, and across many tills the server has no use for it.
+
+- What this costs: the server can't show or send the receipt's original text. A receipt older
+  than the till keeps (current + previous year) exists on the server only as data.
+- **The URL is not the only way to a receipt** (`fiscalization-serbia/answers/verification-url-retention.md`,
+  2026-12-29): PURS's public form finds it by the PFR number, the counter, the total and the
+  PFR time. So these four always travel to the server, and the URL doesn't have to.
+- The URL is about 850 characters (up to 1200), not 0,6 KB as section 3 assumes. It holds the
+  signature and the encrypted internal data again, and can be rebuilt from the request and
+  the PFR's answer; no rule asks to keep it, the journal text or the QR after the receipt is
+  issued. A copy gets its own URL and journal from the PFR.
+- To decide with the `receipts` table: what of the PFR's answer the till keeps at all (the
+  whole text, or only the signature and internal data as binary, 512–768 bytes, with the URL
+  rebuilt when needed), and how the e-mail of a receipt and the public link `/r/{token}`
+  (ADR-0009) get the text, which the till has only at the moment of sending.
+- **Decided 2026-12-29 (user), for the `receipts` table:** the ПФР number is not stored as
+  text. The receipt points to the card that signed it (which gives `signedBy`) and carries the
+  total counter as a number in its own indexed column; the search finds by that exact number
+  (ADR-0033, amendment 2026-12-29). The full ПФР number is put together when shown or
+  printed. Still to settle with the table: `requestedBy` when it differs from `signedBy`
+  (V-PFR), and the counter per type.
+- **Decided 2026-12-29 (user), for the `receipts` table:** the buyer is not on the receipt.
+  A table `receipt_buyers` has a row only for a receipt with a buyer: `receipt_id` (the key),
+  `id_type` (the kind of ID as sent, 1 byte), `customer_id`, and `buyer_id` as text only when
+  the buyer may not be a client (JMBG, kinds 11 and 15); exactly one of the last two is
+  filled. The optional buyer field (cost center, card number) goes here too. A buyer typed
+  only by PIB becomes a client row without a name, so the receipt never holds his number or
+  name as text. No time column: the receipts of a client, newest first, come from an index
+  on (`customer_id`, `receipt_id`). Still to settle with the table: whether the JMBG is kept
+  at all (what a refund must send to the PFR), and the JBKJS of kind 12, which may change.
+- To test on the sandbox: that a rebuilt URL equals the PFR's (the time in it is in
+  milliseconds), and what the manual form accepts and shows.
+
+| Table | Kind | Stays on the till | Message |
+|---|---|---|---|
+| `tax_labels` | Till's (push) | nothing | `tax_label`; carries the list of the label's rates |
+| `tax_label_rates` | travels inside `tax_label` | nothing | none of its own |
+| `units` | Server's (pull; added on the till: push) | nothing | `unit` |
+| `categories` | Server's (pull; added on the till: push) | nothing | `category` |
+| `items` | Server's (pull; made or changed on the till: push) | nothing | `item`; carries the tax label as the PFR's letter, not the till's `tax_label_id`, and the list of its categories |
+| `item_categories` | travels inside `item` | nothing | none of its own |
+| *(the other tables are added as each is designed)* | | | |
+
+The tables themselves: `doc/schema/` (`catalog.sql`, 2026-12-29).
+
+## 7. Where we are
 
 | Item | State |
 |---|---|
@@ -159,7 +241,8 @@ below is required for v1.
 | Drop request body after signing; journal stored once | proposed, open |
 | Compression of the journal text | only if measured size asks for it |
 | `auto_vacuum = INCREMENTAL` from the first migration | proposed, open |
-| Money and quantities as integers in SQLite | in the schema; to be written into ADR-0012 |
+| Daily reports saved as printed (number, closing time, receipt count, turnover and tax per label, payments of turnover and of advances per type); kept current + previous year, synced to the server | decided 2026-12-27; table not yet in the schema |
+| Money and quantities as integers in SQLite | decided 2026-12-29 (`ecrs-database` skill); to be written into ADR-0012 |
 | Cart row deleted once its receipt is issued | proposed in the schema, open (PLANNING 9) |
 | Server retention for accounting (5 or 10 years) | open, outside PURS documents (R35) |
 | Measured size per receipt | **not done.** Measure on the sandbox: 1000 receipts with 5 lines each through the real `pos-store`, `PRAGMA page_count × page_size`, before any trimming is decided |

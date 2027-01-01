@@ -256,3 +256,15 @@ is drawn or checked for Srednji and Veliki until the user says so.
   1366×768 and at 1920×1080), and the layout never sees inches.
 - **One fluid layout from 1024 to 1920:** the keypad, the tiles and the payment buttons need
   different arrangements, not only different sizes; three layouts are easier to check.
+
+## Amendment 2026-12-27: buttons and switches are at least as tall as a keypad key
+
+- Everything is touch, so on the 1024×768 canvas every button and switch is at least 60 px
+  tall, the height of a keypad key (user, 2026-12-27). Rows of lists and the controls inside
+  them keep their heights; 48 px stays the floor for those and for links and fields.
+- Where 60 would cost a counted row or break the fit without scrolling, the control stays as
+  it is. Known cases: the totals row on Prodaja (48), the entries of the `Vrsta računa` menu
+  (56), two switches on the Firma tab (48), the × of a payment row (52), the action buttons on
+  the linked-predračun panel (52).
+- Calendars: day 67×64, arrows 64, `ODUSTANI` 60, the same on Prodaja, Finansijski and the
+  period report.

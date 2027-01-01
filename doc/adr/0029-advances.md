@@ -3,7 +3,7 @@
 - Status: Accepted 2026-12-24
 - Date: 2026-12-05. Amended 2026-12-14 (no own advance number), 2026-12-15 (the buyer's
   optional field on the chain, user), 2026-12-21 (audit K-04, K-08, K-11: no `Аванс бр.` line,
-  no switch offer, no native dropdown)
+  no switch offer, no native dropdown), 2026-12-26 (no buyer change on a Doplata; the advance screens work as the Račun screens, see "Amendment 2026-12-26")
 - Builds on: ADR-0005 (`esir.db`), ADR-0006 (sync), ADR-0011 (PFR, `RequestId` recovery),
   ADR-0012 (money and tax), ADR-0020 (roles, stock, `esir-api`), ADR-0021 (payment screen),
   ADR-0024 (reports and presek), ADR-0025 (refunds, cancellation, buyer ID)
@@ -310,6 +310,12 @@ has only one reference field.
 - **Buyer ID:** entered on the first АП, on the Avans card or with KUPAC. If the chain has one, every later receipt of the chain carries the same one,
   locked (a PIB goes to SEF, Law čl. 10а; it must not appear on some receipts of the deal and
   not on others). A company buyer's PIB is required by the law; for a person it is optional.
+  **Confirmed 2026-12-26 (user): the buyer is not changed on a Doplata.** Both Doplata
+  screens (from Avansi, and Doplata avansa chosen in the Vrsta računa selector) show the
+  chain's buyer read-only and offer no way to add or change it. The lock is our design, not a
+  rule: no rule asks for the same buyer ID on the receipts of a chain
+  (`answers/advance-chain-buyer-id.md`). The rules ask for a buyer ID on every АР and for the
+  PIB on every receipt whose buyer is a firm (Law čl. 5 st. 2 t. 5).
 - **Opciono polje kupca** (user, 2026-12-15; ADR-0021):
   - `Podaci avansa` has the same OPCIONO POLJE row as the Kupac form, under the buyer's
     document. It is entered on the first АП, with the buyer ID.
@@ -923,6 +929,31 @@ User's decision, 2026-12-06.
   `ADVANCE_NEEDS_REFUND`, `ADVANCE_EXCEEDS_AVAILABLE`, `REFUND_PAYMENT_TYPE_NOT_PAID`,
   `BUYER_ID_REQUIRED`, `NOT_ALLOWED`
 
+## Amendment 2026-12-26: the advance screens work the same as Račun
+
+Accepted by the user on the boards; the look is in ADR-0021, "Amendment 2026-12-26". Where
+the text above describes the UKUPNO RSD card on top, the Kupac form "in the same place" or the
+title `Nova uplata avansa`, this replaces it.
+
+- **New advance:** the same totals block as a receipt, with line and receipt discounts
+  (ADR-0012). The `Avans` card on Naplata has the chip `DODAJ KUPCA` / `IZMENI` and opens
+  `Podaci avansa`, which is a window over the dimmed screen.
+- **Avans po predračunu:** the same block, locked: the lines, the prices and the discount
+  come from the predračun.
+- **Doplata avansa:**
+  - The header is the same as on the other screens: `Naplata` and the `Vrsta računa`
+    selector showing `Doplata avansa`, not the title `Nova uplata avansa`. Choosing Račun,
+    Avans or Predračun there leaves the doplata and opens an empty Prodaja of that kind.
+  - It is one screen, whether it is opened from Avansi (NOVA UPLATA) or chosen in the
+    selector (which first opens `Izaberi avans`).
+  - The totals block is the one row `UKUPNO RSD` at the top of the payment card; a doplata
+    has no discount.
+  - The `Avans` card shows the chain's buyer read-only: no chip, a tap does nothing, and a
+    chain without a buyer offers no way to add one (see "Buyer ID").
+- **Račun po avansu:** on Naplata the `Račun` card has `DODAJ KUPCA` / `IZMENI` and opens the
+  buyer window when the chain has no buyer ID; with a buyer ID the same card is read-only.
+  The lines stay locked as above.
+
 ## Consequences
 
 - The cashier never types an advance item, a reference or a sum of advances; the core does all
@@ -968,3 +999,16 @@ User's decision, 2026-12-06.
   would record money not received that day, and the guide allows several АР on one advance.
 - **The cashier types the advance items (`10: Аванс (Ђ)`):** possible under the guide, but the
   split per label is error-prone; the core does it from the article list.
+
+## Amendment 2026-12-27: ЕСИР време only on an АП (decided 2026-12-22, audit N-I)
+
+- The ESIR sends `dateAndTimeOfIssue` ("ЕСИР време") only on an Аванс Продаја, and only when
+  the money was received earlier than the receipt is issued. On every other kind it is left
+  out (АР, ПП, ПР). Why: the PURS help says "may", the manual-testing guide says it must be off outside
+  the АП; we follow the stricter one.
+
+- **Printer (decision 7, 2026-12-23):** the paper-out, not-printed and copy flow of ADR-0020
+  is the same for an Avans and a Refundacija avansa. Closing an advance issues the АР and the
+  ПП in one command, so the dialog names both. `Kartica avansa` is not fiscal and may be
+  printed again freely. The first row of the Avansi list carries the chip `Poslednji avans`
+  while the search is empty.

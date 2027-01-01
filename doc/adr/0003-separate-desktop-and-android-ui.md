@@ -1,6 +1,6 @@
 # ADR-0003: Separate UIs: Tauri + React on desktop, Kotlin + Compose Multiplatform on mobile
 
-- Status: Accepted 2026-12-24
+- Status: Accepted 2026-12-24, amended 2026-12-30 (ADR-0042: the React UI first, also on Android; the Kotlin UI later)
 - Date: 2026-11-29
 
 ## Context
@@ -63,3 +63,10 @@ the Rust core (ADR-0002), the UI layer is thin.
 - **One Tauri + React UI for desktop and Android**: one UI, but a WebView on cheap Android devices.
 - **Compose Multiplatform everywhere**: one native UI, but a JVM on desktop and no React reuse.
 - **Slint (UI in Rust)**: native and light, but a small ecosystem and a younger Android port.
+
+## Amendment 2026-12-30: the React UI first (ADR-0042)
+
+- The two UIs are not built at the same time. The React UI is built and tested first, and
+  until the Kotlin UI exists it also runs on Android through Tauri's Android target.
+- The Kotlin + Compose UI is a later port of the finished screens. The end state of this ADR
+  stays.

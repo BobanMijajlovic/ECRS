@@ -10,7 +10,15 @@
   2026-12-24 (user): electronic delivery for every document kind, see "Amendment 2026-12-24".
   2026-12-24 (user): the Kupac form picks the document kind in one row, like the optional
   field, and the optional field stays on every document kind, see "Amendment 2026-12-24: the
-  Kupac form"; audit D-16
+  Kupac form"; audit D-16.
+  2026-12-26 (user): the total moves to the bottom of the items, the receipt discount opens
+  from it, the buyer has a card, the forms are windows, and every document kind looks the
+  same, see "Amendment 2026-12-26".
+  2026-12-27 (user): the optional row `Napomena`, see "Amendment 2026-12-27: Napomena"; audit D-26.
+  2026-12-27 (user): the screen `Račun izdat` only in three cases, see "Amendment 2026-12-27:
+  after issuing"; audit D-27.
+  2026-12-27 (user): payments of the same type are no longer merged, one row per payment
+  (ADR-0027); the change rule under "Payment rules" stands
 - Builds on: ADR-0003 (numbers only through our keypad), ADR-0012 (money as decimals)
 
 ## Context
@@ -85,7 +93,8 @@
   was anchored at the bottom) (no header: the teal **UKUPNO ZA NAPLATU** bar is dropped, the
   amount owed is in the card's last row); it has room for one row and grows both ways:
   - one row per payment type: method icon, name, amount, and a red **X** to remove it.
-    A second payment of the same type is added to its row (ADR-0027)
+    ~~A second payment of the same type is added to its row (ADR-0027)~~ Since 2026-12-27
+    every payment is its own row, also a second one of the same type (ADR-0027, amended)
   - row `Uplaćeno:` (shortened from `Ukupno uplaćeno:`, user, 2026-12-22) with the sum at the right; the switch
     `Elektronski račun` at its far left (user, 2026-12-22)
   - last row **Preostalo** (red) while something is owed, then **Kusur** (green) once the
@@ -429,7 +438,7 @@
     monthly refund and the history keep it (user's decisions, 2026-12-12 and 2026-12-13), **+ DODAJ KARTICU**, no
     number twice); **SAČUVAJ**, **NAZAD** (the page; the Naplata modal has **SAČUVAJ KLIJENTA**,
     **OTKAŽI**). Podaci avansa and Podaci predračuna pick a client with **TRAŽI KLIJENTA**
-    (ADR-0029), as the Kupac form does. The Naplata dialog reads and fills the same list. The list is edited **on the till and on the web** (user's decision, 2026-12-12; a client changed on both: the later change wins, by the record's `updated_at`, wherever it was made) and syncs **only
+    (ADR-0029), as the Kupac form does. The Naplata dialog reads and fills the same list. The list is edited **on the till and on the web** (user's decision, 2026-12-12; a client changed on both: the later change wins, by the record's `updated_at`, wherever it was made; **replaced 2026-12-30** by ADR-0006: the till pulls first, and the server's row wins) and syncs **only
     through our server** (user's decision, 2026-12-07): no link from till to till; a change
     goes up through the outbox and down to the shop's other tills like the catalog
     (ADR-0006); offline a till uses its last copy and sends its changes later. It pays the whole
@@ -509,6 +518,48 @@
 - Everything else under "Buyer" stands: the formats, the keypad entry, TRAŽI KLIJENTA, the
   codes of the optional field.
 
+## Amendment 2026-12-26: the total, the receipt discount, the buyer card and the windows
+
+Accepted by the user on the boards (reference board `S9-Prodaja-Proba-UkupnoDole-Popust`;
+log in `doc/sekcije/README.md`). It replaces the UKUPNO RSD card on top, the KUPAC button and
+the buyer bar, and the Kupac form in the left column described above.
+
+- **No card with the total on top.** The top row is one card with `NAPLATI` (in Naplata
+  `◂ STAVKE`) and the bin. The `Vrsta računa` selector is in the header.
+- **The totals block:**
+  - Prodaja: at the bottom of the items card, under a 2 px line; the items scroll above it.
+  - Naplata: at the top of the payment card, in place of the hint about typing the amount.
+  - With no discount it is one row: `UKUPNO RSD (n)`, where `n` is the number of lines, a
+    pencil and `0%`.
+  - With any discount, on a line or on the receipt, it has three rows: `Ukupno (n)` at the
+    prices before any discount; `Popust` with the pencil, the receipt percentage (no minus)
+    and the amount (with a minus); `UKUPNO RSD`.
+  - The label `UKUPNO RSD` is 14 px, the amount 20 px bold.
+- **The receipt discount opens from the block:** the whole block is one button that opens
+  the window `Popust na račun` (percentage only, ADR-0012). Where the document takes no
+  discount the pencil is grey or absent and the block opens nothing.
+- **The buyer card.** On Naplata a card under the display carries the document's name
+  (`Račun`, `Avans`, `Predračun`) with the date and the buyer, and the chip `DODAJ KUPCA`
+  when there is no buyer or `IZMENI` when there is one. A tap opens the buyer window.
+- **The buyer form is a window** over the dimmed screen, in the frame of `Popust na račun`.
+  - The screen behind stays exactly as it was; the window may cover part of it, the total
+    included. The form has no total of its own.
+  - The window has its own keypad (0–9 and `C`) for the document number, because the dimmed
+    screen covers the keypad on the right.
+  - `Podaci avansa`, `Podaci predračuna` and the optional field are the same form, so they
+    are windows too. `Podaci za uplatu` of a predračun is also a window, without a keypad:
+    the account number is typed on the system keyboard, as before.
+  - The fields, the lists and the buttons of the forms are unchanged.
+- **Avans and Predračun work the same as Račun** (user): the same totals block, buyer card,
+  windows, bin and keypad. A new advance and a new predračun take line and receipt discounts
+  as a receipt does. What stays different is in ADR-0029 and ADR-0032: the locks of a
+  document made from another document, the Doplata, and each document's own fields.
+- **Refunds and cancellations** show the one-row block, with no discount.
+- **A list scrolls to what was just added** (user, 2026-12-27). When a line is added on
+  Prodaja or a payment on Naplata and the list is longer than its area, the list scrolls by
+  itself so the new row is fully visible. An entry merged into an existing line scrolls to
+  that line and highlights it (ADR-0027). Only the list's own area scrolls, never the screen.
+
 ## Consequences
 
 - One key press fewer than "select method, type amount, press UPLATI", and no hidden
@@ -538,3 +589,44 @@
 - **Every payment type as a button on the left** (2026-12-07 to 2026-12-08): one tap for each
   type, but the buttons were far from the keypad the amount is typed on, and they filled the
   left side; replaced by the payment keys on the keypad and OSTALO.
+
+## Amendment 2026-12-27: Napomena
+
+- **One optional row `NAPOMENA`** in the buyer window, below the optional field (user, audit
+  D-26). Free text, one line, up to 50 characters. It does not need a buyer.
+- **What it is for:** the number of another document the buyer gets with the receipt (a
+  delivery note, an invoice), Pravilnik čl. 11 st. 2-3. The till does not say so on the screen
+  or on the paper: the row is a plain note.
+- **Printing:** below `КРАЈ ФИСКАЛНОГ РАЧУНА`, in the smaller font, the text as typed with no
+  label. It is not sent to the PFR. It is kept with the receipt, so a copy prints it too.
+- **Where:** Račun and Refundacija. Avans and Predračun do not get the row: `Podaci avansa`
+  and `Podaci predračuna` already have their own note (up to 500 characters, ADR-0029,
+  ADR-0032), and it serves for this too (user, 2026-12-27).
+- **Why a note and not `Broj dokumenta`:** no source gives the other document a place or a
+  label on the receipt, `Реф. број` takes only a PFR number and the optional field has no code
+  for it (`fiscalization-serbia/answers/other-document-reference.md`,
+  `receipt-print-layout.md`, `buyer-cost-center-codes-10-11-40.md`). Extra text is allowed
+  (Pravilnik čl. 12; guide v1.17 7.4.2 part 16).
+- **Still open:** text below the end line is not part of the fiscal receipt, so whether it
+  meets čl. 11 st. 3 is PURS question 50.
+
+## Amendment 2026-12-27: after issuing
+
+- **A plain sale ends with the short message** `Račun izdat`, as today, and the new sale
+  starts at once (user, audit D-27). The message also shows the change when there is any.
+- **The screen `Račun izdat` comes only when the cashier has something to read or do:**
+  1. the receipt goes to the buyer electronically (the QR for the buyer, `Elektronski račun
+     poslat na …` or `Poslaće se kad kasa bude na mreži`);
+  2. the PFR returned `messages` with something to read (shown here, not printed, audit
+     N-C). Empty, `Success` and `Успешно` are a plain success and open nothing: the official
+     sample of a signed receipt carries `"messages": "Success"`
+     (`fiscalization-serbia/answers/pfr-response-messages-field.md`). What real PFRs return in
+     Serbian is not documented; to be read on the test card;
+  3. the printer did not print (ADR-0020).
+- **On the screen:** the PFR number, the amount, the change, the QR exactly as the PFR gave
+  it, and what applies of the three cases. One button closes it and starts the new sale.
+- **Why not after every receipt:** it would add a tap to every plain sale.
+- **Every document kind** gets the same window in the same three cases: Avans, Doplata,
+  Račun po avansu and Refundacija too (user, 2026-12-27).
+- **The electronic receipt can be switched on with no connection** (user, 2026-12-27): the
+  mail waits in the outbox, and the window says `Poslaće se kad kasa bude na mreži`.

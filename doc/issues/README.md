@@ -48,3 +48,16 @@ the advance chain core (ADR-0029, for issue 3) and the Računi screen (for issue
 | 5 | [feat(ui-prodaja): Vrsta računa list with the predračun entries](predracun/05-ui-vrsta-racuna.md) | 2 (Avans entries: 3) |
 | 6 | [feat(ui-naplata): Naplata of a predračun](predracun/06-ui-naplata-predracun.md) | 1, 2, 5, klijenti 6 |
 | 7 | [feat(ui-racuni): Predračuni tab](predracun/07-ui-racuni-predracuni.md) | 2, 4, Računi screen |
+
+## Temelj (approved 2026-12-29)
+
+The first build: Android only, on the emulator, with a fake PFR; no printing and no external
+devices. How it is tested: [ADR-0041](../adr/0041-testing-the-android-app.md). The Artikli, Klijenti
+and Predračun issues above say "Tauri + React" for the screens; their Android screens come first.
+
+| # | Issue | Depends on |
+|---|---|---|
+| 1 | [chore(workspace): Rust workspace and the Android shell](temelj/01-workspace-skeleton.md) | — |
+| 2 | [feat(pfr-sim): a fake PFR for ESIR development](temelj/02-pfr-sim.md) | 1 |
+| 3 | [feat(esir-api): the local channel and `session.snapshot` on Android](temelj/03-local-channel-snapshot.md) | 1, 2 |
+| 4 | [feat(prodaja): the first slice, a cash sale from the screen to the stored receipt](temelj/04-first-cash-sale.md) | 3 |

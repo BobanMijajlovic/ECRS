@@ -48,7 +48,7 @@ that belongs to another article.
   |---|---|---|
   | `plu` | `plu` or `barkod` | a whole number from 1 to 99 999 999 (ADR-0013); `0001` is `1`; unique in the file and per company |
   | `barkod` | `plu` or `barkod` | digits only, at most 15 (ADR-0013); unique in the file |
-  | `naziv` | yes | at most 40 characters; Latin and Cyrillic |
+  | `naziv` | yes | at most 48 characters (40 until 2026-12-27); Latin and Cyrillic |
   | `jedinica` | no | a unit the shop has, or a new one: up to 3 characters, a letter first, then letters or digits, any case (ADR-0034) |
   | `oznaka` | yes | a tax label the PFR returns, as Cyrillic (`Ђ`), Latin (`Đ` or `DJ`, `E`, `G`, `A`) or its number (below) |
   | `cena` | yes | greater than 0, at most 2 decimals, `,` or `.` as the decimal sign, no thousands separator |
@@ -128,7 +128,7 @@ that belongs to another article.
   - **a new article** without a name, a tax label or a price (an existing one keeps its own):
     `Red 6, naziv: obavezan za nov artikal. Upiši naziv, ili PLU ili barkod artikla koji
     radnja ima.`;
-  - a name over 40 characters;
+  - a name over 48 characters;
   - **a name that starts with one or two digits and a colon** (`10: Kafa`, `5:Kafa`, `00 :
     Haljina`), reserved for PURS codes (ADR-0034, user's decision 2026-12-11):
     `Red 14, naziv: „10: Kafa“ počinje brojem i dvotačkom. To je oznaka Poreske uprave za
@@ -262,7 +262,7 @@ leave articles out. So new ones are a yes-or-no for the whole file, asked before
 - П6 is met by both import and export, and the user manual has a section on the file, with this
   ADR's column table and the tax label numbers.
 - The unit rule is the same everywhere: up to 3 characters, a letter first, any case (ADR-0034,
-  changed the same day and on 2026-12-12). Names are at most 40 characters on the form too.
+  changed the same day and on 2026-12-12). Names are at most 48 characters on the form too (40 until 2026-12-27).
 - Units and categories are compared by the same key everywhere (ADR-0034 too), so the form
   can't make `Kucna hemija` next to `Kućna hemija`, or `pak` next to `PAK`.
 - The core needs a CSV reader and writer with a row-and-column error list, and the stage-2 diff.

@@ -1,6 +1,6 @@
 # ADR-0027: One line per article, one payment per type
 
-- Status: Accepted 2026-12-24
+- Status: Accepted 2026-12-24. Amended 2026-12-27 (payments are no longer merged)
 - Date: 2026-12-04
 - Builds on: ADR-0003 (`qty × PLU`), ADR-0012 (prices and discounts), ADR-0021 (payment screen)
 
@@ -23,7 +23,36 @@
     and the same tax label.** If the price was changed or a discount was set on the existing
     line, the new pieces go on a separate line. Merging would otherwise change the price of
     pieces already counted, and a fiscal line has one `unitPrice` (ADR-0012).
-- **One payment per type.** A second payment of a type already on the receipt is added to that
+    A discount on the whole receipt does not make lines different: it applies to every line,
+    so merging goes on as without it (2026-12-26).
+- **Payments are not merged** (user, 2026-12-27, audit decision D-23; this replaces "One
+  payment per type" below, which stays only as history). Every entered payment is its own
+  row: on the payment card, on the receipt and as its own `payment` entry to the PFR.
+  Gotovina 100, then Gotovina 200 are two rows.
+  - Why: we declare split payment (guide v1.17 part 10 П8), and the PURS manual test asks for
+    "бар један начин плаћања поновљен на истом рачуну". The guide allows it: "исти тип или
+    износ плаћања може да се појави више пута". No rule forbids a repeated type
+    (`fiscalization-serbia/answers/split-payment-and-change.md`).
+  - The **X** on a row removes that one payment.
+  - Change is still worked out from all the cash of the receipt together, in any order
+    (ADR-0021, "Payment rules"): on a receipt of 1.000, cash 100 and cash 200 leave 700; a
+    card payment of 800 is accepted (change 100), 1.000 is accepted (the 300 cash goes back),
+    1.001 is refused.
+  - **The rows are only how payments are shown; the core still counts per type** (user,
+    2026-12-27). Everything worked out from payments stays as it was, on the sum of each
+    type: what is left to pay, the change, the refund limits per type (ADR-0030), the
+    reports. Cards count as one amount, cash as one amount.
+  - **Change is taken from the cash as a whole**, not from one cash row. A cash row is never
+    sent to the PFR as 0,00.
+  - **What the PFR gets** (user, 2026-12-27): the payments as they were typed, one `payment`
+    entry per row. Only when there is change, the cash goes as one entry with the amount that
+    stays in the register (TaxCore Create Invoice, `payment`), and as none when nothing
+    stays. On a receipt of 1.000: cash 100 + cash 200 + card 700 is sent as three entries;
+    cash 100 + cash 200 + card 800 (change 100) as Cash 200 and Card 800; cash 100 + cash 200
+    + card 1.000 (change 300) as Card 1.000 only.
+  - Once the receipt is paid in full, no further payment is taken (ADR-0021, "Paid in full").
+  - Lines of the same article are still merged, as above.
+- ~~**One payment per type.**~~ A second payment of a type already on the receipt is added to that
   payment's amount: Gotovina 1.000 + Gotovina 500 = Gotovina 1.500.
   - The payment card on Naplata shows one row per type, and its **X** removes that type's
     whole amount (ADR-0021).

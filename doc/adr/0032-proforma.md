@@ -5,7 +5,7 @@
   predračun is named by its РП's PFR number; `<counter>` and `K1-…` below mean that number;
   poziv na broj is built from the РП's PFR counter, user 2026-12-14), 2026-12-15 (the `Vrsta
   računa` list replaces the switch everywhere; poziv na broj is the РП's PFR number; print
-  content checked against the rules, user), 2026-12-15 (the buyer's optional field, user)
+  content checked against the rules, user), 2026-12-15 (the buyer's optional field, user), 2026-12-26 (the predračun screens work as the Račun screens, see "Amendment 2026-12-26")
 - Builds on: ADR-0011 (PFR, journal text), ADR-0020 (stock, roles), ADR-0021 (payment screen),
   ADR-0026 (guarded input), ADR-0029 (advances: the chain, the Avans card, Otkaži avans)
 - Amends: ADR-0029 (the Račun/Avans switch is replaced by the `Vrsta računa` list, which adds Predračun)
@@ -283,6 +283,19 @@ the ПП → РП reference is optional. So the statuses are ours to set:
   `По предрачуну: <РП no.>, <date>` is printed after the PFR text; one place in the core
   decides it.
 
+## Amendment 2026-12-26: the predračun screens work the same as Račun
+
+Accepted by the user on the boards; the look is in ADR-0021, "Amendment 2026-12-26".
+
+- A predračun has the same totals block as a receipt, at the bottom of the items and at the
+  top of the payment card, and takes line and receipt discounts the same way (ADR-0012).
+- The `Predračun` card on Naplata has the chip `DODAJ KUPCA` / `IZMENI` and opens `Podaci
+  predračuna`.
+- `Podaci predračuna` and `Podaci za uplatu` are windows over the dimmed screen; their
+  fields and buttons are unchanged.
+- Račun po predračunu and Avans po predračunu keep their locks: the lines, the prices and
+  the discount come from the predračun.
+
 ## Consequences
 
 - Approval gets П13, П5 and П6 (from Otkaži on a predračun with a buyer) from the normal
@@ -317,3 +330,9 @@ the ПП → РП reference is optional. So the statuses are ours to set:
 - **Reference to the РП on the final ПП after an advance:** impossible, the field must hold
   the АР; the predračun is shown as text.
 - **Deferred payment (goods first):** not supported in this version.
+
+## Amendment 2026-12-27: ЕСИР време only on an АП (decided 2026-12-22, audit N-I)
+
+- The ESIR sends `dateAndTimeOfIssue` ("ЕСИР време") only on an Аванс Продаја (ADR-0029). A Предрачун (РП, РР) never
+  carries it. Why: the PURS help says "may", the manual-testing guide says it must be off outside
+  the АП; we follow the stricter one.

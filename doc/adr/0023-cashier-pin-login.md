@@ -9,6 +9,8 @@
   the cashier form, read only except the PIN; PIN rules for sync and inactive cashiers; the
   login toggle moved from Podešavanja to the Kasiri list, which is always in the menu
 - Updated: 2026-12-11: Zaključi dan removed (ADR-0024), so it no longer logs out
+- Amended: 2027-01-01: the PIN is stored as it is, not hashed; the full name is at most 36
+  characters
 - Builds on: ADR-0020 (the cashier on the receipt, roles), ADR-0006 (sync)
 
 ## Context
@@ -162,9 +164,8 @@
   knowing who worked; not a security control. A lockout after wrong attempts can be added
   without changing the screen.
 - Unique PINs per shop limit a shop to 10,000 cashiers, which is never a limit in practice.
-- Open: what happens to an open receipt when the cashier changes (keep it for the new
-  cashier, or ask to finish it first); automatic logout after inactivity; shifts and cash-up
-  per cashier.
+- An open receipt is kept when the cashier logs out (amendment 2027-01-01 below). Open: who may
+  continue it; automatic logout after inactivity; shifts and cash-up per cashier.
 - Open, later: which other screens and functions are Menadžer-only, and whether ADR-0020's
   per-cashier permissions (price change, refunds) stay or levels replace them. Until then a
   Kasir can do everything except cashiers.
@@ -180,3 +181,41 @@
 - **Longer PIN or password:** safer, but slower and needs a keyboard.
 - **Cards or keys (RFID, iButton):** fast and safer, but needs hardware on every till.
   Possible later, next to the PIN.
+
+## Amendment 2027-01-01: the PIN is stored as it is
+
+A cashier's PIN is stored as typed, not as a hash (user, 2027-01-01).
+
+- The table itself refuses a taken PIN, with a unique constraint on the PIN.
+- Why: the PIN says who sold what; it doesn't guard money or the card. A 4-digit PIN has only
+  10,000 values, so a hash of it is quickly guessed anyway. On the till `esir.db` is
+  encrypted (ADR-0005).
+- Unchanged: the PIN is in no answer and no event to the UI, and in no log.
+- This is not about the card's PIN, which is never stored (ADR-0037).
+
+## Amendment 2027-01-01: the full name is at most 36 characters
+
+A cashier's full name has at most 36 characters (user, 2027-01-01). The name on the receipt
+stays at most 16.
+
+## Amendment 2027-01-01: a cashier deactivated while logged in
+
+User's decision, 2027-01-01. It matters only while cashier login is on.
+
+- **The till learns of it at the next sync** (ADR-0006). Offline, nothing changes until then.
+- **No automatic logout.** The cashier goes on working, and issues receipts under their own name,
+  until they log out or another cashier takes over. After that their PIN no longer logs in.
+- **The till says so:** the status button on Prodaja turns red, and its dialog explains that the
+  cashier is deactivated and can't log in again after logging out. Receipts are not blocked.
+- Why: a logout in the middle of work stops the sale in front of the buyer, and deactivating is
+  about who may log in, not about stopping a sale.
+
+## Amendment 2027-01-01: an open receipt stays after logout
+
+User's decision, 2027-01-01.
+
+- **Logout is always allowed**, also with a receipt that isn't issued yet. No receipt is ever half
+  issued: until it is sent to the PFR it is only a list of items on the till.
+- **That receipt is kept as a held receipt** (ADR-0026, rule 4), and can be opened and finished later.
+- Open: whether any cashier may continue it or only the one who started it. Proposal: any
+  cashier, and the receipt carries the one who issues it, as every receipt does.

@@ -235,3 +235,47 @@ dopunjuje.
   mesto tastera). U ograničenom načinu taster je `KARTICA · kao gotovina` i unosi gotovinu;
   `OSTALO` nudi Prenos, Vaučer, Drugo, Bez naknade. Gornji red (ukupno + NAPLATI + korpa) je jedna
   kartica. Korpa i dugme kupca su ispod displeja (platno `5df0`, 26.12.); displej 66 px, bez reda `Preostalo`.
+
+## 9. Odlučeno 27.12. (iz tabele §4)
+
+- **D-23, podeljeno plaćanje: zatvorena drugačije od predloga.** Korisnik: kasa više ne sabira
+  uplate istog načina; svaka uplata je svoj red na ekranu, na računu i ka PFR-u (ADR-0027,
+  dopuna 27.12.). Kusur se i dalje računa iz ukupne gotovine (račun 1.000: gotovina 100 + 200,
+  kartica 800 prolazi uz kusur 100, kartica 1.000 prolazi uz povraćaj 300, kartica 1.001 ne
+  prolazi). `fiscal-docs` (`answers/split-payment-and-change.md`): ponovljen način je dozvoljen
+  (vodič 10 П8) i ručni test ga traži; pravilo o kusuru nije ni propisano ni zabranjeno. PURS
+  pitanje 45 otpada. Otvoreno u D-24: koji red gotovine se umanjuje za kusur i da li se red od
+  0,00 šalje.
+- **D-24, gotovina sa kusurom: zatvorena (27.12.).** Korisnik: sve računanje uplata ostaje po
+  zbiru načina (preostalo, kusur, granice povraćaja, izveštaji); redovi se prikazuju zbog
+  pravila o ponovljenom načinu. Kusur se oduzima od gotovine zbirno, ne od jednog reda; red
+  gotovine od 0,00 se ne šalje. PFR dobija uplate kako su otkucane, red po red; samo kad ima
+  kusura, gotovina ide kao jedan red sa iznosom koji ostaje u kasi (ili nijedan, ako ne ostaje ništa). Kako PFR štampa `Уплаћено` /
+  `Повраћај`: test kartica (PURS pitanje 47 iz audita 22.12.).
+- **D-26, broj drugog dokumenta: zatvorena (27.12.).** Korisnik: jedno opciono polje `Napomena`
+  u prozoru kupca (slobodan tekst, do 50 znakova, bez obaveznog kupca), štampa se ispod `КРАЈ
+  ФИСКАЛНОГ РАЧУНА` manjim fontom, ne šalje se PFR-u (ADR-0021, dopuna 27.12.). `fiscal-docs`:
+  čl. 11 st. 2–3 ne misli na avans; predračun ima svoja pravila; `Реф. број` i opciono polje
+  kupca ne mogu da prime broj otpremnice ili fakture; mesto i oznaka nisu propisani. Da li red
+  ispod КРАЈ ispunjava st. 3: PURS pitanje 50 (upisano).
+- **D-27, Račun izdat: zatvorena po predlogu (27.12.).** Ekran `Račun izdat` samo kad ima
+  elektronskog računa, `messages` PFR-a ili kad štampa ne radi; inače kratka poruka kao danas,
+  sa kusurom kad ga ima (ADR-0021, dopuna 27.12.).
+- **D-28, Presek: zatvorena drugačije od predloga (27.12.).** Korisnik vraća **Dnevni izveštaj**
+  po uzoru na stare fiskalne kase: zatvara stanje (od prethodnog do sada), čuva se i štampa
+  ponovo; `Presek stanja` isto to bez zatvaranja. Sadržaj: datum, sve poreske oznake i stope
+  (i nekorišćene, 0,00), promet i porez po oznaci, prvi i poslednji račun, 7 načina plaćanja
+  Promet · Avans · Ukupno. Bez broja izveštaja, bez blokade kad se preskoči, lako vidljiv i
+  dostupan. Period Od–do na Preseku otpada. ADR-0024, dopuna 27.12. (menja odluku od 11.12.).
+
+## 10. Upis iz §2 (27.12.)
+
+Upisano: red 3, 4, 5 (ADR-0011; ADR-0034: naziv artikla najviše 48 znakova, korisnik 27.12.), 6 (ADR-0029, ADR-0032), 7
+(ADR-0020, 0015, 0016, 0017), 8 (ADR-0018, ADR-0015), 9 i 10 (ADR-0017), 12 (ADR-0029), 13 (PURS
+41–44, 47, 49, 51; 45 je otpalo po D-23, 46 je postalo pitanje 52), 14 (kao SANDBOX test 54, jer
+je broj 40 zauzet). **Nije upisano:** red 1 i 2 (novi ADR „Kasa, Račun i Prvi start" i amandman
+ADR-0020 za tekst ispod КРАЈ i Prvi start) i red 15 (K-31, čeka proveru table Klijenti).
+Dopuna istog dana: redovi 1 i 2 upisani kao **ADR-0039** (Podešavanja → Račun i Prvi start), uz
+pokazivače u ADR-0020 i ADR-0030. Red 15 (K-31): nijedna tabla više ne crta `Šalji račune
+mejlom`; u dnevnik tabli dopisana napomena.
+

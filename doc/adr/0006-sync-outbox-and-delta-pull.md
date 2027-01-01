@@ -1,6 +1,6 @@
 # ADR-0006: Sync with transactional outbox and versioned delta pull
 
-- Status: Accepted. Amended 2026-12-04 (a sync flag on every record; sync timing set per till)
+- Status: Accepted. Amended 2026-12-04 (a sync flag on every record; sync timing set per till), 2026-12-29 (ids are numbers, not UUIDs; a replacement till takes over the number and pulls its data), 2026-12-30 (the till pulls before it pushes; the server's row always wins; the index on unsynced rows only on tables over 1000 rows; a pulled row that breaks a rule of the till's data is refused and reported)
 - Date: 2026-11-29
 
 ## Context
@@ -87,3 +87,110 @@ till's settings. This replaces the fixed "every 30–60 s" above.
 - **CouchDB replication or CRDTs**: built for multi-master editing, which we don't need.
 - **ElectricSQL**: covers the read path only.
 - **Realm / Atlas Device Sync**: discontinued.
+
+## Amendment 2026-12-29: ids are numbers, not UUIDv7
+
+"IDs are UUIDv7, generated on the device" no longer holds. Why: a UUID is 16 bytes in every
+row, foreign key and index, and a till keeps up to 3 million receipt lines on a weak device
+(`doc/DATABASE.md`).
+
+- **What only the till makes** (receipts, their lines, payments and taxes, cashier sessions,
+  daily reports, the audit log): a running number on the till. The server's key is the pair
+  (till, number), and it inserts each pair once (`ON CONFLICT (till_id, id) DO NOTHING`).
+- **What is made in more than one place** (articles, categories, units, customers, cashiers):
+  `id = origin × 2^32 + running number at that origin`, one 64-bit number, the same on the
+  till and on the server. Origin 0 is the web; origin N is a till.
+- **The till number** is given by the server when the license is activated, with no step for
+  the serviser. A replacement installation takes over the number of the till it replaces
+  (next amendment).
+- The ids are internal: never shown, never printed.
+- The rules for tables: the `ecrs-database` skill.
+
+## Amendment 2026-12-29: a replacement till
+
+A till that is reset, or whose device died, is installed again and goes on as the same till
+(user, 2026-12-29). Why: the user must still find, refund and copy the receipts issued before,
+and a new till number would leave them behind on the server.
+
+- **Same number.** At activation the server sees that the license already has a till and
+  gives the new installation that till's number. No step and no choice for the serviser
+  (only one till per license for now; with more tills the choice is made then).
+- **The old installation stops.** The takeover changes the license token, so the old device,
+  if it still runs, can't renew and can't sync (ADR-0018).
+- **Counting goes on.** With the number the server sends the last id it holds for every
+  table the till fills, also for the shared tables at this origin. The till continues from
+  there, so a larger id is still a newer row.
+- **What it pulls, in this order:**
+  1. the basics, the usual full pull: settings, cashiers, units, categories, articles, clients;
+  2. the last ids; from here the till can sell;
+  3. the documents of the last 30 days (guide §7.4.2 П16);
+  4. in the background, the rest of what a till keeps: the current and the previous year
+     (`doc/DATABASE.md` §4).
+- **Pulled documents are data.** The PFR's text never went to the server
+  (`doc/DATABASE.md` §6), so a pulled receipt can be found, refunded and copied, but its
+  original text and QR exist only at PURS. The rows arrive already marked as synced.
+- **Asking for what is missing.** A search that finds nothing on the till asks the server
+  when there is a connection: by the counter, the full ПФР number, or the client. This also
+  covers a document older than the till keeps and one the background pull hasn't reached yet.
+- **The gap.** A receipt the old till issued but never sent is not on the server and can't
+  be pulled. Its id is used again by the new installation; nothing collides, because the
+  server never saw it. The receipt itself stays valid at PURS, where the PFR sent it.
+
+## Amendment 2026-12-30: the till pulls first, then pushes
+
+How "server wins for master data" is decided, with no clock compared and no version kept on
+the row (user, 2026-12-30). A row that is changed in place and travels has only `updated_at`
+and `synced_at`.
+
+1. **Every sync starts with the pull.** The till asks for everything since its version
+   cursor before it sends anything.
+2. **A row from the server always overwrites the till's row,** also when the till holds its
+   own change of that row that it has not sent yet. That change is dropped: its `outbox` row
+   is removed and the row is stored with `synced_at` set.
+3. **Then the till pushes** what is still not sent.
+
+- Why: a till that was offline gets the newer state first, so its older change of the same
+  row never reaches the server. The till's clock, which may be wrong, decides nothing.
+- **Accepted:** a change made on the server in the few seconds between the pull and the
+  push loses to the till's change, which is then the later of the two anyway.
+- This holds for every shared table: articles, categories, units, clients, cashiers,
+  settings. It replaces "the later change wins by `updated_at`" for clients (ADR-0021, 2026-12-12).
+- Receipts and the other rows only the till makes are not part of this: they only go up,
+  and only "has it arrived" is tracked.
+- Not decided here: what the cashier is told when their unsent change was dropped.
+
+## Amendment 2026-12-30: the index on unsynced rows, only where it helps
+
+- **A table that goes to the server and can hold more than 1000 rows** (articles, clients,
+  receipts) **has an index on its rows with `synced_at` empty**, so "what is not sent yet"
+  is found without reading the table (user, 2026-12-30).
+- **A small table** (units, categories, tax labels: a few rows) **has no such index**: it is
+  read whole faster than an index would be used, and the index would only take space and
+  one more write per change.
+- Whether a row is synced is still read from `synced_at` alone, in every table.
+
+## Amendment 2026-12-30: a pulled row obeys the same rules as a typed one
+
+- **The pull behaves like the entry form and the import** (user, 2026-12-30). On the till a
+  new article can't be saved with a code or a barcode another article has; the form says so
+  and the import refuses the row (ADR-0035). A row that comes from the server is held to
+  the same rules.
+- **A row from the server that would break such a rule is refused**, not stored: an article
+  whose PLU or barcode a different article on the till already has. The till's own article
+  stays as it is.
+- **This holds for every rule the till's database keeps**, not only for the code and the
+  barcode (user, 2026-12-30): every unique rule, every `CHECK` and every trigger. An article
+  from the server that points to a deleted unit, or the delete of a unit an article on the
+  till still uses, is refused and reported in the same way.
+- **"The server's row always wins" (amendment above) still holds for the same row**: the
+  server's version of an article overwrites the till's version of that same article. What
+  is refused is a different row that collides with one the till has.
+- **Every refused row is reported, on the web**: which article the till did not take and
+  which article of the till it collides with, as the import reports its refused rows. The
+  user changes one of the two, and the article then arrives.
+- A refused row does not stop the rest of the pull.
+- This replaces, for the till, the merge of ADR-0013 (amendment 2026-12-04): the till keeps
+  no `merged_into` and merges nothing.
+- Still to settle with the sync design: how the till remembers a refused row so that it is
+  asked for again, and what the server does with the till's own colliding article when it
+  is pushed.

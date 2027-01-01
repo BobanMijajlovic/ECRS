@@ -1,6 +1,6 @@
 # ADR-0012: Money as decimals, taxes only from the PFR
 
-- Status: Accepted. Amended 2026-12-02 (price changes and line discounts, how a discount is printed), 2026-12-12 (quantity decimals no longer depend on the unit), 2026-12-22 (who may change a price; no discount note below the end line), 2026-12-26 (discount lines are printed again; discount on the whole receipt)
+- Status: Accepted. Amended 2026-12-02 (price changes and line discounts, how a discount is printed), 2026-12-12 (quantity decimals no longer depend on the unit), 2026-12-22 (who may change a price; no discount note below the end line), 2026-12-26 (discount lines are printed again; discount on the whole receipt), 2026-12-30 (a changed tax rate is kept as a new row)
 - Date: 2026-11-29
 
 ## Context
@@ -73,6 +73,13 @@ rounding to 2 decimals, half-up.
 ## Amendment 2026-12-26: discount on the whole receipt
 
 - **Percentage only.** An amount in RSD on the whole receipt comes later (PLANNING 54).
+- **Who:** every cashier, no permission and no PIN, as for the line discount (user,
+  2026-12-27).
+- **Where:** the window `Popust na račun`, opened from the totals block on Prodaja and on
+  Naplata (ADR-0021, amendment 2026-12-26). On a Račun, a new Avans and a new Predračun. Not
+  on a document made from another document (Račun po predračunu, Avans po predračunu, Račun
+  po avansu: the discount comes from the source and is locked), not on a Doplata, a refund or
+  a cancellation.
 - **No limit except the line itself** (user, 2026-12-26): a discount can't be more than the
   line, so the receipt percentage goes up to 100%, as the line discount does. At 100% every
   line is 0.00, which is allowed.
@@ -97,3 +104,23 @@ rounding to 2 decimals, half-up.
   discount, and **the till shows no warning for any discount** (user, 2026-12-26): not for
   such goods and not at 100%. The user manual describes it (central-adr, "Other laws";
   PLANNING 53).
+
+## Amendment 2026-12-30: a changed tax rate is kept, not overwritten
+
+- **The till keeps every rate a tax label has had** (user, 2026-12-30). When the PFR sends
+  another rate for a label, the till writes a new row with the date from which that rate is
+  used; the earlier rows stay.
+- The rate in use is the newest row of the label. The rows go to our server with the sync,
+  like the other catalog data.
+- **A label is 1 to 4 characters** (user, 2026-12-30), stored exactly as the PFR returns
+  it. Today's labels are one letter each, but no rule fixes that
+  (`fiscalization-serbia/answers/tax-label-format.md`), so the till leaves room.
+- **A rate has at most two decimals** (user, 2026-12-30). It is stored as the percent
+  × 100, a whole number from 0 to 10 000 (20 % = 2000; 2,20 % = 220).
+- **When the PFR sends new rates, the whole new set is saved** and holds from that date.
+  A label that is not in the new set is kept, for the old articles and the old sales, and
+  is marked as no longer returned. An article with such a label can't be sold until it
+  gets a label that is defined (ADR-0034, the article's tax label).
+- This follows `ecrs-database` section 6 ("a rate the PFR sent" is a new row). The shape of
+  the table (what `tax_labels` keeps and what the row per rate holds) is written with the
+  schema and reviewed there.

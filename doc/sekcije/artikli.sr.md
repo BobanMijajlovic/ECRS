@@ -36,7 +36,7 @@ na kanvas i u ovaj tekst.
 
 - **Obavezno:** naziv, cena, poreska oznaka, i PLU ili barkod (bar jedno od ta dva).
   `SAČUVAJ ARTIKAL` ostaje neaktivno dok se oni ne unesu. Kategorija i jedinica mere nisu obavezne.
-- **Naziv:** najviše 40 znakova. Ne sme da počinje jednom ili dve cifre i dvotačkom (`10:`,
+- **Naziv:** najviše 48 znakova. Ne sme da počinje jednom ili dve cifre i dvotačkom (`10:`,
   `00 :`): to su PURS kodovi (avans, poklon, vaučer) koje samo ESIR dodaje stavkama računa.
   Odbijaju ga forma, uvoz, jezgro i baza podataka.
 - **PLU:** broj od 1 do 99 999 999, jedinstven; `0001` je `1`.

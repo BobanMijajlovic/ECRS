@@ -2,7 +2,9 @@
 
 - Status: Accepted 2026-12-24. Amended 2026-12-17 (Monitor required, the till's status button, no push
   channel; no pairing, `/mgmt/v1` on localhost only). Amended 2026-12-21 (license endpoints
-  follow ADR-0018: a key instead of a code, no release, no file import)
+  follow ADR-0018: a key instead of a code, no release, no file import). Amended 2026-12-27
+  (product file, serial number). Amended 2026-12-29 (the network address, audit packages kept
+  until the proof of audit, the clock rule, the key for audit packages, local audit files)
 - Date: 2026-11-29
 - Refines: ADR-0011 (answers its open question "the choice of L-PFR")
 
@@ -751,3 +753,53 @@ User's decision, 2026-12-21.
   doesn't satisfy the L-PFR's own approval as a separate element.
 - **Building both products from the start:** full control and no dependency on another vendor,
   but at least twice the work before the first approval.
+
+## Amendment 2026-12-27: product file and serial number (decided 2026-12-23)
+
+- **MRC:** its first two parts come from the signed product file of that L-PFR version
+  (ADR-0020, "ЕСИР број and the product file"); the third is the device serial number.
+- **Serial number:** `L-nnnnnn`, given by our licence server at activation (ADR-0018), once
+  and never changed for that device, at most 32 characters. Before activation the Monitor
+  shows `Nije aktivirano`.
+
+## Amendment 2026-12-29: decided on 2026-12-24 and from the E-SDC pages, written now
+
+Sources: [esdc-signing-audit-formats.md](../fiscalization-serbia/answers/esdc-signing-audit-formats.md),
+[arp-file-error-format-log-android-pki.md](../fiscalization-serbia/answers/arp-file-error-format-log-android-pki.md).
+The flow is in [LPFR.md](../fiscalization-serbia/LPFR.md).
+
+- **`/api/v3` listens on the device and on its network address** (user's decision,
+  2026-12-24; replaces "binds to `127.0.0.1` by default" above). The questionnaire asks for
+  Wi-Fi or Ethernet (item 6), and PURS tests with its own ESIR over the network.
+  - Port `7711` to start with, changed on Monitor (field `Port`). A taken port is an error;
+    another one is never picked automatically.
+  - `Dostupan na mreži` is on after the install. Monitor lists the addresses (`Na ovom
+    uređaju`, `Na mreži`).
+  - Our ESIR on the same device calls `127.0.0.1:7711`. `/mgmt/v1` stays on `127.0.0.1` only.
+- **Audit packages are deleted only after the proof of audit** (user's decision, 2026-12-24;
+  replaces "status 4 or proof of audit" in Retention and Reset above). Status 4 only marks a
+  package as received. After End Audit succeeds on the card, the received packages are
+  deleted at once. Questionnaire 10 П18, П21 and 15 П4; PURS question 13 stays as a
+  confirmation.
+- **`2400` on `/api/v3` also means "not activated" or "the license isn't valid"** (user's
+  decision, 2026-12-24). The reason goes only through `/mgmt/v1`. No code of our own in `gsc`
+  for now.
+- **The clock** (questionnaire 11): NTP at every start and at least every 48 hours. A receipt
+  is never signed with a time earlier than the last receipt's (11 П3); the L-PFR then signs
+  nothing until the clock is corrected. Which `/api/v3` code it returns is open.
+- **The key for audit packages comes from the card** (Export TaxCore Public Key APDU), not
+  from `/api/v3/encryption-certificate`. AES-256-CBC with a new key and IV per package, each
+  encrypted with that RSA key.
+- **Local audit files:** the guide's layout (`\<JID>\Audit\ARP.bin`, packages beside it) is
+  what we write. The layout of the manual-testing guide (`\<JID>\{UID}.arp`) is a
+  configuration switch until PURS answers question 42. A `.commands` file is read from the
+  `<JID>` folder and from the root, run before the export, and answered with `<JID>.results`.
+- **The error log's format is ours** (PURS question 44 closed): TaxCore's *E-SDC Logging*
+  lists only which events to record, in order, with an easy readable export. "The error log
+  is plain files" above stands.
+- **Errors to the ESIR** can be answered as `text/plain` or as JSON, by a configuration
+  switch, until PURS answers question 43. Our `pfr-client` reads both. A wrong PIN is `2100`
+  with HTTP 423.
+- **The certificate for `sdc/token` without PKCS#11:** on Android the PKI applet (GIDS) is
+  read with our own APDU code, and the same code can replace the system driver on Windows.
+  To check on the PURS test card: the TLS version and signature the card supports.

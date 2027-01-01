@@ -36,7 +36,7 @@ the ADR, the canvas and this text together.
 
 - **Required:** name, price, tax label, and a PLU or a barcode (at least one).
   `SAČUVAJ ARTIKAL` stays disabled until they are entered. Category and unit are optional.
-- **Naziv:** at most 40 characters. It may not start with one or two digits and a colon (`10:`,
+- **Naziv:** at most 48 characters. It may not start with one or two digits and a colon (`10:`,
   `00 :`): those are PURS codes (avans, poklon, vaučer) that only the ESIR adds to receipt lines.
   The form, the import, the core and the database all refuse it.
 - **PLU:** a number from 1 to 99 999 999, unique; `0001` is `1`.

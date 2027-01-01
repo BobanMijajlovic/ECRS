@@ -1,6 +1,6 @@
 # ADR-0013: Catalog items can have many barcodes
 
-- Status: Accepted. Amended 2026-12-01 (finding an item with or without the check digit), 2026-12-04 (the same item entered on two tills), 2026-12-11 (**one barcode per item**, see the amendment below), 2026-12-12 (**the unit is optional**, a chosen unit is always printed, two `kom` options; scale labels, ADR-0036). Partly amended by ADR-0034 (no `allow_price_change` on the article form, unit rules, categories)
+- Status: Accepted. Amended 2026-12-01 (finding an item with or without the check digit), 2026-12-04 (the same item entered on two tills), 2026-12-11 (**one barcode per item**, see the amendment below), 2026-12-12 (**the unit is optional**, a chosen unit is always printed, two `kom` options; scale labels, ADR-0036). Partly amended by ADR-0034 (no `allow_price_change` on the article form, unit rules, categories). Amended 2026-12-30 (no `origin_till` and no `created_by` on an article)
 - Date: 2026-11-29
 
 ## Context
@@ -169,3 +169,15 @@ The PFR's `gtin` field accepts only a valid GTIN (8–14 digits with a check dig
 - Codes with and without the check digit, and with or without leading zeros, always find the
   same item.
 - Required by the guide: product list import and export (v1.17 §11 П6).
+
+## Amendment 2026-12-30: an article keeps no `origin_till` and no `created_by`
+
+- **`origin_till` is dropped** (user, 2026-12-30): we work with one till (the one-till
+  scope of 2026-12-14), so which till entered an article is of no interest. That an article
+  was made on a till, and not on the web, stays as a yes/no flag (ADR-0034, amendment
+  2026-12-30).
+- **`created_by` is dropped** (user, 2026-12-30): who entered an article is not recorded.
+- **The till keeps no `merged_into`** (user, 2026-12-30). An article from the server whose
+  code or barcode a different article on the till already has is refused by the till and
+  reported on the web (ADR-0006, amendment 2026-12-30, "a pulled row obeys the same
+  rules"); nothing is merged on the till.

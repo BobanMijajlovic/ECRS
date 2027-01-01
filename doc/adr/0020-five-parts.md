@@ -3,7 +3,9 @@
 - Status: Accepted 2026-12-24. Amended 2026-12-21 (the ESIR is sold alone too, decision 31; activation
   with a key, ADR-0018), 2026-12-22 (price change for every cashier, A5;
   the printer is checked before signing, and a receipt that can't be printed isn't issued),
-  2026-12-23 (after paper-out the same print may be continued)
+  2026-12-23 (after paper-out the same print may be continued),
+  2026-12-29 (Android: two APKs; the UI technology is decided),
+  2027-01-01 (`cashier.*` instead of `users.*`)
 - Date: 2026-11-30
 - Refines: ADR-0015 (ESIR and L-PFR as separate products), ADR-0019 (ESIR Plus)
 - Partly supersedes: ADR-0002 (how the UI reaches the core), ADR-0003 (UIs as separate apps)
@@ -1135,3 +1137,63 @@ offers general capabilities, not features:
   and our code would have to decide who may connect. The OS channels do that instead.
 - **License checks in the UI:** a changed or buggy UI could open what isn't paid for. The
   ESIR core and ESIR Plus decide instead.
+
+## Amendment 2026-12-27: ЕСИР број and the product file (decided 2026-12-23, audit D-25)
+
+- **`ЕСИР број` = `<ИБ from the product file>/<version of the core>`**, on every receipt kind.
+- **The version is in the binary. The ИБ is not:** the ИБ of the ESIR, the first two parts of
+  the L-PFR's MRC and the registration code of the SDC Analyzer are given when the application
+  is opened on the portal, and a new version that changes a function or the look is a new
+  application with a new ИБ (`fiscalization-serbia/answers/ib-mrc-codes-when-assigned.md`).
+  They live in a **signed product file tied to that version**, shipped with the installation
+  and through the update server (ADR-0016).
+- **Without a valid product file the till does not issue** and the L-PFR does not sign.
+- Open: PURS question 49, whether the technical team accepts a signed file in place of a
+  built-in value.
+
+## Amendment 2026-12-27: pointers to ADR-0039
+
+- **First start** is the flow of ADR-0039: Firma → PFR veza → Licenca → training → test print
+  → `ZAVRŠI`. Steps 3 and 5 of "One installation" (pairing, a pinned certificate, a pairing
+  code) no longer hold; the ESIR is given the L-PFR's local address (ADR-0015).
+- **The text below the receipt** (`receipt.footer`) is a setting of the ESIR core, not of ESIR
+  Plus; what may be printed below `КРАЈ ФИСКАЛНОГ РАЧУНА` is listed in ADR-0039.
+- **The payment restriction mode** is the switch `Ograničeni načini plaćanja` in Podešavanja →
+  Račun (ADR-0039).
+
+## Amendment 2026-12-29: Android packaging and the UI technology
+
+- **Android has two APKs, not three:**
+  - **The L-PFR is its own APK** with its own update (ADR-0015). This is final: it must be
+    updated, and rolled back, on its own.
+  - **The ESIR is one APK: the ESIR app and the ESIR core, in two processes.** The core runs
+    in `android:process=":esir"` as a foreground service and talks over Binder with the same
+    `esir-api` messages. This was the fallback of spike 1; it is now the first choice.
+    - Why: phone makers (Xiaomi, Huawei and others) block one app from starting another
+      app's service; inside one APK that can't happen. It is also one install dialog less.
+    - The core keeps its own version and its native library with its hash (`ЕСИР број`
+      doesn't change with a UI update).
+    - Costs: the core's files are in the same sandbox as the UI, and a UI update replaces
+      the package that carries the certified core. Approval is given per element, not per
+      package (`fiscalization-serbia/answers/one-apk-esir-lpfr.md`), but PURS hasn't
+      confirmed this case in writing.
+  - "One installation" on Android: the ESIR APK carries the L-PFR APK and installs it on
+    first start.
+- **Windows and Linux stay as they are:** separate services and packages.
+- **Spike 1 changes:** the ESIR core as a foreground service in the `:esir` process, on the
+  weakest target device and on a Xiaomi tablet: SQLCipher, printing, the card reader through
+  the L-PFR's APK, the screen off for an hour.
+- **Spike 3 is not needed for the decision.** ADR-0003 stays: Tauri + React on Windows,
+  Kotlin + Compose on Android (ADR-0040). What is left of it is a measurement: Tauri's memory
+  and start time on a PC with 2–4 GB.
+- **The diagram's "UniFFI (Android)"** holds only for the ESIR Plus library. The UI reaches
+  the core over Binder (ADR-0002, amendment 2026-12-29).
+
+## Amendment 2027-01-01: `cashier.*` instead of `users.*`
+
+The commands, queries and events about cashiers start with `cashier.` (user, 2027-01-01), not
+with `users.` as in the table of "The UI also has everything the ESIR needs". `auth.login`
+stays.
+
+- Why: the screen, the table and ADR-0023 all say cashier; one word is used everywhere.
+  Nothing is built on `esir-api` yet, so no contract is broken.

@@ -795,3 +795,10 @@ user named "a reasonable period"; without any stop a copy could hide from the se
 `duplicate` stops the second installation at once; paid time keeps running while suspended;
 `ACTIVATION_CODE_EXPIRED` and `ACTIVATION_CODE_USED`; the revocation grace of 7 days, the
 3-in-30-days limit and the whole payment model are kept from the original.
+
+## Amendment 2026-12-27: serial numbers (decision 12, decided 2026-12-23)
+
+- The licence server gives each device its serial number at activation: `E-nnnnnn` for an
+  ESIR, `L-nnnnnn` for an L-PFR (at most 32 characters; the L-PFR's goes into the MRC). It is
+  given once and never changes for that device. Before activation: `Nije aktivirano`.
+- It is shown only in `O programu` and on the Monitor, never on a receipt.

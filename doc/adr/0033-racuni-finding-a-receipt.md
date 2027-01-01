@@ -5,7 +5,8 @@
   as the first АП's PFR number. Amended 2026-12-15 (user): a receipt shows its predračun
   (row note, `Veze`, search). Amended 2026-12-15 (user): the screen and its menu item are
   named **Dokumenti** (it holds receipts, predračuni, copies and training documents); read
-  "Računi" as Dokumenti in this ADR and the others. No Avansi tab (below).
+  "Računi" as Dokumenti in this ADR and the others. No Avansi tab (below). Amended 2026-12-29
+  (search by the exact counter; when the field searches).
 - Builds on: ADR-0024 (totals in reports), ADR-0025 (Povraćaj starts from a receipt in Računi), ADR-0029 (advances, the
   chain in Avansi), ADR-0031 (screen rules 3, 9, 15, 17, 19), ADR-0032 (the Predračuni tab)
 - Design: canvas "ECRS · Mali 1024×768 (15″)", boards **Računi**, **Računi, tab Predračuni**
@@ -203,3 +204,41 @@ field and a period. Nothing on it adds up money.
 - **A `Predračuni (n)` menu item:** dropped. The tab's number is the reminder (ADR-0032).
 - **Obuka in grey:** rejected, it looked like Kopije. **In dark yellow:** rejected, it looked
   like Predračuni.
+
+## Amendment 2026-12-29: search by number is the exact counter
+
+- A typed number finds the receipts whose **total counter** (the last part of the ПФР number,
+  `…-234`) is exactly that number, or the one receipt with the full ПФР number
+  `requestedBy-signedBy-counter`. It does not find numbers that only contain the digits
+  (`1234`, `2340`).
+- More than one row may come back: after a card change the counter starts again, so two
+  receipts of one till can share a counter. The list shows them with their dates.
+- Why: the cashier looks for the one receipt on the paper, and a "contains" search can't use
+  an index on a table of up to 600 000 receipts (`doc/DATABASE.md`).
+- In `esir.db` the counter is a number in its own indexed column, not a part of a text.
+
+### When the field searches, and what for (user, 2026-12-29)
+
+- **It searches on Enter** (the search key of the on-screen keyboard), **or when typing has
+  stopped for more than a second.** A scanned QR is recognised and searched at once.
+- **What is typed decides what is searched:**
+
+  | Typed | Searched |
+  |---|---|
+  | A scanned QR (the verification URL) | the ПФР number read out of it |
+  | Only digits | the receipt with that exact counter; with 9 digits also the buyer with that PIB |
+  | Letters | clients by name; then the receipts of the clients found |
+
+- **A buyer without the paper receipt** is found by name or PIB, so this path must be as fast
+  as the others: the client is found first (a small table), then their receipts through an
+  index on the buyer.
+- A typed full ПФР number (`requestedBy-signedBy-counter`) finds that one receipt.
+- **The buyer's number is not copied to the receipt for the search** (user, 2026-12-29). A
+  typed PIB or name finds the client in `customers` (the PIB has its own index), and the
+  client's receipts come from the index on (`customer_id`, `receipt_id`) of `receipt_buyers`
+  (`doc/DATABASE.md` §6), newest first. Why: a copy would repeat about 13 bytes on every
+  receipt with a buyer and could differ from the client; both steps already use an index.
+- The same search serves every kind of document on the screen (a receipt, an advance, a
+  refund, a copy): they are rows of one table, and the kind is a filter.
+- A buyer who is not a client (JMBG, kinds 11 and 15) is found only by the receipt: its QR
+  or its counter. The typed number is not searched in `receipt_buyers`.

@@ -2,7 +2,8 @@
 
 - Status: Accepted 2026-12-12. Amended 2026-12-12 (the unit is optional, units may have digits, the
   `Vaga` row, ADR-0036; every tax label has an allowed flag; a label that is not allowed can't be set;
-  price change is not on the article; categories and units: cards only show, adding and editing in dialogs)
+  price change is not on the article; categories and units: cards only show, adding and editing in dialogs).
+  Amended 2026-12-27 (name at most 48), 2026-12-29 (an article may be in more than one category; an article is changed in place), 2026-12-30 (the price is 0,01 to 99 999 999,99; the list is ordered by the name's key; the "added on a till" flag stays as a yes/no, in the schema `made_on_till`; one rule for the characters of every name; a live article has no deleted unit, a deleted article is in no category)
 - Date: 2026-12-11
 - Builds on: ADR-0012 (taxes only from the PFR), ADR-0013 (the `items` table), ADR-0022 (quick-select
   tiles), ADR-0026 (guarded input), ADR-0031 (screen rules: touch size, capitals, four colours,
@@ -118,7 +119,7 @@ prefixes (ADR-0036).
   required.
 - Sections **Osnovno** and **Cena i porez** carry the green chip on the fieldset's edge, as on
   Kasiri.
-- **Naziv:** at most 40 characters; the field stops there (as the import, ADR-0035).
+- **Naziv:** at most 48 characters (40 until 2026-12-27); the field stops there (as the import, ADR-0035).
 - **A name never starts with a PURS code** (user's decision, 2026-12-11). The guide puts codes
   at the start of an item's name: `00:` promet bez naknade (9.7), `10:`–`13:` avans (9.1.1),
   `20:` jednonamenski vaučer (9.5); the PFR and the tax office read the line by them. So a
@@ -231,3 +232,85 @@ prefixes (ADR-0036).
 - **Native `<select>` for category, unit and tax label:** rejected; its arrow is small and close
   to the edge, a disabled option can't explain itself, and a category list needs an add row.
 - **Fixed unit buttons (kom, kg, l, m):** rejected; shops need their own units.
+
+## Amendment 2026-12-27: the article name is at most 48 characters (audit N-D)
+
+- **The article name takes at most 48 characters** (user, 2026-12-27: more is not needed).
+  The form stops the typing at 48 (ADR-0026, prevent, don't refuse). The PFR itself would
+  take 2048 (ADR-0011).
+- It was 40 until now (form and import); the import refuses a longer name as before, now
+  over 48 (ADR-0035).
+
+## Amendment 2026-12-29: an article may be in more than one category
+
+- **The database does not limit an article to one category** (user, 2026-12-29: a limit set
+  now would stay in the database for good). `items.category_id` is gone; a table
+  `item_categories` (article, category) holds one row per pair (`doc/schema/catalog.sql`).
+- **The screens stay as they are for now.** The article form still picks one category or
+  `Bez kategorije`, so an article made on the till has one row or none. The list, the filter
+  and the import show the article's first category.
+  - "First" is the one with the lowest id while the form allows only one (my reading; no
+    order is stored).
+  - A main category per article may be added later as a column (user).
+- A category is still deleted only when no article is in it, and there are still at most 20.
+- Reports by category are on the web (ADR-0024); how they count an article that is in two
+  categories is decided there.
+
+## Amendment 2026-12-29: an article is changed in place
+
+- **An article is updated, not re-inserted** (user, 2026-12-29). A change of its name, price,
+  tax label or any other field overwrites the row. The till keeps no history of prices: it
+  does no nivelacija, and a receipt carries its own copy of the price it was issued with.
+- **Every article row has `updated_at` and `synced_at`**: when it was last changed, and when
+  the server confirmed that version (empty: the server doesn't have it). This is the rule
+  for every table that is changed in place and goes to the server (ADR-0006, amendment
+  2026-12-04).
+- A receipt is different: it only goes to the server, and all that is tracked is whether it
+  arrived (`synced_at`).
+
+## Amendment 2026-12-30: the limits of the price
+
+- **An article's price is at least 0,01 and at most 99 999 999,99 RSD** (user, 2026-12-30).
+  A price of 0 is not allowed: not on the form, not in the import (ADR-0035 already says
+  "greater than 0") and not in the database.
+- In `items.price` (the value × 100, `ecrs-database` section 4) that is 1 to 9 999 999 999,
+  kept by a `CHECK`; the form stops the typing at the limit (ADR-0026).
+
+## Amendment 2026-12-30: the Artikli list is ordered by the name's key
+
+- **The list is shown in the order of the name's key** (user, 2026-12-30), the key of
+  ADR-0035 (lower case, č/ć→c, š→s, ž→z, đ→dj), so Č, Ć, Š, Ž and Đ stand next to C, S, Z
+  and D and not after Z, where SQLite's own order puts them.
+- **`items` gets the column `name_key`**, written by the core with every name, as `units`
+  and `categories` have. Whether it gets an index is decided together with the search by
+  name on Prodaja.
+
+## Amendment 2026-12-30: "added on a till" stays as a yes/no
+
+- **`items` keeps the flag `dodat_na_kasi`** as a plain yes/no (user, 2026-12-30): yes for
+  an article made on a till, no for one that came from the server. It is kept as its own
+  column although the article's id also carries where it was made (ADR-0006, amendment
+  2026-12-29). In the schema the column is `made_on_till` (user, 2026-12-30).
+
+## Amendment 2026-12-30: one rule for the characters of every name
+
+- **A name has no space at its start or end and no invisible character** (user,
+  2026-12-30). It holds for the name of an article, a category and a unit, on the form, in
+  the import and in the database.
+- Invisible here means: the control characters (U+0000 to U+001F, U+007F to U+009F), the
+  no-break space (U+00A0), the soft hyphen (U+00AD), the zero-width and direction marks
+  (U+200B to U+200F, U+2028 to U+202E, U+2060) and the byte-order mark (U+FEFF). They come
+  in with text pasted from a spreadsheet or a web page and would break the printed line.
+- A unit's name is letters and digits only, which already excludes all of them.
+
+## Amendment 2026-12-30: a deleted unit and a deleted article
+
+- **A live article can't point to a deleted unit** (user, 2026-12-30). A unit is deleted
+  only when no live article uses it (above), and from then on no live article can be given
+  it, and a deleted article that has it can't be brought back until it gets another unit.
+  A deleted article may keep the deleted unit it had.
+- **A deleted article is in no category** (user, 2026-12-30): its rows in `item_categories`
+  are removed in the same transaction that deletes it, so every row there is a live article
+  in a live category.
+- The database keeps both rules by itself (triggers), so they also hold for rows that come
+  by pull (ADR-0006, amendment 2026-12-30).

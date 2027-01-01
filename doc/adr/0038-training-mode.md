@@ -116,3 +116,10 @@ User's decisions, 2026-12-17.
   issue a real sale as training.
 - **A switch a manager can turn on at any time** (audits G-04, N-01): rejected by the user,
   training is only for the first days.
+
+## Amendment 2026-12-27: training starts after the licence
+
+- On Prvi start, training starts right after the licence is activated, not when the first PFR
+  is switched on (user, 2026-12-27; ADR-0039). Why: whether the firm already had its training
+  is known only to our server, and the till asks it at activation.
+

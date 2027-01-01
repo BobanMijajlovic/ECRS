@@ -38,4 +38,4 @@ shows them.
 |  | [P-24](p-24-isporuka-robe.md) | Račun from the advance: a receipt with all the advance's articles, pay the rest, what to do with the rest of the advance |
 
 The canvas mock checks P-02 to P-07, P-10, P-11 (weighed), P-12, P-13, P-20 and P-21 on `Main`.
-Not checked: P-11 with a discounted line (the design merges it), the JMBG check digit (P-07).
+Not checked: P-11 with a changed price, the JMBG check digit (P-07).

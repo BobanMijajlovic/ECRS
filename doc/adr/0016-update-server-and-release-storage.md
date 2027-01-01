@@ -139,3 +139,9 @@ software. The rules are about which version may run:
   accepted by the user. The MDM is still the Android installer (ADR-0010, because Google
   verification exempts device-owner installs). It downloads from the same URLs and installs
   only after acceptance in our app.
+
+## Amendment 2026-12-27 (decided 2026-12-23, audit D-25)
+
+- Every release carries the **signed product file** of that version (ИБ, MRC parts,
+  registration code; ADR-0020). The update server delivers it with the release; a release
+  without it is not installed.

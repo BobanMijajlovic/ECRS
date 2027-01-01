@@ -106,3 +106,8 @@
 - The ESIR core keeps, per original receipt and per advance chain, the money paid and
   returned per payment type.
 - Test scenarios: E-06 in [doc/testovi/avansi.md](../testovi/avansi.md), cases 6 and 7.
+
+## Amendment 2026-12-27: where the setting lives
+
+- `Povraćaj drugim načinom` and its PIN for exceptions are in Podešavanja → Račun, not in a
+  tab Povraćaj (ADR-0039). The switch is disabled while `Ograničeni načini plaćanja` is on.

@@ -1,6 +1,6 @@
 # feat(items): article model and rules in the core
 
-- Status: approved by the user, 2026-12-12; not yet on GitHub (no repository yet)
+- Status: approved by the user, 2026-12-12; `items` columns brought in line with `doc/schema/catalog.sql` 2026-12-29; not yet on GitHub (no repository yet)
 - Area: Artikli
 - Depends on: none
 
@@ -11,14 +11,14 @@ The `items`, `categories` and `units` tables in `esir.db` and every Artikli rule
 ## Acceptance criteria
 
 - `items`:
-  - `code` (PLU 1–99 999 999, leading zeros ignored, unique per company);
+  - `plu` (1–99 999 999, leading zeros ignored, unique per company);
   - `barcode` (optional, digits, ≤ 15, unique);
-  - `name` (≤ 40);
-  - `unit` (optional, NULL = `kom (bez štampe)`);
-  - `category_id` (optional);
-  - `tax_label`, `price` (gross, 2 decimals);
+  - `name` (≤ 48, ADR-0034 amendment 2026-12-27);
+  - `unit_id` (optional, NULL = `kom (bez štampe)`);
+  - categories in `item_categories`, none or more (ADR-0034 amendment 2026-12-29); the form still sets one;
+  - `tax_label_id`, `price` (gross, × 100);
   - `active`, `deleted_at`;
-  - `origin_till`, `created_by`, `created_at`.
+  - `created_at`, `updated_at`, `synced_at`. Where the article was made is read from its id (origin 0 = web, N = till, ADR-0006 amendment 2026-12-29); no `origin_till`, `created_by` or `dodat_na_kasi` column.
 - The core refuses to save an article without a name, a price, a tax label, and a PLU or a barcode.
 - `items.name` has a `CHECK` against a leading `N:` / `NN:` (also `10 :`). The core does the same check last, on every write. Tests: `5:`, `10:`, `00 :`, `  12:` are refused; `100 g Kafa` and `Kafa 10:30` pass.
 - Categories:

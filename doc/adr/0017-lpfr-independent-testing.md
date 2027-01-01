@@ -1,6 +1,6 @@
 # ADR-0017: The L-PFR is fully testable on its own
 
-- Status: Accepted 2026-12-24
+- Status: Accepted 2026-12-24. Amended 2026-12-29 (`pfr-sim` in place of `prism`)
 - Date: 2026-11-29
 
 ## Context
@@ -217,3 +217,24 @@ What PURS and TaxCore provide:
   behavior, and it can't test what third-party ESIRs might send.
 - **Testing only against the sandbox and real cards:** realistic, but slow, it needs
   hardware, and power loss, full disks and days offline can't be reproduced on demand.
+
+## Amendment 2026-12-27: decided on 2026-12-23 and 2026-12-24, written now
+
+- **Platforms in the first application are not the platforms we build** (decision 15): the
+  ESIR is submitted for Windows 10/11 and Android, the L-PFR for Windows and Android. Linux
+  and macOS are still built and tested (the "Platforms" row above) but are submitted later, as
+  a new version.
+- **Test set for the PURS review:** a 15″ Windows till at 1024×768, an 80 mm thermal printer,
+  a USB smart-card reader, our test card and an additional certificate for a second device.
+- **Training samples** (decision 8): there is no way to start Obuka again, not even in a test
+  build (ADR-0038). The samples П7, П8 and П14 are made on a fresh sandbox installation with
+  the test PIB, in its first three days. So in the order of sandbox tests, training comes first.
+- **Registration code of the SDC Analyzer:** from the signed product file (ADR-0020), not
+  built in.
+
+## Amendment 2026-12-29: `pfr-sim` in place of `prism`
+
+- In `tools/fiscal-sim/docker-compose.yml` the `/api/v3` mock for ESIR tests is **`pfr-sim`**
+  (ADR-0041), not `prism`.
+- `pfr-sim` has no card and no audit; it doesn't replace `se-sim` or `suf-sim`, and no
+  L-PFR scenario runs against it.

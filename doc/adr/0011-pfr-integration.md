@@ -4,7 +4,7 @@
   electronic journal), 2026-12-06 (sending a document: one row per attempt),
   2026-12-16 (PFR setup on the Fiskalni procesor tab, L-PFR error lock),
   2026-12-17 (switch per PFR, removing the certificate, the PFR history; polling only,
-  timeouts, `blocked` rows, the pulled card)
+  timeouts, `blocked` rows, the pulled card), 2026-12-29 (`pfr-sim` in place of Prism)
 - Date: 2026-11-29
 
 ## Context
@@ -451,3 +451,26 @@ User's decisions, 2026-12-17 (PLANNING 50, the interval part). Source:
   - The ESIR imports the `.pfx` once, with its password and the PAC.
   - It keeps them in the OS key store.
   - Rust uses them for client-certificate HTTPS, with the `PAC` header.
+
+## Amendment 2026-12-27: decided on 2026-12-22, written now (audit N-C, N-D, N-J)
+
+- **`messages` of the PFR's answer** is shown, not printed: it is not part of the journal. A
+  plain success (empty, `Success`, `Успешно`) goes with the short message after issuing; any
+  other text opens the window `Račun izdat` (ADR-0021, "Amendment 2026-12-27: after issuing").
+  The text is stored with the receipt.
+- **At most 250 lines on a receipt** (the E-SDC guarantees 250). The core refuses the 251st
+  before sending (`RECEIPT_TOO_MANY_LINES`); on the screen the adding is disabled with a
+  message, by "prevent, don't refuse" (ADR-0026).
+- **Field lengths the core checks before sending** (TaxCore, Create Invoice): item `name`
+  2048, `cashier` 50, `buyerId` 20, `buyerCostCenterId` 50, `invoiceNumber` 60,
+  `referentDocumentNumber` 50, `RequestId` 32. The cashier's name on the receipt is at most 16
+  (ADR-0023). The article name is at most 48 on the form (ADR-0034).
+- **`Accept-Language`** is `sr-Cyrl-RS;sr-Latn-RS;en-US`. It decides the script of the journal.
+  It is set in the configuration only, never per receipt.
+
+## Amendment 2026-12-29: `pfr-sim` in place of the Prism mock
+
+- During development the ESIR runs against **`pfr-sim`**, our fake PFR (ADR-0041), not
+  against a Prism mock: Prism returns the same example every time, with no tax calculation
+  and no state.
+- After it, as before: our L-PFR in stage A, then the sandbox Dev E-SDC and V-SDC.
