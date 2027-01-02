@@ -31,7 +31,7 @@ Open items left for later planning: [../PLANNING.md](../PLANNING.md).
 | [0020](0020-five-parts.md) | Five parts: L-PFR, L-PFR Monitor, ESIR core, UI, ESIR Plus | Accepted, amended 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-27, 2026-12-29, 2027-01-01 |
 | [0021](0021-payment-screen.md) | Payment screen: amount on the keypad, then the payment method | Accepted |
 | [0022](0022-quick-select-tiles.md) | Quick-select tiles: groups, tiles and tile templates | Accepted |
-| [0023](0023-cashier-pin-login.md) | Cashiers: PIN login on the sale screen, to know who sold what | Accepted, amended 2027-01-01 |
+| [0023](0023-cashier-pin-login.md) | Cashiers: PIN login on the sale screen, to know who sold what | Accepted, amended 2027-01-02 |
 | [0024](0024-sales-reports-and-day-closing.md) | Sales reports and closing the day | Accepted |
 | [0025](0025-refunds-returns-and-exchanges.md) | Refunds, returns and exchanges (Povraćaj) | Accepted |
 | [0026](0026-guarded-input-and-plain-messages.md) | Guarded input, plain messages, keypad on the right | Accepted |

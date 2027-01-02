@@ -74,10 +74,10 @@ description each time wastes tokens. Instead:
 
 ### Kasiri
 
-None.
 - 2026-12-24: bočni meni ima i stanje sakriven (pamti se na kasi, zajedno sa dugim/kratkim); dok je sakriven, levo u zaglavlju je dugme » („Prikaži meni“) (PC-Kasiri; canvas 1798102353-48a6).
 - 2027-01-01 (user), ADR-0023: kasir deaktiviran dok je prijavljen radi do odjave, bez automatske odjave; crveno dugme stanja i objašnjenje u dijalogu `Stanje sistema` (`Main`, `S9-Prodaja-StatusKasir`; canvas `1798819891-14d3`).
 - 2027-01-01 (user), ADR-0023: odjava je uvek dozvoljena, a račun koji nije izdat ostaje sačuvan (nije nacrtano; ko može da ga nastavi je otvoreno).
+- 2027-01-02 (user), ADR-0023 amendment 2027-01-02: dok je prijava isključena, Kasiri pokazuju samo prekidač (bez liste i obrasca; razlog uz prekidač kad nema aktivnog menadžera); uključivanje i isključivanje traže PIN aktivnog menadžera (`PC-Kasiri`, `S9-Kasiri-Nova`, `S9-Kasiri-Neaktivan`, novi `S9-Kasiri-PIN-Unos`, `-Pogresan`, `-Iskljuci`; canvas `1798886605-57e4`).
 
 ### Klijenti
 

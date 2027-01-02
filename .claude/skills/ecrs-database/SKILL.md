@@ -101,8 +101,8 @@ ECRS's decisions for the "Types" table of `database-design`:
 - **Large columns kept apart** here are the PFR's journal text, a raw response, an image.
 - **Secrets**: the card PIN, a certificate's password, the license key and the database key
   live in the OS key store (ADR-0005, ADR-0037). A cashier's PIN is
-  not one of them: it is an ordinary column, stored as it is (ADR-0023, amendment
-  2027-01-01).
+  not one of them: it is an ordinary column, a whole number 0 to 9999, not hashed
+  (ADR-0023, amendments 2027-01-01 and 2027-01-02).
 
 ## 5. The table defends its rules
 

@@ -1,7 +1,8 @@
 # Cashiers: login, PIN, rights, approval, shifts
 
 - Questions: how do other systems handle cashier login, PIN, roles and individual rights, temporary approval by an authorised person, and shifts; which cases do we miss with two levels?
-- Checked: 2027-01-01T16:02Z
+- Questions: can the till be used without cashiers (login or PIN off): default operator, what is printed as the cashier, can the list be opened, where the setting is and who may change it?
+- Checked: 2027-01-02T10:05Z
 
 Files are under `doc/competitors/sources/`. T-M = `teron/maloprodaja.txt` (https://doc.teron.rs/maloprodaja.html), T-H = `teron/horeca.txt` (https://doc.teron.rs/horeca.html, restaurants).
 
@@ -60,7 +61,39 @@ Files are under `doc/competitors/sources/`. T-M = `teron/maloprodaja.txt` (https
 ### Interpos
 - API only: optional `cashier`, a cashier's or shop's name — `interpos/api.txt`:262-264, https://interpos.rs/api/
 
+## Use without cashier login
+### Teron (retail)
+- `Automatsko logovanje`, for one seller with no records per seller: the login screen is skipped, no PIN at start, no turnover by cashier — T-M:112, 924
+- Where: Podešavanja → Osnovna podešavanja, off in the screenshot — T-M:912, https://doc.teron.rs/assets/podesavanja-osnovna-w.png
+- Who: not stated. PIN length and PIN-only login are marked administrator only, this one isn't — T-M:924, 948-950; sections show by the signed-in worker's rights — T-M:904
+- `Odjavi se` and `Promeni PIN` are hidden on Info while it is on — T-M:799
+- A seller always exists: `Prodavac 1`, the administrator, can't be deleted — T-M:1390-1392. Automatic login signs in a seller rather than removing sellers (inferred from the name and T-M:799); which one isn't stated
+- Local API: an example with no `cashier` sent was accepted on the sandbox (January 2024); the journal has the line `Касир:` with nothing after it, and the stored request has `cashier: null` — `teron/api.teron.rs.txt`:1291, 1507, https://api.teron.rs/
+- Halkom's page about Teron says the same: automatic login for one seller — `halkom/teron.txt`:50, https://halkom.rs/teron/
+
+### ePOS
+- No switch for the login as a whole is described. The password is optional per user type; the built-in `administrator` type always needs it — manual:1425-1429, p. 21; `epos/docs-korisnici.txt`, https://www.epos.rs/docs/korisnici/
+- So a user without a password can be made, signed in by tapping the name icon (inferred from manual:1425-1445, p. 21-22)
+- Starts with one user, `admin`, password 1234 — `epos/docs-upoznavanje-sa-epos-fiskalnom-kasom.txt`:27, https://www.epos.rs/docs/upoznavanje-sa-epos-fiskalnom-kasom/
+- Logout on request instead of after each receipt: the password is asked only after the app is closed — `epos/korisnicka-pitanja.txt`:891-899
+- Where: Podešavanja → Korisnici (types, users, general settings) — manual:1422-1445, p. 21-22
+
+### Galeb
+- Windows ESIR: no login or PIN described; the current cashier is picked in settings (Korisnici), and that name is on every receipt — `galeb/files-G_Winapp_korisnicko_uputstvo.txt`:351-357, 1297-1301, p. 13, 51
+- Devices with the mini ERP app: a PIN is set for each user; switching it off isn't described
+
+### Tezga, BokaPOS, Interpos (web accounts, sign-in always needed)
+- Tezga: the printed name is the signed-in account's, or the cashier set earlier on the device — `tezga/teme-uloge-u-fiskalnoj-kasi-radnik-menadzer-vlasnik.txt`:218-220, https://tezgafiskal.com/teme/uloge-u-fiskalnoj-kasi-radnik-menadzer-vlasnik
+- Tezga API without `kasir`: company name on a sale, account name on a refund — `tezga/api-dokumentacija.txt`:483-485, 993-995, https://tezgafiskal.com/api-dokumentacija.pdf
+- BokaPOS: `cashier.id` is required, and may name a system (`web-shop`) instead of a person — `bokapos/api-prodaja.txt`:49, `bokapos/api-konvencije.txt`:27
+- Interpos: `cashier` optional; what is printed without it isn't stated — `interpos/api.txt`:262-264
+
 ## Compared with ECRS
+- same: work without login, no PIN and no report by cashier, as in Teron — ADR-0023
+- different: ours is off by default; Teron's login is on until automatic login is chosen — ADR-0023
+- different: with login off our receipts have no cashier; the others document a name (Galeb, Tezga) or don't say (Teron's screen) — ADR-0023, `answers/cashier-field.md` in fiscalization-serbia
+- different: with login off our cashiers can't be reached; no competitor documents such a block — ADR-0023, amendment 2027-01-02
+- different: our switch is on the Kasiri page; Teron's is in the basic settings, apart from Prodavci — ADR-0023
 - same: start PIN 1111, login can be off, PIN-only login, forgotten PIN reset on the web — ADR-0023
 - same: the core checks rights and the UI only hides — ADR-0020
 - different: we deactivate, Teron and ePOS also delete; ours keeps the receipts' history — ADR-0023
@@ -73,6 +106,9 @@ Files are under `doc/competitors/sources/`. T-M = `teron/maloprodaja.txt` (https
 - gap: login is asked only for the sale screen and Kasiri (ADR-0023), so it isn't said how a manager-only tab learns the level when no one is logged in. For a Kasir only Fiskalni procesor is decided: the tab opens, the manager's buttons are disabled with `Samo menadžer.` (ADR-0011)
 
 ## Edge cases worth handling
+- Login is turned on by someone who doesn't know a Menadžer's PIN: Prodaja and Kasiri both ask for it, and only a Menadžer can turn it off. The `1111` warning is in the list, behind that PIN (inferred from ADR-0023; ePOS and Teron publish the start password in the manual)
+- No active Menadžer while login is off: ADR-0023 says the list tells why the switch is refused, but the list is no longer shown; the message has to be on the switch's page
+- A receipt without a cashier: the line `Касир:` empty or left out — Teron's API example prints it empty
 - A cashier is made inactive (on the web or another till) while logged in — BokaPOS suspension, Teron restaurants' shift closed by a manager
 - A session ends in a way other than logout or takeover: power cut, restart, login turned off, cashier deactivated. ADR-0023 names only two endings (inferred from the above and T-H:648)
 - The cashier changes while a receipt is open — open in ADR-0023; Teron moves unpaid orders between workers only in restaurants
@@ -82,6 +118,9 @@ Files are under `doc/competitors/sources/`. T-M = `teron/maloprodaja.txt` (https
 - A cashier gives another more rights than they have — ePOS; can't happen with our two levels
 
 ## Suggestions
+- [Requires clarification] Before login is turned on, ask for a Menadžer's PIN (and tell a first-time user it is 1111), so nobody locks the till by accident
+- [Requires clarification] `Касир:` empty or no line when login is off; check on the SUF test card (already open in `cashier-field.md`)
+- [Optional functionality] A fixed name for the receipt while login is off (shop name, as Tezga's API does); our decision is no cashier, so only if the test card or PURS asks for one
 - [Requires clarification] One list of what is Menadžer-only, and ADR-0023 brought in line with ADR-0011, 0020, 0028 and 0039
 - [Requires clarification] What a manager-only tab does when no one is logged in, and whether the Fiskalni procesor rule for a Kasir holds for all of them; asking for a Menadžer's PIN for that one action is Teron's pattern
 - [Essential functionality] More session endings than logout and takeover, and what happens to a logged-in cashier who is deactivated
@@ -93,6 +132,8 @@ Files are under `doc/competitors/sources/`. T-M = `teron/maloprodaja.txt` (https
 - [Future consideration] History of changes to cashiers (BokaPOS, Tezga Enterprise); already "later" in ADR-0023
 
 ## Not documented
+- Login off, Teron: which seller is signed in, what is printed as the cashier, whether Prodavci stays open, who may change the switch
+- Login off, ePOS: a switch for the whole login; Halkom's own ESIR: any way to work without a PIN; Galeb: the PIN off on devices, a default user
 - Teron retail: whose name is printed on the receipt after an approval, whether the approval is logged, what an open receipt does at a cashier change, what happens after repeated wrong seller PINs
 - ePOS: the list of actions a user type can allow, approval by another user, whether a password must be unique
 - Galeb: approval, shifts, wrong PINs; the Windows manual has no PIN for cashiers

@@ -73,6 +73,14 @@ keep it if the law still has to say.
 | 52 | **Item and receipt at 0.00:** (1) a ПП with one item at `unitPrice` 0.00 next to paid items; (2) a ПП where every item is 0.00, payment Gotovina 0.00. On the L-PFR and the V-PFR. Accepted or refused, with which code, and how the journal prints the 0.00 lines | Allowed: a discount goes up to 100% (ADR-0012, amendment 2026-12-26) | | | | |
 | 54 | **Cash with change:** a ПП of 149,90 paid with (1) `Cash` 149,90, (2) `Cash` 200,00. Does the journal of (2) print „Уплаћено" 200,00 and „Повраћај" 50,10, and is (2) accepted? Then the split case: `Cash` 200 + `Card` 800 on 1.000 sent as typed, and as `Cash` 200 / `Card` 800 with the cash reduced. | We send what stays in the register (ADR-0021, ADR-0027); the PFR prints no Повраћај | | | | |
 
+## Cashier
+
+Added 2027-01-02. Answer so far: [answers/cashier-field.md](answers/cashier-field.md).
+
+| # | What we try | Our assumption until then | Test case | Result | Date | Decision |
+|---|---|---|---|---|---|---|
+| S16 | **A receipt without `cashier`:** a ПП with the field left out, and one with it empty, on both PFRs. Accepted? Does the journal show an empty `Касир:` line, or no line? | Accepted: the field is optional in Serbia (ADR-0023, login off); we leave it out | | | | |
+
 ## Buyer's optional field (`buyerCostCenterId`)
 
 Added 2026-12-15. Rules and codes: [answers/buyer-cost-center-codes-10-11-40.md](answers/buyer-cost-center-codes-10-11-40.md).

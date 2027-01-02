@@ -11,6 +11,8 @@
 - Updated: 2026-12-11: Zaključi dan removed (ADR-0024), so it no longer logs out
 - Amended: 2027-01-01: the PIN is stored as it is, not hashed; the full name is at most 36
   characters
+- Amended: 2027-01-02: the PIN is a number in the table and 4 digits everywhere else; who may see it;
+  while login is off the cashiers can't be reached; turning it on or off asks for a Menadžer's PIN
 - Builds on: ADR-0020 (the cashier on the receipt, roles), ADR-0006 (sync)
 
 ## Context
@@ -219,3 +221,55 @@ User's decision, 2027-01-01.
 - **That receipt is kept as a held receipt** (ADR-0026, rule 4), and can be opened and finished later.
 - Open: whether any cashier may continue it or only the one who started it. Proposal: any
   cashier, and the receipt carries the one who issues it, as every receipt does.
+
+## Amendment 2027-01-02: the PIN as a number, who may see it, and cashiers while login is off
+
+User's decisions, 2027-01-02.
+
+**How it is typed and stored**
+
+- **On the screen the PIN is exactly 4 characters, each a digit 0 to 9**, zeros in front included:
+  `0123` and `0000` are PINs. Fewer than 4 can't be saved.
+- Between the UI and the core it is text of 4 digits, so a zero in front is never lost. The core
+  refuses anything else: `123` is refused, not completed to `0123`.
+- **In the table it is a whole number, 0 to 9999** (`0123` is 123). Read back, it is always written with
+  4 digits. This replaces "as typed" of 2027-01-01; that it isn't hashed stays.
+
+**Who may see it**
+
+- **Only the cashier whose PIN it is, and a Menadžer.** The core checks it, not only the screen.
+- The PIN is sent to the UI in one answer only: when the form of one cashier is opened, by that
+  cashier or by a Menadžer, for **Prikaži** on the form. This replaces "the PIN is in no answer" of
+  2027-01-01. It is still never in the list of cashiers, in an event or in a log.
+- A PIN proposed by **Novi slobodan PIN** isn't stored yet, so the core returns it to whoever may
+  change that PIN. It is any free one from `0000` to `9999`. The warning that the PIN is still `1111` is a
+  yes or no, never the PIN of a row.
+
+**While cashier login is off, the cashiers can't be reached**
+
+- No list, no form, no new cashier and no PIN: the core refuses to read or change cashiers, and the
+  screen doesn't offer it. This replaces "opens the list straight away" of 2026-12-12.
+- The Kasiri item stays in the menu, and its page shows only the switch that turns login on.
+- The cashiers are kept, and sync goes on as before.
+- **The sale screen asks for no PIN** and the receipt has no cashier, as decided on 2026-12-10. Checked
+  2027-01-02: no rule found requires a cashier or a login, and the cashier is an optional field
+  (`doc/fiscalization-serbia/answers/cashier-field.md`). How the PFR answers a receipt without it is
+  tried on the test card (SANDBOX-TESTS, S16).
+- Turning login on needs at least one active Menadžer. There is none → the reason is shown beside the switch,
+  because the list can't be seen. The till can't repair it, so **the web back office must be able to
+  make a Menadžer active again**, and the till gets it by sync.
+
+**Turning login on or off asks for a Menadžer's PIN**
+
+- **Both ways, each time**: the PIN of any active Menadžer, there may be several. Also when a Menadžer
+  is logged in. A Kasir's PIN, a wrong PIN or closing the dialog changes nothing.
+- **While the first Menadžer still has the default PIN, the dialog that turns login on says it**: `Početni PIN
+  menadžera je 1111.` Otherwise nobody at a new till would know what to type. The text is fixed in the
+  UI, shown by the same yes or no. Every new till has this PIN, so it gives little away.
+- It is the only PIN asked while login is off. The core checks it together with the change.
+- The Menadžer whose PIN it was is stored as the one who changed the setting (the setting's changes
+  are stored since 2026-12-10).
+- After turning it on, the list opens straight away: that Menadžer has just been recognized, so Kasiri doesn't
+  ask again. The sale screen still asks for its own login.
+- Why: login turned on by someone who knows no Menadžer's PIN would stop the sale until a reset on the
+  web; turned off by anyone, receipts would lose their cashier without a trace of who did it.

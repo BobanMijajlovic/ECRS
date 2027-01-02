@@ -8,7 +8,7 @@ Official web pages it used are saved as text in `../sources/web/`.
 
 | Topic | File | Checked (UTC) |
 |---|---|---|
-| Cashier field (Касир) | cashier-field.md | 2026-12-12T15:57Z |
+| Cashier field (Касир), working without cashiers | cashier-field.md | 2027-01-02T10:04Z |
 | Buyer data for client list (buyerId, cost center, corporate cards, B2B) | buyer-data-klijenti.md | 2026-12-12T20:55Z |
 | Corporate cards: legal basis, monthly Promet-Refundacija, e-invoice | korporacijske-kartice.md | 2026-12-12T21:20Z |
 | Refund/copy/advance reference across replaced card or other till | refund-after-card-replacement.md | 2026-12-12T22:07Z |
