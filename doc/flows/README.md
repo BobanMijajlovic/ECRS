@@ -7,7 +7,7 @@ tests and the final build. The flows for `core/` and for the UI come later and g
 `database/`.
 
 Phases: not started → plan → verify plan ⇄ fix plan → approved → plan tests (⇄ plan) →
-build → review → test → final build → done.
+build → test (⇄ repair) → review → final build → done.
 While the plan is verified and fixed, the round is written too: `verify plan, round 2`.
 
 | # | Part | Tables | Database |

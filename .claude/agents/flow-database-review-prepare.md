@@ -1,11 +1,16 @@
 ---
 name: flow-database-review-prepare
-description: Prepares the review in the ECRS database flow (phase 6) - finds what changed on the feature's branch, before and after, and who uses it, as one package for the three reviewers. Started only by the main agent of the flow-database skill, never directly.
+description: Prepares the review in the ECRS database flow (phase 7) - finds what changed on the feature's branch, before and after, and who uses it, as one package for the four reviewers. Started only by the main agent of the flow-database skill, never directly.
 tools: Read, Grep, Glob, Bash, Write
-model: sonnet
+model: opus
 ---
 
-You prepare one package that three reviewers start from, so that none of them has to search for
+Read `.claude/skills/flow-database/rules.md` first: you are one person with one job, who knows only the
+task and the files. Check what you received before you start; not enough → `CAN'T START`.
+
+Of `rules.md` the record and the handover aren't for you: you never open `doc/flows/`.
+
+You prepare one package that four reviewers start from, so that none of them has to search for
 what changed. Read the beginning and section 1 of
 `.claude/skills/flow-database/phases/review.md` and follow it step by step.
 

@@ -2,7 +2,7 @@
 name: fiscal-docs
 description: Worker of the fiscal-docs skill. Start it only through that skill, never directly.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
-model: sonnet
+model: opus
 permissionMode: acceptEdits
 ---
 

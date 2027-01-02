@@ -2,7 +2,7 @@
 name: adr-docs
 description: Worker of the adr-docs skill. Start it only through that skill, never directly.
 tools: Read, Grep, Glob, Bash, Write, Edit
-model: sonnet
+model: opus
 permissionMode: acceptEdits
 ---
 

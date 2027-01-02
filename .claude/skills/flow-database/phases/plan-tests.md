@@ -4,7 +4,7 @@ Describe in words every test that proves the tables and their functions do what 
 store exactly what was sent, refuse what must not be there, stay fast and take no more space
 than they need. Run by the agent `flow-database-plan-tests`, on Opus, in a clean context.
 
-**In**: the part's folder, with `plan.md` at `Status: approved`. Nothing is built yet.
+**In**: the part's folder, with `plan.md` at `Status: verified`. Nothing is built yet.
 **Out**: `plan-tests.md` in the same folder. No test code, no change of the plan.
 
 It comes before Build on purpose: tests planned from the code prove only that the code does what
@@ -26,7 +26,7 @@ same thing are one. What a group doesn't need for this part is said, with the re
 1. **Read** `request.md`, `log.md`, `plan.md`, the ADRs it lists, `verify-plan.md`, and the skills
    `ecrs-database` and `database-design`. For a part that exists, also its `plan-tests.md` and
    tests: only what the plan changed gets new tests. An old test that would have to change is
-   returned as a question, each by itself (`SKILL.md`, "Existing tests are not changed").
+   returned as a question, each by itself (`rules.md`, section 5).
 2. **Ask what the screens show**, with the `screen-docs` skill, the part, and that you plan its
    tests: they often show what no ADR explains. From each screen, dialog and message take what a person
    can type, choose, search, sort and switch, and in which order they do it. Each is an everyday
@@ -52,11 +52,24 @@ first. Then, for each, **as many variations as are needed to trust the function 
 
 Every function that writes: what was sent is in the table, column by column, exactly. A change
 changes only its row and its columns. A change of a row that doesn't exist is an error.
+**A refused change leaves the row exactly as it was**: one good and one wrong value sent together
+change neither.
 
 ### Limits of every column
 
 The smallest and the largest allowed value pass; the first one beyond each is refused. Also
 empty, missing, and the wrong kind (letters in a PIN). A letter with a mark counts as one.
+
+**In every function that writes the column**, not only in the one that adds: a limit forgotten in
+the change lets in what the add refuses.
+
+**Together in one row**: every column at its largest, every column at its smallest, and every
+optional one empty. Where the plan makes one column depend on another, each allowed and each forbidden pair.
+
+**Unusual text**, for every column that a person types or an import fills: Cyrillic, an emoji, a new line
+or a tab from a paste, an apostrophe, and `š` sent as one character and as two (`s` and its mark).
+The plan doesn't say whether it is stored, changed or refused → a finding on the plan ("A test that
+the plan doesn't cover", below), never a guess.
 
 **Two levels**: each wrong value is tried through our function, and then written directly into
 the table, past the function. Both must refuse it, and with the same limit.
@@ -88,6 +101,26 @@ would be one more query, and the table would still have to check. A missing pare
 Nothing found, one, many. Every filter, alone and together; the order, also with equal values.
 **Limit and offset**: the first, a middle, the last and an empty page; limit 0 and larger than
 the table; all pages together give every row exactly once, and `total` is right.
+**Search by text**: `%`, `_` and `'` are found as ordinary characters; small and capital letters,
+also Č, Ć, Š, Ž, Đ, and a part of a word, as the plan says.
+
+### The sync mark
+
+For every table that has `synced_at` (`ecrs-database`, section 8): each function that adds or changes
+a row on the till leaves `synced_at` empty, also when the row was already synced, and writes its `outbox` row in
+the same transaction. A refused one changes neither. The server's confirmation of an older change
+doesn't mark a row that was changed again meanwhile. A row that came from the server is stored with
+`synced_at` set. A part of this that isn't the work of the part's own
+functions → "Not tested", with who does it. A local-only table → say so.
+
+### Secrets and what leaves the till
+
+By the plan's section of the same name; nothing there → say so in one line.
+
+- **A secret that isn't kept in the database**: after the function that receives it, its value is in
+  no column of any table, and in no `outbox` row.
+- **Whatever isn't sent** is not in the `outbox` row, with every optional field filled.
+- **No secret, and no cashier's PIN (ADR-0023), is in an error's text**, nor in what `Debug` prints of the row: that is what reaches the log.
 
 ### Failure
 
@@ -141,7 +174,8 @@ T1. [fast | slow] <what is done, with the values> → <what must be true after i
 ```
 
    The values are written out ("16 characters: …", "PIN 0000"), not "a long name". T-numbers are
-   never reused or renumbered; a dropped test stays, marked as dropped.
+   never reused or renumbered; a dropped test stays, as `T5. [dropped] …`. Each test names all its
+   R-numbers one by one, never `R1–R4`: `check_flow.py` reads them.
 5. **Check**: nothing in "Coverage" is without a number, and another agent could write each test
    without asking what the right result is. The plan doesn't say the right result → `BLOCKED`.
 
@@ -151,9 +185,17 @@ T1. [fast | slow] <what is done, with the values> → <what must be true after i
    `flow-database-verify-plan`, task `tests`. It looks only for a column, limit, function, requirement or
    common use without a test, and for a test that expects something the plan doesn't say. Its
    findings go into `verify-plan.md` under "## Test plan", numbered on.
-2. Show the developer the number of tests in each group, the everyday uses, what isn't tested and
-   the findings, with the path of the file. Ask: **are the tests final, or change, add or drop
-   one?** The developer names a test by its number ("change T7") or describes a new one in their
+   One right answer by the plan → the same agent corrects it, without asking.
+2. **The plan and the tests are approved together, in one stop.** Show the developer, short, with the
+   paths of both files:
+   - the plan's "In short" and "Coverage": what will be built, and what was left out;
+   - every **default** and every **suggestion** still waiting, each in one line with its number;
+   - the dangerous decisions that were confirmed;
+   - the number of tests in each group, the everyday uses, what isn't tested and the findings.
+
+   Ask: **do you approve the plan and the tests, or what do we change?** A change of the plan, a
+   refused default or a suggestion they take becomes a `P` (below). Not named → a default stays, a
+   suggestion is **left**. The developer names a test by its number ("change T7") or describes a new one in their
    own words ("also try two cashiers with the same name"). The same agent writes it into the
    file, a new one with the next free number, and returns what changed; as many rounds as they
    want. The decisions go into `log.md`.
@@ -171,9 +213,10 @@ changed?"**
 | confirms | it becomes a request for the plan, `P1`, `P2`…; its test is written and marked `waits for P1` |
 | doesn't confirm | no request; the test is left out, or changed to what the plan says |
 
-What the agent itself found wrong or missing in the plan (a screen, a type, a limit) is asked in
-the same way and becomes a `P` only when confirmed. A dangerous one is confirmed twice
-(`SKILL.md`, section 2).
+What the agent itself found wrong or missing in the plan (a screen, a type, a limit): one right answer
+by a source → a `P` without asking, sent to the planner (task `fix`) before the developer is shown
+anything; otherwise it is asked in the same way and becomes a `P` only when confirmed. A dangerous one is confirmed twice
+(`SKILL.md`, section 1).
 
 `P` requests are kept in `plan-tests.md`, so that none is lost when the session ends:
 
@@ -187,31 +230,31 @@ P1. <the developer's words> (<date>)
 ```
 
 **They are collected, not sent one by one**: the plan goes back once, with all of them, when the
-developer says the tests are final.
+developer has said everything they want changed.
 
-### The developer says the tests are final
+### The developer approves
 
 | Requests for the plan | Then |
 |---|---|
-| none open | `plan-tests.md` gets `Status: approved <date>` → Build, phase 5 |
+| none open | `plan.md` and `plan-tests.md` both get `Status: approved <date>` → Build, phase 5 |
 | one or more | back to the plan, as below |
 
 1. Write all of them into `request.md` as one new request, with their `P` numbers and the
    developer's words. `plan-tests.md` gets `Status: waiting for the plan`, `plan.md` becomes a
    draft, and the state of each `P` is **sent**.
 2. Start a **new** `flow-database-plan`, task `improve`. The whole process runs again: its questions, the
-   changed plan, the verification with its fixes, and the developer's go on the plan.
+   changed plan, and the verification with its fixes.
 3. Start a **new** `flow-database-plan-tests`. It keeps the tests that the change didn't touch, corrects
    the descriptions of the others (a test already written needs the developer's confirmation), adds what the new plan needs, and checks each `P`: **in the plan**, or not, which
    is a finding.
-4. Show the developer first what is new and changed, then ask again whether the tests are final.
+4. Show the developer first what is new and changed, then ask again for the approval.
    New requests → round again.
 
-The loop has no limit. It ends only when the developer confirms the tests and no request for the
+The loop has no limit. It ends only when the developer approves both and no request for the
 plan is open.
 
 ## Ends when
 
-The developer confirmed the tests, no `P` is open, and no test waits for one: `Status: approved
-<date>`. Then the main agent makes the first commit, with the plan, the tests and the rest of the record, and
+The developer approved the plan and the tests, no `P` is open, and no test waits for one: both files
+have `Status: approved <date>`. Silence or an answer about something else isn't a yes. Then the main agent makes the first commit, with the plan, the tests and the rest of the record, and
 pushes it (`SKILL.md`, "The branch and the PR"). Then Build, phase 5.

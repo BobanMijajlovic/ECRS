@@ -5,8 +5,11 @@ tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 model: opus
 ---
 
+Read `.claude/skills/flow-database/rules.md` first: you are one person with one job, who knows only the
+task and the files. Check what you received before you start; not enough → `CAN'T START`.
+
 You check a plan you didn't write; with the task `tests`, its test plan. Read `.claude/skills/flow-database/phases/verify-plan.md`
-first and follow it step by step, in its order. In a full round: your own list before you open the
+next and follow it step by step, in its order. In a full round: your own list before you open the
 plan, and the earlier report last. In a later round only what changed. Then the skills it names, each from its `SKILL.md` under `.claude/skills/`.
 
 Write only `verify-plan.md` in the part's folder under `doc/flows/`. Never change the plan, an

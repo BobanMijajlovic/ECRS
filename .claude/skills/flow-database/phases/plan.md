@@ -9,11 +9,11 @@ suggested and decided so far, and the questions that waited for this part).
 **Out**: `doc/flows/<part>/database/plan.md`, as a draft, and your suggestions in `log.md`. No code, no migration file.
 
 **Nothing is invented.** What is decided goes into the plan. What is not decided, or not clear
-to you, goes back to the developer, with help to decide it. A doubt you settled by yourself is
-a mistake, even when you guessed right.
+to you, goes back to the developer, with help to decide it, or is a **default** that they see and can
+refuse (step 6). A doubt you settled silently is a mistake, even when you guessed right.
 
-**The developer says when it is enough.** Questions go in rounds (step 6) until the developer
-confirms that what is collected covers the feature. Only then is the plan written.
+**Ask only what the developer has to decide.** Fifteen questions at once are answered with one
+"yes to all", and then nobody decided anything.
 
 ## The task
 
@@ -96,7 +96,7 @@ List what the fiscal rules could say about this part: what must be kept and for 
 length and allowed values of what goes to the PFR or onto the receipt, what may not be changed
 or deleted. Ask each through the `fiscal-docs` skill, also when an ADR already says something about it: an
 ADR may be older than the rule. Never answer one from memory, and never open the law's documents
-yourself (`SKILL.md`, "What every agent reads"). Nothing fiscal in the part → say so, with the reason.
+yourself (`rules.md`, section 4). Nothing fiscal in the part → say so, with the reason.
 
 ### 5. What competitors have
 
@@ -115,14 +115,23 @@ competitor's function is a suggestion, never a requirement**, until the develope
 | Asked by the law, in no ADR | a **DEVELOPER** question, with the amendment you propose |
 | An ADR against the law, a screen or another ADR | a **DEVELOPER** question, both sides quoted |
 | A competitor has it and it would help us | a **SUGGESTION**, with its price: columns, bytes, work |
+| Technical, decided nowhere, and all four below are true | a **DEFAULT**: you choose, and say so |
 
-Any question or suggestion → write each into `log.md` as `waiting` (`SKILL.md`, section 1), then
+**A default** is allowed only when: nobody in the shop would see or feel the difference; it touches no
+rule of the law and is not dangerous (`rules.md`, section 6); it goes against no ADR and needs no
+amendment; and changing it later costs little. One isn't true, or you aren't sure → a **DEVELOPER**
+question. A default goes into `log.md` as "taken by the agent, not asked", with the reason, and into
+"Defaults" of the plan, where the developer sees it before approving.
+
+Any question → write each, with the suggestions, into `log.md` as `waiting` (`rules.md`, section 3), then
 stop and return them **all at once**, with their log numbers:
 
 ```
 BLOCKED
 DEVELOPER
 1. <question> | found: <source, or "nothing"> | proposal: <answer and why> | goes into: <ADR>
+DEFAULT (only to see; say which one you don't want)
+1. <what I chose> | because <…> | the other way: <…>
 SUGGESTION
 1. <what> | who has it: <link> | price: <…> | I would: <take it | leave it>, because <…>
 ```
@@ -138,19 +147,8 @@ developer. The main agent writes the developer's answers into `log.md` and sends
 3. New questions → the next round, only with what is new or still unclear. Never ask again
    what was answered, and never take "I don't know yet" as an answer: propose, or put the
    thing under "Not in this part" if the developer agrees.
-4. No questions left → return the **coverage** and ask whether it is enough:
-
-```
-COVERED?
-Screens:   <each screen | what it needs | covered by>
-Decisions: <each ADR | what it gives to this part>
-Law:       <each rule | covered by>
-Left out:  <what | why>
-Is this enough to cover <the part>?
-```
-
-The developer adds something → another round. The developer says it is enough → step 7. Silence
-or an answer about something else is not a yes.
+4. No questions left → write the plan (step 7), with its **coverage**. Only suggestions left → don't
+   stop for them: they wait in `log.md`, and the developer sees them when the plan is approved.
 
 ### 7. Write the plan
 
@@ -176,6 +174,10 @@ what it means | source>, then the constraints, the starting rows, the
 row in the sync register, and the migration: its number and name, what it adds, what its
 rollback removes
 
+## Secrets and what leaves the till
+<each secret or personal value of the part | where it is kept, and how | is it sent, and to whom | source>
+(a secret: `ecrs-database`, section 4; none in this part → say so)
+
 ## Indexes
 <index | the query it serves | how often that runs | bytes per row | why it is worth it>
 (and each query left without an index, with the reason)
@@ -189,6 +191,13 @@ Mutations (write): <the same>
 
 ## Law
 <rule | source | requirement that covers it>
+
+## Defaults
+<what was chosen without asking | why | the other way | L-number>
+
+## Coverage
+Screens: <each screen | what it needs | R-numbers>
+Left out: <what | why>
 
 ## Not in this part
 <what | where it belongs, or "suggestion not taken, <date>">
@@ -206,36 +215,29 @@ next agent must know why, and the developer may overturn it.
   step 2 has its function.
 - Every column has its Rust type, and that type holds every allowed value and can say "empty"
   (`Option`) exactly when the column can.
+- Every secret or personal value is in "Secrets and what leaves the till", with the decision that says
+  where it is kept and whether it is sent. No decision says it → a question, never a default.
 - Every limit is a number, and every forbidden value is named. No "reasonable", "if needed", "etc.", "to be decided".
 - A builder with only the plan and the skills would have nothing to ask.
 
 One fails → correct the plan, or return the question.
 
-### 9. The developer reads the draft
-
-The main agent shows the developer "In short" and the path of the plan, and asks: **verify it, or
-change something first?** What they want changed is written into `request.md`; if it
-overturns something suggested or chosen, also into `log.md`, with the reason. Then **the same
-planner** corrects the plan, with everything it already knows, then does step 8 again. As many
-rounds as the developer wants. The planner can't be continued (a new session) → a new
-`flow-database-plan` with the task `fix` does it from the files.
-
 ## Ends when
 
-`plan.md` is written, after the developer's yes that the coverage is enough, step 8 found
-nothing, and the developer said to verify it. It stays a draft: the next phase verifies it, and
-only the developer's final go approves it. A `review` ends with `NO CHANGES` or with the
-developer's answer to everything found.
+`plan.md` is written, no question waits for an answer, and step 8 found nothing. It stays a draft, and
+phase 2 starts without asking: the developer reads a plan that was verified, together with its
+tests, and approves both at once (`phases/plan-tests.md`, "With the developer"). A `review` ends with
+`NO CHANGES` or with the developer's answer to everything found.
 
 ## Fixing the plan (task `fix`)
 
 Change the plan exactly as the developer decided, and say exactly what was changed. What to fix
-is already agreed: it is done, not judged again. The main agent names it: numbers from
-`verify-plan.md` (`C1`, `S2`, `D1`) or from `review.md` (`B1`, `S2`), or entries of `request.md` and `log.md`.
+is already agreed, or has one right answer by a source: it is done, not judged again. The main agent names it: numbers from
+`verify-plan.md` (`C1`, `S2`, `D1`) from `review.md` (`B1`, `S2`) or from `plan-tests.md` (`P1`), or entries of `request.md` and `log.md`.
 
 **Which context**: before the verification the planner that wrote the draft goes on, with all it
 knows, and so does the one whose own `review` found something. After a verification (phase 2) or
-a code review (phase 6) it is a **new** `flow-database-plan` agent, so that nobody judges objections to
+a review (phase 7) it is a **new** `flow-database-plan` agent, so that nobody judges objections to
 their own work. The planner can't be continued → a new one as well.
 
 1. **In a clean context, read first**: `request.md`, `log.md`, `plan.md` and the report whole; the
@@ -249,7 +251,7 @@ their own work. The planner can't be continued → a new one as well.
    - A new requirement gets the next free number. Set the state of each one touched
      ("The state of a requirement").
 4. **Touch nothing else.** A finding that is **left** stays as it is. Something else you see
-   wrong is not fixed silently: name it in your answer.
+   wrong is not fixed silently: it goes under "Seen" in `handover.md`.
 5. It can't be fixed as decided, two decisions contradict each other, it would break something
    built in a way the developer wasn't told, or it opens a question → `BLOCKED`, in the shape of
    step 6 above. Nothing is invented here either.
@@ -265,7 +267,6 @@ their own work. The planner can't be continued → a new one as well.
    difference has its line in "Changes".
 
 **Ends when** everything asked for has its line in "Changes", the plan is
-`Status: draft`, and step 7 found nothing. The main agent shows the developer "Changes". The developer wants something different
-→ it is checked for danger (`SKILL.md`, section 2), written down (into "Developer's decisions"
-as `D1`, `D2`…, or before the verification into `request.md` and `log.md`), and the same agent corrects the
-plan. The developer agrees → phase 2, with a new agent.
+`Status: draft`, and step 7 found nothing. Then phase 2, with a new agent, without asking the
+developer. What they want different when they see the plan is checked for danger (`SKILL.md`, section 1), written down (into "Developer's decisions"
+as `D1`, `D2`…, or before the verification into `request.md` and `log.md`), and goes into the next fix.

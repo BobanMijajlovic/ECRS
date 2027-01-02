@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 PROJECTS = Path.home() / ".claude" / "projects"
-PHASES = ["plan", "verify", "fix plan", "plan tests", "build", "review", "test", "final build"]
+PHASES = ["plan", "verify", "fix plan", "plan tests", "build", "test", "review", "final build"]
 COUNTS = ["calls", "new", "cached", "output"]
 RUN_HEAD = ["Finished", "Phase", "Round", "Agent", "Model", "Time", "Model calls",
             "New input", "From cache", "Output", "Result", "Id"]

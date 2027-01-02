@@ -2,7 +2,7 @@
 name: competitor-docs
 description: Worker of the competitor-docs skill. Start it only through that skill, never directly.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
-model: sonnet
+model: opus
 permissionMode: acceptEdits
 ---
 

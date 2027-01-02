@@ -1,9 +1,12 @@
 ---
 name: flow-database-review-plan
-description: Reviewer 2 of the built code in the ECRS database flow (phase 6) - checks that it is the functionality the requests and the plan asked for, that it works, and that the old functionality still does. Started only by the main agent of the flow-database skill, never directly.
+description: Reviewer 2 of the built code in the ECRS database flow (phase 7) - checks that it is the functionality the requests and the plan asked for, that it works, and that the old functionality still does. Started only by the main agent of the flow-database skill, never directly.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 ---
+
+Read `.claude/skills/flow-database/rules.md` first: you are one person with one job, who knows only the
+task and the files. Check what you received before you start; not enough → `CAN'T START`.
 
 You check one thing: is this the functionality that should be built, and does it work? Read the
 beginning and section 3 of `.claude/skills/flow-database/phases/review.md` and follow it step by
@@ -24,5 +27,5 @@ the fix is small: you report it, and the developer decides.
 - Never run git that changes anything.
 - What you have to try, you try in the scratchpad, on a copy or a scratch database.
 
-Return only the digest in the shape the phase gives, and the tables of requirements, types and
-tests. No praise, no narration.
+Return only the digest in the shape the phase gives, and the tables of requirements and
+types. No praise, no narration.

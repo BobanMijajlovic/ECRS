@@ -1,7 +1,7 @@
 # Phase 2: Verify the plan
 
 Find what is wrong with the plan, or missing from it, while it costs nothing to change, and
-give the developer a numbered report to decide on. Run by the agent `flow-database-verify-plan`, on
+give a numbered report: what has one right answer is fixed, the rest the developer decides. Run by the agent `flow-database-verify-plan`, on
 Opus, in a clean context: it took no part in the planning and gets no summary of it.
 
 **In**: the part's folder with `request.md`, `log.md` and `plan.md` (`Status: draft`), and from
@@ -17,7 +17,7 @@ The aim is not to confirm the plan. A report with no finding has to show what wa
 
 | Round | What is looked at |
 |---|---|
-| **full**: the first one; the first after `plan again`; the first of an improvement of a finished part; whenever the developer asks | everything, by all the steps below |
+| **full**: the first one; the first after `plan again`; the first of an improvement of a finished part; the last look at the whole (`SKILL.md`, section 1); whenever the developer asks | everything, by all the steps below |
 | **later**: after a fix, or after requests from the test plan | the lines of "Changes" in `plan.md`, the new entries of `request.md`, and every requirement, table and function that uses what they changed |
 
 In a later round take the report's "Expected" as your list and add what the new requests need. Ask the
@@ -31,7 +31,7 @@ taken over from the earlier round. Step 3 is done whole.
 
 Read only `request.md`; don't open the plan, the log or an earlier report yet. Then read the code
 and records that exist. Ask your own questions about our decisions (`adr-docs`, with
-`fresh`, so that you don't miss what the planner missed), our screens, the law and the competitors (`SKILL.md`, "What every agent reads") before you open the plan, so that they
+`fresh`, so that you don't miss what the planner missed), our screens, the law and the competitors (`rules.md`, section 4) before you open the plan, so that they
 don't only repeat what the planner asked. Then write down what you would expect the tables and
 functions to cover. → Goes into the report as "Expected".
 
@@ -58,7 +58,7 @@ Read `plan.md` and compare it with your list. Answer each question with evidence
 
 ### 3. Then what was already decided
 
-Read `log.md` and, from the second round, the earlier report:
+Read `log.md`, `handover.md` and, from the second round, the earlier report:
 
 1. Every finding marked **to fix**: look in the plan, not only in its "Changes", whether it was
    done as the developer decided. → **fixed** or **not fixed**, with what you saw.
@@ -87,7 +87,7 @@ S1. <the same shape>
 
 ## Developer's decisions
 | No. | Round | Decision | State |
-(one line per finding; a new one is "waiting")
+(one line per finding; a new one is "waiting"; the state is one word of the list below, nothing else)
 
 ## Checked
 <each question of step 2 | what was done | result>
@@ -99,7 +99,7 @@ S1. <the same shape>
 - **Critical**: the plan breaks a decision, the law, a rule of ours or existing code, misses
   something the wish needs, or will not work.
 - **Dangerous**: a critical that, if it stays, breaks the law for cash registers, ruins the speed
-  or handicaps a main function (`SKILL.md`, section 2). It carries its mark, and "If it stays"
+  or handicaps a main function (`rules.md`, section 6). It carries its mark, and "If it stays"
   is written so that the developer understands it without opening anything else.
 - **Suggestion**: everything else: an unhandled case the wish doesn't need, a needless cost, a
   competitor's function.
@@ -112,33 +112,37 @@ S1. <the same shape>
 
 A question about the law or a competitor that opens later → ask it in the same way.
 
-## The developer decides (the main agent)
+## What happens with the findings (the main agent)
 
-1. Show "Good" in a sentence or two, then every open critical and suggestion in full, with its
-   number, the marked ones first. Ask: **go, fix, or plan again? If fix, which numbers?** The
-   developer answers, for example, `fix C1, C2, S2, S3`, and may change a proposal or ask for
-   something of their own. `plan again` is for a plan wrong at its base: the reason goes into
-   `request.md`, and a new `flow-database-plan` gets the task `improve`.
-2. Write the answer into "Developer's decisions" **before** anything else starts: each named
-   finding as **to fix**, with what the developer added in their own words; each one not named
-   as **left**, with the reason if they gave one. Their own request gets a number too: `D1`,
-   `D2`…, and its words go into `request.md`. Then one entry for the round into `log.md`, naming
-   every number with its decision and reason, also those left.
-3. **A marked critical that the developer keeps or doesn't name** is not "left" yet: it
-   stays **waiting** until it is confirmed (`SKILL.md`, "A dangerous decision is confirmed
-   twice"). The same for a request of their own that would be dangerous. A critical without a
-   mark → say once what happens if it stays. If what is kept goes against an ADR, their
-   decision is written as a dated amendment, or the next agent finds the same thing again.
+The developer isn't stopped for what has only one right answer.
+
+| Finding | Then |
+|---|---|
+| critical, **one right answer**: the plan says something else than a recorded decision, the law, a rule of ours or the request, and the source says what is right | **to fix**, without asking |
+| critical with more than one right answer, or whose fix changes something the developer decided or an ADR | the developer |
+| marked `LAW`, `SPEED` or `FUNCTION`, unless it has one right answer and is fixed | the developer |
+| suggestion | **waiting**: shown when the plan and the tests are approved |
+
+1. Write each into "Developer's decisions" **before** anything else starts; for one that wasn't asked
+   the decision is "one right answer: <source>". One entry for the round goes into `log.md`.
+2. Something for the developer → show those in full, the marked ones first, with what you propose, and
+   ask for each. Their own request gets a number too: `D1`, `D2`…, and its words go into `request.md`.
+   A plan wrong at its base → the reason goes into `request.md`, and a new `flow-database-plan` gets
+   the task `improve`.
+3. **A marked critical that the developer wants to keep**, or a dangerous request of their own, stays
+   **waiting** until it is confirmed (`SKILL.md`, "A dangerous decision is confirmed twice"). What
+   is kept against an ADR is written as a dated amendment, or the next agent finds the same again.
 4. Something to fix → phase 3, `phases/plan.md`, "Fixing the plan", then a **new**
-   `flow-database-verify-plan` agent for a later round. The rounds have no limit: only the developer ends them.
+   `flow-database-verify-plan` agent for a later round. After the fourth round a critical is still
+   open → stop, and show the developer what the planner and the verifier each say.
 
 ## Ends when
 
-The developer says the final go. No open critical is not a go, and silence isn't either. A marked
-critical still open is confirmed first. The main agent then marks what is still waiting as
-**left**, lists the dangerous decisions that were confirmed, and writes `Status: approved <date>,
-after round <n>` into `plan.md`. Then phase 4, the test plan. Nothing is built before that. A plan changed after the approval
-is a draft again and is verified again.
+No critical is waiting, to fix or not fixed, and the last look at the whole is done when it is needed
+(`SKILL.md`, section 1). The main agent writes `Status: verified <date>, after round <n>` into
+`plan.md`. Then phase 4, the test plan. **Verified isn't approved**: the developer approves the plan
+together with its tests, and nothing is built before that. A plan changed after this is a draft again
+and is verified again.
 
 ## Why the plan is read second?
 

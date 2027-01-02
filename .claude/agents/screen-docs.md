@@ -2,7 +2,7 @@
 name: screen-docs
 description: Worker of the screen-docs skill. Start it only through that skill, never directly.
 tools: Read, Grep, Glob, Bash, Write, Edit, mcp__claude-artifacts__list_files, mcp__claude-artifacts__read_file
-model: sonnet
+model: opus
 permissionMode: acceptEdits
 ---
 
